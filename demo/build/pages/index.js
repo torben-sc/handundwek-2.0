@@ -25,9 +25,9 @@ module.exports = ({ site, stores, events }) => {
     </button>
   </div>
   <div class="container hero__intro">
-    <p class="hero__text">Such dir ein Keramikstück aus und bemal es selbst – in entspannter Workshop-Atmosphäre. Komm spontan vorbei oder reserviere kostenlos deinen Tisch.</p>
+    <p class="hero__text">Such dir ein Keramikstück aus und bemal es selbst – in entspannter Workshop-Atmosphäre. Komm spontan vorbei oder buche kostenlos deinen Platz.</p>
     <div class="hero__actions btn-group">
-      ${c.button({ label: "Tisch reservieren", url: "reservieren.html", variant: "primary", iconLeft: c.icon.calendar })}
+      ${c.button({ label: "Buchen", url: "buchen.html", variant: "primary", iconLeft: c.icon.calendar })}
       ${c.button({ label: "Stores ansehen", url: "#stores", variant: "outline" })}
     </div>
   </div>
@@ -72,12 +72,7 @@ module.exports = ({ site, stores, events }) => {
       id: "how-title",
       action: c.button({ label: "Zu FAQ & Ablauf", url: "faq.html", variant: "outline" })
     })}
-    ${c.steps([
-      { title: "Aussuchen", text: "Wähle vor Ort deine Keramik – Tasse, Teller, Schale und mehr." },
-      { title: "Einweisung", text: "Wir erklären dir alles in Ruhe. Vorkenntnisse brauchst du nicht." },
-      { title: "Bemalen", text: "Gestalte dein Stück ganz nach deinen Vorstellungen." },
-      { title: "Brennen & abholen", text: "Wir glasieren und brennen. Spätestens nach 14 Tagen abholbereit." }
-    ], 4, "compact")}`
+    ${c.steps(site.process.map(({ title, text }) => ({ title, text })), 4, "compact")}`
   });
 
   // Gutscheine (groß), Galerie, Stempelkarte gebündelt in einem Bento-Raster
@@ -100,7 +95,7 @@ module.exports = ({ site, stores, events }) => {
       stores,
       title: "Keramik bemalen",
       active: "home",
-      description: "Keramik selbst bemalen in Soest, Menden, Dortmund und Bad Sassendorf – ohne Vorkenntnisse, Tisch kostenlos reservieren.",
+      description: "Keramik selbst bemalen in Soest, Menden, Dortmund und Bad Sassendorf – ohne Vorkenntnisse, Platz kostenlos buchen.",
       body: [hero, storesSection, eventsSection, howSection, discoverSection].join("\n")
     })
   };

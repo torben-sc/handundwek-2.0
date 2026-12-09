@@ -21,7 +21,7 @@
 7. **Filter:** Pill-Chips (wie bei Makery) für FAQ und Events nach Standort.
 8. **Öffnungszeiten** nur in Storekacheln (kompakt) und auf den Standortseiten (Tabelle).
 9. **Hero mit Text über dem Bild** (wie bei Creative Space): vollflächiges Foto mit Bordeaux-Verlauf für die Lesbarkeit. Das spart vor allem auf dem Handy viel Höhe auf der Startseite.
-10. **Direkte Buchung aus den Kacheln:** Storekacheln haben einen Button „Reservieren“ (`reservieren.html?store=…`), Eventkacheln „Buchen“ bzw. „Anfragen“ (`buchung-event.html?event=…`). Die übrige Kachelfläche führt weiter zur Detailseite.
+10. **Direkte Buchung aus den Kacheln:** Storekacheln und Eventkacheln haben einen Button „Buchen“ (seit Punkt 19: `buchen.html?store=…` bzw. `buchen.html?event=…`). Die übrige Kachelfläche führt weiter zur Detailseite.
 11. **Startseite reduziert:** Hero + 4 Sektionen. Store- und Eventkacheln gibt es als Kompakt-Varianten (`storeCardCompact`, `eventCardCompact`): Die Öffnungszeiten zeigen nur „Heute …“, die volle Liste klappt auf. Galerie, Gutscheine und Stempelkarte sind in einem Bento-Raster gebündelt (`bento`). „So funktioniert’s“ steht als eigene kompakte Sektion (`steps--compact`) mit Button zur FAQ. Auf dem Handy werden Stores und Events zu wischbaren Reihen (`.card-grid--swipe`). Das Abschluss-Banner entfällt, nur noch eine farbige Sektion, geringere Sektionsabstände.
 12. **Storekacheln mit zwei Buttons:** „Mehr Infos“ (Store-Seite) und „Reservieren“ (Buchung mit vorausgewähltem Store) – so ist sichtbar, dass es eine eigene Store-Seite gibt.
 13. **Begriff „Store“ durchgängig:** Navigation, Kacheln, Namen („Store Soest“), Texte und Alt-Texte nutzen einheitlich „Store“. Die Begriffe „Studio“ und „Standort“ werden auf der Website nicht verwendet.
@@ -36,3 +36,19 @@
     - `btn--primary` ist jetzt Bordeaux. Orange gibt es nur noch als `btn--accent`, und zwar einmal für „Reservieren“ im Header.
     - Abschnitte werden durch feine Linien getrennt statt durch Farbflächen. Kleine Überschriften (Eyebrows) sind grau statt orange.
     - Karten haben einen feinen Rahmen statt Schatten und heben sich beim Hover nicht an.
+17. **Unterseiten im gleichen, schlichten Stil.**
+    - Store- und Eventseiten teilen sich einen Kopfbereich: Bild links, Titel, Faktenliste und Buttons rechts (`detail-hero`, `fact-list`).
+    - Darunter folgen Inhalt und Seitenspalte (`layout-aside`) mit Infokarten (`info-card`): Öffnungszeiten, Kontakt, Anfahrt, Leistungen.
+    - Hervorgehoben wird nur das Kurgäste-Special in Bad Sassendorf. Es ist die einzige Fläche mit Rosé-Hintergrund (`highlight`).
+    - Formulare sind in nummerierte Schritte gegliedert. Die Store-Auswahl erfolgt über Bildkarten (`choice-card`).
+    - Jede Seite endet mit einer ruhigen Abschlussbox (`cta-band`, jetzt Rosé statt Bordeaux).
+    - Alle Texte stammen von handundwerk-soest.de (FAQ, Gutscheine, Über uns, Rückerstattung). Fehlende Inhalte sind als Platzhalter markiert.
+18. **Buchung über RequestHub.**
+    - Der Menüpunkt heißt jetzt „Events & Specials“, wie die Seite.
+    - Jedes Event hat unten auf seiner Seite einen eigenen Buchungsbereich (`#buchung`) mit dem eingebetteten RequestHub-Formular. Dort wählt man nur noch den Store. Alle Buttons „Buchen“ und „Anfragen“ springen dorthin.
+    - Die separate Seite `buchung-event.html` entfällt.
+    - Gutscheine: Nur noch ein Link „Gutschein online kaufen“, er führt direkt zu `handundwerk.requesthub.de/gutscheine`.
+19. **Eine Buchungsseite für alles.**
+    - Keramik bemalen und alle Events & Specials nutzen dasselbe RequestHub-Formular auf `buchen.html` (ersetzt `reservieren.html` und den Buchungsbereich auf den Eventseiten).
+    - Was gebucht wird, steuert die URL (`?event=jga`, `?store=soest`). Oben auf der Seite steht „Du buchst: …“, darunter lässt sich das Angebot wechseln.
+    - Alle Buttons, die zum Formular führen, heißen einheitlich „Buchen“ (auch der Header-Button).

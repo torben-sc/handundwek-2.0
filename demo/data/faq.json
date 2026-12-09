@@ -1,0 +1,78 @@
+[
+  {
+    "category": "Ablauf & Buchung",
+    "items": [
+      { "q": "Ab welchem Alter ist das Bemalen geeignet?", "a": "Für Jung und Alt! Wenn Eltern merken, dass ihr Kind Spaß am Malen hat und eine Weile stillsitzen kann, ist es herzlich willkommen.", "stores": ["alle"] },
+      { "q": "Muss ich vorher reservieren?", "a": "Wir empfehlen eine Reservierung, aber du kannst es gerne als Walk-in versuchen – je nach Verfügbarkeit freuen wir uns über spontane Besuche!", "stores": ["alle"] },
+      { "q": "Was passiert, wenn ich zu spät komme?", "a": "Bitte versuche, pünktlich zu deinem Startslot zu erscheinen – danach sind die Tische leider bereits weitervergeben und wir können keine volle Zeit mehr garantieren.", "stores": ["alle"] },
+      { "q": "Bekomme ich Hilfe bei der Gestaltung?", "a": "Auf jeden Fall! Wir geben eine ausführliche Farbeinweisung und helfen jederzeit gerne bei Fragen oder mit Techniken – ganz wie ein kreativer Workshop.", "stores": ["alle"] },
+      { "q": "Gibt es bei euch Alkohol?", "a": "Wir verkaufen keinen Alkohol und auch unsere Events sind alkoholfrei – wir haben keine Schankgenehmigung. Für besondere Anlässe gibt es jedoch alkoholfreien Sekt. Wir bitten auch aus Rücksicht auf andere Gäste darum, keinen eigenen Alkohol mitzubringen.", "stores": ["alle"] },
+      { "q": "Kann ich eigene Getränke mitbringen?", "a": "Bitte keine eigenen Getränke mitbringen – wir verkaufen Getränke direkt vor Ort.", "stores": ["alle"] },
+      { "q": "Kann ich eigene Snacks oder Essen mitbringen?", "a": "Wir bitten darum, kein Essen mitzubringen – mit fettigen Fingern haftet die Farbe auf der Keramik leider nicht richtig.", "stores": ["alle"] }
+    ]
+  },
+  {
+    "category": "Anfahrt & Parken",
+    "items": [
+      { "q": "Wo kann ich in Soest parken?", "a": "Am C&amp;A-Parkplatz oder im Kress-Parkhaus, beides nur ca. 2 Gehminuten entfernt (kostenpflichtig).", "stores": ["soest"] },
+      { "q": "Wo kann ich in Bad Sassendorf parken?", "a": "Auf dem großen Parkplatz direkt vor unserem Store.", "stores": ["bad-sassendorf"] },
+      { "q": "Wo kann ich in Menden parken?", "a": "[Platzhalter] Hinweise zum Parken in Menden folgen.", "stores": ["menden"] },
+      { "q": "Wo kann ich in Dortmund parken?", "a": "[Platzhalter] Hinweise zum Parken in Dortmund folgen.", "stores": ["dortmund"] }
+    ]
+  },
+  {
+    "category": "Barrierefreiheit",
+    "items": [
+      { "q": "Ist der Store in Bad Sassendorf rollstuhlgerecht?", "a": "Ja – wir haben eine Rampe, die wir auf Anfrage rauslegen, und barrierefreie Toiletten. Für Rollstuhlfahrer:innen empfehlen wir diesen Store.", "stores": ["bad-sassendorf"] },
+      { "q": "Ist der Store in Soest rollstuhlgerecht?", "a": "Leider ist nur der Erdgeschossbereich zugänglich, da Farben, Rohkeramik und Toilette im ersten Stock liegen. Wir helfen aber gerne und machen die Farbeinweisung unten. Am besten schreibt ihr uns vorher.", "stores": ["soest"] },
+      { "q": "Sind die Stores in Menden und Dortmund barrierefrei?", "a": "[Platzhalter] Informationen zur Barrierefreiheit folgen.", "stores": ["menden", "dortmund"] },
+      { "q": "Ich habe eine besondere Einschränkung – kann ich trotzdem teilnehmen?", "a": "Wir helfen immer gerne! Schreibt uns einfach vorher eine Mail und wir schauen gemeinsam, wie wir euch am besten unterstützen können.", "stores": ["alle"] }
+    ]
+  },
+  {
+    "category": "Das fertige Stück",
+    "items": [
+      { "q": "Wann kann ich mein Stück abholen?", "a": "Dein fertig gebranntes Stück kannst du spätestens nach 14 Tagen bei uns abholen. Wir benachrichtigen dich, sobald es fertig ist.", "stores": ["alle"] },
+      { "q": "Wie lange bewahrt ihr fertige Keramik auf?", "a": "Bitte hole deine Keramik möglichst zeitnah ab. Wir bewahren sie maximal drei Monate nach der ersten Abholbenachrichtigung auf und erinnern dich in dieser Zeit mehrfach daran.", "stores": ["alle"] },
+      { "q": "Kann ich mein Stück auch zuschicken lassen?", "a": "Leider bieten wir momentan keinen Versand an – wir möchten sichergehen, dass dein Stück heil bei dir ankommt.", "stores": ["alle"] },
+      { "q": "Ist das Geschirr spülmaschinenfest?", "a": "Wir empfehlen, das bemalte Geschirr nur per Hand zu waschen. Bitte keine Mikrowelle oder Backofen verwenden.", "stores": ["alle"] }
+    ]
+  },
+  {
+    "category": "Gruppen & Events",
+    "items": [
+      { "q": "Kann ich bei euch einen Geburtstag oder ein Event feiern?", "a": "Ja! Wir können Gruppen bis zu 30 Personen empfangen. Ob Geburtstag, JGA, Babyparty oder Teambuilding – alle Events kosten 10 € pro Person zzgl. Keramik, ein Getränk ist inklusive. Einfach bei uns <a href=\"events.html\">anfragen</a>!", "stores": ["alle"] },
+      { "q": "Kann man den Store exklusiv mieten?", "a": "Ja, das ist möglich – schreib uns einfach an und wir besprechen alles gemeinsam.", "stores": ["alle"] },
+      { "q": "Gibt es ein Angebot für Kurgäste?", "a": "Ja – jeden Dienstag um 18 Uhr in Bad Sassendorf. Mit Schnellbrand, sodass ihr eure Keramik schon am Wochenende abholen könnt. <a href=\"event-kurgaeste-special.html\">Zum Kurgäste-Special</a>", "stores": ["bad-sassendorf"] }
+    ]
+  },
+  {
+    "category": "Kindergeburtstage",
+    "items": [
+      { "q": "Ab welchem Alter können Kinder bei euch feiern?", "a": "Wir empfehlen unsere Kindergeburtstage ab 8 Jahren.", "stores": ["alle"] },
+      { "q": "Wie viele Kinder können teilnehmen?", "a": "Bis zu 25 Kinder sind herzlich willkommen! Die maximale Teilnehmerzahl hängt vom Store ab.", "stores": ["alle"] },
+      { "q": "Wie lange dauert ein Kindergeburtstag?", "a": "Bis zu 2,5 Stunden – je nach Tempo und Alter der Kinder.", "stores": ["alle"] },
+      { "q": "Können wir Kuchen oder Snacks mitbringen?", "a": "Lieber nicht – mit fettigen Fingern haftet die Farbe auf der Keramik nicht richtig. Wir empfehlen, den Kuchen gemütlich zuhause zu essen.", "stores": ["alle"] },
+      { "q": "Welche Getränke gibt es?", "a": "Im Eventpreis von 10 € pro Kind ist bereits ein Getränk enthalten. Weitere Getränke verkaufen wir vor Ort – eigene müssen also nicht mitgebracht werden.", "stores": ["alle"] },
+      { "q": "Muss eine erwachsene Begleitperson dabei bleiben?", "a": "Ja, mindestens eine erwachsene Begleitperson sollte während des Geburtstags anwesend sein.", "stores": ["alle"] },
+      { "q": "Kann die Gruppengröße nachträglich reduziert werden?", "a": "Bei einer nachträglichen Reduzierung nach verbindlicher Buchung wird der bereits gezahlte Paketpreis für die entfallenden Kinder nicht erstattet.", "stores": ["alle"] }
+    ]
+  },
+  {
+    "category": "Material & Farben",
+    "items": [
+      { "q": "Sind die Farben ungiftig?", "a": "Ja, wir arbeiten ausschließlich mit lebensmittelechten Farben – also auch für die Kleinsten unbedenklich.", "stores": ["alle"] },
+      { "q": "Kann ich eigene Motive oder Vorlagen mitbringen?", "a": "Ja, sehr gerne!", "stores": ["alle"] },
+      { "q": "Was soll ich anziehen?", "a": "Farbe geht meistens aus der Kleidung raus – kommt aber aufs Waschen und Material an. Wir haben immer Schürzen für dich bereit!", "stores": ["alle"] }
+    ]
+  },
+  {
+    "category": "Preise & Bezahlung",
+    "items": [
+      { "q": "Was ist im Preis enthalten?", "a": "Bei uns ist alles inklusive – keine extra Kursgebühr, keine Farbgebühr. Du bezahlst nur das Keramikstück, das du dir aussuchst.", "stores": ["alle"] },
+      { "q": "Was kosten die Keramikstücke?", "a": "Die Preise liegen zwischen 14 und 95 € – je nach Größe des Stücks ist für jeden etwas dabei.", "stores": ["alle"] },
+      { "q": "Welche Zahlungsmittel akzeptiert ihr?", "a": "Wir akzeptieren sowohl Kartenzahlung als auch Bargeld.", "stores": ["alle"] },
+      { "q": "Gibt es Gutscheine?", "a": "Ja! Gutscheine gibt es online und bei uns im Laden. Sie sind in allen Stores einlösbar. <a href=\"gutscheine.html\">Zu den Gutscheinen</a>", "stores": ["alle"] }
+    ]
+  }
+]

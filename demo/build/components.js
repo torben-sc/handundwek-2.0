@@ -111,7 +111,7 @@ const storeCard = (store) =>
     </div>
     <div class="store-card__actions">
       <span class="store-card__cta link-arrow" aria-hidden="true">Zum Store</span>
-      ${button({ label: "Reservieren", url: `reservieren.html?store=${store.slug}`, variant: "primary", size: "sm", className: "card-action", attrs: `aria-label="${esc(store.name)} reservieren"` })}
+      ${button({ label: "Buchen", url: `buchen.html?store=${store.slug}`, variant: "primary", size: "sm", className: "card-action", attrs: `aria-label="${esc(store.name)} buchen"` })}
     </div>
   </div>
 </article>`;
@@ -130,14 +130,14 @@ const eventCard = (event, stores = []) => {
     <ul class="chip-list" aria-label="Stores">${storeNames.map((n) => `<li class="chip">${esc(n)}</li>`).join("")}</ul>
     <div class="event-card__footer">
       <span class="event-card__price">${esc(event.price)}</span>
-      ${button({ label: event.bookingType === "request" ? "Anfragen" : "Buchen", url: `buchung-event.html?event=${event.slug}`, variant: "primary", size: "sm", className: "card-action", attrs: `aria-label="${esc(event.title)} ${event.bookingType === "request" ? "anfragen" : "buchen"}"` })}
+      ${button({ label: "Buchen", url: `buchen.html?event=${event.slug}`, variant: "primary", size: "sm", className: "card-action", attrs: `aria-label="${esc(event.title)} buchen"` })}
     </div>
   </div>
 </article>`;
 };
 
 /* ---- Store Card – kompakt (Startseite) ----
-   Bild, Name, Adresse, "Heute …" (per JS aus der Liste ermittelt), aufklappbare Zeiten, Mehr Infos + Reservieren */
+   Bild, Name, Adresse, "Heute …" (per JS aus der Liste ermittelt), aufklappbare Zeiten, Mehr Infos + Buchen */
 const storeCardCompact = (store) =>
   `<article class="store-card store-card--compact">
   <div class="store-card__media">
@@ -157,14 +157,13 @@ const storeCardCompact = (store) =>
     </details>
     <div class="store-card__actions store-card__actions--split">
       ${button({ label: "Mehr Infos", url: `store-${store.slug}.html`, variant: "outline", size: "sm", className: "card-action", attrs: `aria-label="Mehr Infos zu ${esc(store.name)}"` })}
-      ${button({ label: "Reservieren", url: `reservieren.html?store=${store.slug}`, variant: "primary", size: "sm", className: "card-action", attrs: `aria-label="${esc(store.name)} reservieren"` })}
+      ${button({ label: "Buchen", url: `buchen.html?store=${store.slug}`, variant: "primary", size: "sm", className: "card-action", attrs: `aria-label="${esc(store.name)} buchen"` })}
     </div>
   </div>
 </article>`;
 
 /* ---- Event Card – kompakt (Startseite): Breitbild, Titel, Preis, Button ---- */
 const eventCardCompact = (event) => {
-  const verb = event.bookingType === "request" ? "Anfragen" : "Buchen";
   return `<article class="event-card event-card--compact">
   <div class="event-card__media">
     <img src="${event.image}" alt="${esc(event.imageAlt)}" loading="lazy" width="1024" height="683">
@@ -174,7 +173,7 @@ const eventCardCompact = (event) => {
     <h3 class="event-card__title"><a class="event-card__link" href="event-${event.slug}.html">${esc(event.title)}</a></h3>
     <div class="event-card__footer">
       <span class="event-card__price">${esc(event.price)}</span>
-      ${button({ label: verb, url: `buchung-event.html?event=${event.slug}`, variant: "primary", size: "sm", className: "card-action", attrs: `aria-label="${esc(event.title)} ${verb.toLowerCase()}"` })}
+      ${button({ label: "Buchen", url: `buchen.html?event=${event.slug}`, variant: "primary", size: "sm", className: "card-action", attrs: `aria-label="${esc(event.title)} buchen"` })}
     </div>
   </div>
 </article>`;
@@ -308,7 +307,7 @@ const siteHeader = (site, stores, active) => {
     </nav>
     <div class="site-header__actions">
       ${button({ label: "Kontakt", url: "kontakt.html", variant: "outline-light", size: "sm", attrs: active === "kontakt" ? `aria-current="page"` : "" })}
-      ${button({ label: "Reservieren", url: "reservieren.html", variant: "accent", size: "sm", attrs: active === "reservieren" ? `aria-current="page"` : "" })}
+      ${button({ label: "Buchen", url: "buchen.html", variant: "accent", size: "sm", attrs: active === "buchen" ? `aria-current="page"` : "" })}
       <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü öffnen"><span class="burger__bars"></span></button>
     </div>
   </div>
@@ -320,7 +319,7 @@ const siteHeader = (site, stores, active) => {
       </ul>
     </nav>
     <div class="mobile-menu__actions">
-      ${button({ label: "Jetzt reservieren", url: "reservieren.html", variant: "primary", size: "lg" })}
+      ${button({ label: "Buchen", url: "buchen.html", variant: "primary", size: "lg" })}
       ${button({ label: "Kontakt", url: "kontakt.html", variant: "outline", size: "lg" })}
     </div>
 </div>`;
@@ -390,7 +389,109 @@ ${siteFooter(site, stores)}
 </html>
 `;
 
+
+/* ==========================================================================
+   Bausteine für Unterseiten
+   ========================================================================== */
+
+/* ---- Detail-Hero (Store- und Eventseiten) ---- */
+const detailHero = ({ crumbs = [], media, badge = "", eyebrow = "", title, intro = "", facts = [], actions = "" }) =>
+  `<section class="detail-hero">
+  <div class="container">
+    ${crumbs.length ? breadcrumb(crumbs) : ""}
+    <div class="detail-hero__grid">
+      <div class="detail-hero__media">
+        ${media}
+        ${badge ? `<span class="detail-hero__badge">${badge}</span>` : ""}
+      </div>
+      <div class="detail-hero__content">
+        ${eyebrow ? `<span class="eyebrow">${esc(eyebrow)}</span>` : ""}
+        <h1 class="detail-hero__title">${title}</h1>
+        ${intro ? `<p class="detail-hero__intro">${intro}</p>` : ""}
+        ${facts.length ? `<div class="detail-hero__facts">${factList(facts)}</div>` : ""}
+        ${actions ? `<div class="btn-group">${actions}</div>` : ""}
+      </div>
+    </div>
+  </div>
+</section>`;
+
+/* ---- Faktenliste: [{ label, value (HTML erlaubt) }] ---- */
+const factList = (items) =>
+  `<dl class="fact-list">
+    ${items.map((f) => `<div class="fact-list__row"><dt>${esc(f.label)}</dt><dd>${f.value}</dd></div>`).join("\n    ")}
+  </dl>`;
+
+/* ---- Info-Karte ---- */
+const infoCard = ({ title, iconName = "", content, note = "" }) =>
+  `<article class="info-card">
+  <h3 class="info-card__title">${iconName ? icon[iconName] : ""}${esc(title)}</h3>
+  ${content}
+  ${note ? `<p class="info-card__note">${note}</p>` : ""}
+</article>`;
+
+/* ---- Häkchenliste ---- */
+const checkList = (items) => `<ul class="check-list">${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
+
+/* ---- CTA-Band (Seitenabschluss) ---- */
+const ctaBand = ({ title, text = "", actions }) =>
+  `<div class="cta-band">
+  <div>
+    <h2 class="cta-band__title">${esc(title)}</h2>
+    ${text ? `<p class="cta-band__text">${text}</p>` : ""}
+  </div>
+  <div class="btn-group">${actions}</div>
+</div>`;
+
+/* ---- Hinweisbox ---- */
+const notice = (html, cls = "") => `<p class="notice${cls ? " " + cls : ""}">${html}</p>`;
+
+/* ---- Demo-Hinweis nach "Absenden" (Formulare sind nicht funktional) ---- */
+const demoNote = (text = "Danke! Das ist eine Demo – es wurde nichts gesendet.") =>
+  `<p class="notice notice--success" data-demo-note hidden tabindex="-1" role="status"><strong>Demo:</strong> ${esc(text)}</p>`;
+
+/* ---- Formularfeld ----
+   type: text | email | tel | date | number | select | textarea ; options: [{value,label}] */
+let fieldCounter = 0;
+const field = ({ label, name, type = "text", required = false, options = [], full = false, placeholder = "", help = "", attrs = "" }) => {
+  const id = `f-${name}-${++fieldCounter}`;
+  const req = required ? " required" : "";
+  const ph = placeholder ? ` placeholder="${esc(placeholder)}"` : "";
+  const extra = attrs ? " " + attrs : "";
+  let control;
+  if (type === "select") {
+    control = `<select class="field__input" id="${id}" name="${name}"${req}${extra}>
+      ${options.map((o) => `<option value="${esc(o.value)}"${o.selected ? " selected" : ""}${o.disabled ? " disabled" : ""}>${esc(o.label)}</option>`).join("")}
+    </select>`;
+  } else if (type === "textarea") {
+    control = `<textarea class="field__input" id="${id}" name="${name}"${req}${ph}${extra}></textarea>`;
+  } else {
+    control = `<input class="field__input" id="${id}" name="${name}" type="${type}"${req}${ph}${extra}>`;
+  }
+  return `<div class="field${full ? " field--full" : ""}">
+    <label class="field__label" for="${id}">${esc(label)}${required ? ` <span class="req">(Pflicht)</span>` : ""}</label>
+    ${control}
+    ${help ? `<span class="field__help">${esc(help)}</span>` : ""}
+  </div>`;
+};
+
+const privacyCheckbox = () =>
+  `<label class="checkbox"><input type="checkbox" name="privacy" required> <span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten zur Bearbeitung meiner Anfrage zu.</span></label>`;
+
+/* ---- Filterleiste nach Store (FAQ, Events) ---- */
+const storeFilter = (stores, target, label = "Nach Store filtern", key = "stores") =>
+  `<div class="filter" role="group" aria-label="${esc(label)}" data-filter="${target}" data-filter-key="${key}">
+    <button class="filter__btn" type="button" data-filter-value="alle" aria-pressed="true">Alle Stores</button>
+    ${stores.map((s) => `<button class="filter__btn" type="button" data-filter-value="${s.slug}" aria-pressed="false">${esc(s.city)}</button>`).join("\n    ")}
+  </div>`;
+
+/* ---- Filterleiste mit freien Werten ---- */
+const filterBar = (values, target, label, key) =>
+  `<div class="filter" role="group" aria-label="${esc(label)}" data-filter="${target}" data-filter-key="${key}">
+    ${values.map((v, i) => `<button class="filter__btn" type="button" data-filter-value="${v.value}" aria-pressed="${i === 0}">${esc(v.label)}</button>`).join("\n    ")}
+  </div>`;
+
 module.exports = {
+  detailHero, factList, infoCard, checkList, ctaBand, notice, demoNote, field, privacyCheckbox, storeFilter, filterBar,
   esc, icon, button, section, sectionHeader, pageHero, breadcrumb, placeholderImg, storeImage,
   openingHours, addressLine, storeCard, storeCardCompact, eventCard, eventCardCompact, bento, faqItem, gallerySlider, sliderControls, steps,
   announcementBar, siteHeader, siteFooter, layout

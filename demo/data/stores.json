@@ -14,6 +14,7 @@
       "city": "Soest"
     },
     "mapsUrl": "https://maps.app.goo.gl/wGWqRsnxgcmmqYjZ6",
+    "bookingServiceId": "s_neuer_service_7676",
     "email": "kontakt@handundwerk-soest.de",
     "phone": "",
     "openingHours": [
@@ -92,6 +93,7 @@
       "city": "Menden"
     },
     "mapsUrl": "",
+    "bookingServiceId": "",
     "email": "[E-Mail folgt]",
     "phone": "",
     "openingHours": [
@@ -164,6 +166,7 @@
       "city": "Dortmund"
     },
     "mapsUrl": "",
+    "bookingServiceId": "",
     "email": "[E-Mail folgt]",
     "phone": "",
     "openingHours": [
@@ -236,6 +239,7 @@
       "city": "Bad Sassendorf"
     },
     "mapsUrl": "https://maps.app.goo.gl/FjhiMDcJ47qReqvL8",
+    "bookingServiceId": "s_demo_group",
     "email": "kontakt@handundwerk-soest.de",
     "phone": "",
     "openingHours": [

@@ -15,7 +15,7 @@
       "dropdown": "stores"
     },
     {
-      "label": "Events",
+      "label": "Events & Specials",
       "url": "events.html",
       "key": "events"
     },
@@ -32,8 +32,8 @@
   ],
   "footerNav": [
     {
-      "label": "Reservieren",
-      "url": "reservieren.html"
+      "label": "Buchen",
+      "url": "buchen.html"
     },
     {
       "label": "Events",
@@ -127,5 +127,106 @@
       "alt": "Hände bemalen einen Becher mit feinen Linien",
       "landscape": true
     }
-  ]
+  ],
+  "process": [
+    {
+      "title": "Aussuchen",
+      "text": "Wähle vor Ort deine Keramik – Tasse, Teller, Schale und mehr. Die Preise liegen zwischen 14 und 95 €.",
+      "image": "assets/images/img_4870.jpg",
+      "imageAlt": "Mitarbeiterin hält mehrere unbemalte Keramikbecher vor dem Regal"
+    },
+    {
+      "title": "Einweisung",
+      "text": "Wir erklären dir Farben und Techniken in Ruhe. Vorkenntnisse brauchst du nicht.",
+      "image": "assets/images/img_4912.jpg",
+      "imageAlt": "Mitarbeiterin erklärt Gästen das Farbregal"
+    },
+    {
+      "title": "Bemalen",
+      "text": "Gestalte dein Stück ganz nach deinen Vorstellungen. Wir helfen jederzeit gerne.",
+      "image": "assets/images/img_4707.jpeg",
+      "imageAlt": "Hände bemalen einen kleinen Becher mit feinem Pinsel"
+    },
+    {
+      "title": "Brennen & abholen",
+      "text": "Wir glasieren und brennen dein Stück. Spätestens nach 14 Tagen ist es abholbereit – wir sagen dir Bescheid.",
+      "image": "assets/images/brennen.jpg",
+      "imageAlt": "Keramik wird in den Brennofen gestellt"
+    }
+  ],
+  "priceFacts": [
+    {
+      "value": "14–95 €",
+      "label": "pro Keramikstück, je nach Größe"
+    },
+    {
+      "value": "0 €",
+      "label": "Kursgebühr – Farben, Glasur und Brennen inklusive"
+    },
+    {
+      "value": "10 € p. P.",
+      "label": "für Events und Gruppen, zzgl. Keramik, ein Getränk inklusive"
+    }
+  ],
+  "about": {
+    "title": "Ihr Lieben,",
+    "paragraphs": [
+      "Seit vielen Jahren bin ich mit Herz und Hingabe in der Handarbeit zuhause. Als Handarbeitslehrerin an der Waldorfschule Soest durfte ich unzählige Menschen begleiten, die Freude am Gestalten mit den eigenen Händen gefunden haben.",
+      "Für mich stand dabei nie Perfektion im Mittelpunkt. Entscheidend war immer der Prozess: das Formen, Spüren, Ausprobieren und das gemeinsame Lernen. Genau dort liegt für mich die besondere Wärme des Handwerks – eine Ruhe, die entsteht, wenn man ganz bei sich ist und etwas mit den eigenen Händen erschaffen darf.",
+      "Aus dieser Haltung heraus ist Hand und Werk entstanden: ein kreatives Wohnzimmer, in dem Menschen ohne Leistungsdruck zusammenkommen können. Die Philosophie des Wabi Sabi begleitet mich dabei – die Wertschätzung des Unvollkommenen, des Vergänglichen und des Einzigartigen jedes Moments.",
+      "Keramikbemalen bildet den Kern, doch der Raum öffnet sich bewusst für vieles, was Handarbeit lebendig macht: Häkeln, Stricken, textile Projekte und weitere handwerkliche Wege, die wachsen dürfen.",
+      "So hoffe ich, dass Hand und Werk ein Ort wird, an dem Menschen sich begegnen, einander stärken und miteinander schöpferisch werden – ein Ort, an dem die Freude am Tun sichtbar wird."
+    ],
+    "signature": "Nalan Schmitz – Taptik",
+    "image": "assets/images/ueber-uns.jpg",
+    "imageAlt": "Nalan Schmitz-Taptik bei der Handarbeit im Store",
+    "values": [
+      {
+        "title": "Ohne Leistungsdruck",
+        "text": "Bei uns zählt der Prozess, nicht das perfekte Ergebnis."
+      },
+      {
+        "title": "Wabi Sabi",
+        "text": "Wir schätzen das Unvollkommene und Einzigartige jedes Stücks."
+      },
+      {
+        "title": "Handwerk, das wächst",
+        "text": "Neben Keramik öffnen wir den Raum für Häkeln, Stricken und textile Projekte."
+      }
+    ]
+  },
+  "vouchers": {
+    "intro": "Ihr könnt unsere Gutscheine ganz einfach online kaufen oder einen schönen Papiergutschein vor Ort im Store erwerben. Alle Gutscheine sind in all unseren Stores einlösbar.",
+    "shopUrl": "https://handundwerk.requesthub.de/gutscheine",
+    "options": [
+      {
+        "title": "Online-Gutschein",
+        "text": "Wunschbetrag wählen, bezahlen und direkt per E-Mail erhalten – zum Ausdrucken oder Weiterleiten."
+      },
+      {
+        "title": "Papiergutschein",
+        "text": "Liebevoll gestaltet zum Verschenken – erhältlich in jedem unserer Stores."
+      }
+    ],
+    "stampCard": "Hol dir deine Stempelkarte direkt bei uns im Laden. Für jedes Teil erhältst du einen Stempel. Sobald du zehn Stempel gesammelt hast, darfst du dir ein Teil deiner Wahl bis zu 10 € kostenlos aussuchen. So sagen wir Danke für deine Treue zu Hand und Werk.",
+    "faq": [
+      {
+        "q": "Wie lange ist ein Gutschein gültig?",
+        "a": "Gutscheine können innerhalb der gesetzlichen Verjährungsfrist eingelöst werden."
+      },
+      {
+        "q": "Kann ich einen Gutschein in Teilen einlösen?",
+        "a": "Ja. Ein Restguthaben bleibt erhalten und kann bei einem späteren Besuch eingelöst werden. Eine Barauszahlung ist ausgeschlossen."
+      },
+      {
+        "q": "Kann ich einen online gekauften Gutschein zurückgeben?",
+        "a": "Für online erworbene Gutscheine gelten die gesetzlichen Bestimmungen zum Widerrufsrecht."
+      }
+    ]
+  },
+  "booking": {
+    "provider": "RequestHub",
+    "defaultUrl": "https://handundwerk.requesthub.de/buchen?sv=s_neuer_service_7676&sv=s_demo_group",
+    "baseUrl": "https://handundwerk.requesthub.de/buchen"
+  }
 }

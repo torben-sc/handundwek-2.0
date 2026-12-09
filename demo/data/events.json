@@ -27,6 +27,7 @@
       "bad-sassendorf"
     ],
     "bookingType": "request",
+    "bookingUrl": "",
     "featured": true,
     "dates": "Exklusive Termine nach Absprache"
   },
@@ -55,6 +56,7 @@
       "soest"
     ],
     "bookingType": "direct",
+    "bookingUrl": "https://handundwerk.requesthub.de/buchen?sv=1791650759247",
     "featured": true,
     "dates": "[Termine folgen]"
   },
@@ -84,6 +86,7 @@
       "bad-sassendorf"
     ],
     "bookingType": "direct",
+    "bookingUrl": "https://handundwerk.requesthub.de/buchen?sv=1791552205583",
     "featured": true,
     "dates": "Jeden Dienstag, 18:00 Uhr"
   },
@@ -114,6 +117,7 @@
       "bad-sassendorf"
     ],
     "bookingType": "request",
+    "bookingUrl": "https://handundwerk.requesthub.de/buchen?sv=s_kindergeburtstag_soest_40598c2,s_kindergeburtstag_soest_640866c&ps=s_kindergeburtstag_soest_40598c2",
     "featured": true,
     "dates": "auf Anfrage"
   },
@@ -142,6 +146,7 @@
       "bad-sassendorf"
     ],
     "bookingType": "request",
+    "bookingUrl": "https://handundwerk.requesthub.de/buchen?sv=1786987456779&sv=1788766079057",
     "featured": false,
     "dates": "auf Anfrage"
   },
@@ -170,6 +175,7 @@
       "bad-sassendorf"
     ],
     "bookingType": "request",
+    "bookingUrl": "https://handundwerk.requesthub.de/buchen?sv=1786689254382&sv=1786978092069",
     "featured": false,
     "dates": "auf Anfrage"
   },
@@ -197,6 +203,7 @@
       "bad-sassendorf"
     ],
     "bookingType": "request",
+    "bookingUrl": "https://handundwerk.requesthub.de/buchen?sv=1787669799651&sv=1787669875212",
     "featured": false,
     "dates": "auf Anfrage"
   },
@@ -224,6 +231,7 @@
       "bad-sassendorf"
     ],
     "bookingType": "request",
+    "bookingUrl": "https://handundwerk.requesthub.de/buchen?sv=s_demo_per_person&sv=1788767083846",
     "featured": false,
     "dates": "auf Anfrage"
   },
@@ -253,6 +261,7 @@
       "bad-sassendorf"
     ],
     "bookingType": "request",
+    "bookingUrl": "https://handundwerk.requesthub.de/buchen?sv=1777352874932&sv=1788767307084",
     "featured": false,
     "dates": "auf Anfrage"
   }

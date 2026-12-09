@@ -92,47 +92,84 @@
     });
   });
 
-  /* ---- Filter nach Standort (FAQ, Events) ----
-     <div data-filter="faq-list"> mit Buttons [data-filter-value]; Ziel-Elemente tragen data-stores="soest menden alle" */
+  /* ---- Filter (FAQ nach Store, Events nach Kategorie) ----
+     <div data-filter="ziel-id" data-filter-key="stores|category"> mit Buttons [data-filter-value].
+     Ziel-Elemente tragen data-stores="soest alle" bzw. data-category="special".
+     Gruppen [data-filter-group] werden ausgeblendet, wenn nichts darin sichtbar ist. */
   $$("[data-filter]").forEach((group) => {
     const target = document.getElementById(group.dataset.filter);
     if (!target) return;
+    const key = group.dataset.filterKey || "stores";
     const buttons = $$("[data-filter-value]", group);
     const empty = document.getElementById(group.dataset.filter + "-empty");
     const apply = (value) => {
       buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filterValue === value)));
       let visible = 0;
-      $$("[data-stores]", target).forEach((el) => {
-        const stores = el.dataset.stores.split(" ");
-        const show = value === "alle" || stores.includes(value) || stores.includes("alle");
+      $$(`[data-${key}]`, target).forEach((el) => {
+        const values = el.dataset[key].split(" ");
+        const show = value === "alle" || values.includes(value) || values.includes("alle");
         el.hidden = !show;
-        // Kartenraster: das <li> um die Karte ausblenden
-        if (el.parentElement.tagName === "LI" && el.parentElement.parentElement === target) el.parentElement.hidden = !show;
+        // Kartenraster: das umgebende <li> mit ausblenden
+        const li = el.parentElement.closest("li");
+        if (li && target.contains(li)) li.hidden = !show;
         if (show) visible++;
+      });
+      $$("[data-filter-group]", target).forEach((g) => {
+        g.hidden = !$$(`[data-${key}]`, g).some((el) => !el.hidden);
       });
       if (empty) empty.hidden = visible > 0;
     };
     buttons.forEach((b) => b.addEventListener("click", () => apply(b.dataset.filterValue)));
-    const preset = new URLSearchParams(location.search).get("store");
+    const preset = new URLSearchParams(location.search).get(key === "stores" ? "store" : key);
     apply(preset && buttons.some((b) => b.dataset.filterValue === preset) ? preset : "alle");
   });
 
-  /* ---- Store-Vorauswahl über ?store=… (Reservieren, Kontakt) ---- */
-  const storeParam = new URLSearchParams(location.search).get("store");
+  /* ---- Store-Vorauswahl über ?store=… (Kontakt) ---- */
+  const params = new URLSearchParams(location.search);
+  const storeParam = params.get("store");
   if (storeParam) {
-    const radio = $(`input[name="store"][value="${CSS.escape(storeParam)}"]`);
-    if (radio) radio.checked = true;
     const select = $(`select[name="store"]`);
     if (select && $(`option[value="${CSS.escape(storeParam)}"]`, select)) select.value = storeParam;
   }
-  // Ausgewählten Store in der Buchungsmaske anzeigen
-  const storeLabel = $("[data-selected-store]");
-  const syncStore = () => {
-    const checked = $(`input[name="store"]:checked`);
-    if (storeLabel) storeLabel.textContent = checked ? checked.dataset.label : "noch kein Store gewählt";
-  };
-  $$(`input[name="store"]`).forEach((r) => r.addEventListener("change", syncStore));
-  syncStore();
+
+  /* ---- Buchungsseite: RequestHub-Formular je nach ?event / ?store ---- */
+  const bookingData = $("#booking-data");
+  if (bookingData) {
+    const data = JSON.parse(bookingData.textContent);
+    const frame = $("[data-booking-frame]");
+    const link = $("[data-booking-link]");
+    const embed = $("[data-booking-embed]");
+    const missing = $("[data-booking-missing]");
+    const title = $("[data-booking-title]");
+    const offerSelect = $("[data-booking-offer]");
+    const show = (key, store) => {
+      const offer = data.offers[key] || data.offers[""];
+      let url = offer.url;
+      let label = offer.title;
+      if (!key && store && data.stores[store]) {
+        url = data.stores[store];
+        label = `Keramik bemalen in ${data.storeNames[store]}`;
+      }
+      title.textContent = label;
+      offerSelect.value = data.offers[key] ? key : "";
+      embed.hidden = !url;
+      missing.hidden = !!url;
+      if (url && frame.getAttribute("src") !== url) {
+        frame.src = url;
+        link.href = url;
+      }
+    };
+    show(params.get("event") || "", storeParam);
+    offerSelect.addEventListener("change", () => {
+      const key = offerSelect.value;
+      history.replaceState(null, "", key ? `?event=${key}` : location.pathname);
+      show(key, null);
+    });
+  }
+
+  /* ---- Datumsfelder: keine Vergangenheit ---- */
+  const isoToday = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  $$("input[type='date']").forEach((d) => (d.min = isoToday));
 
   /* ---- Demo-Formulare: kein Versand, nur Hinweis ---- */
   $$("form[data-demo]").forEach((form) => {
