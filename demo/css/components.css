@@ -4,20 +4,20 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   Button  (.btn, .btn--primary | --secondary | --outline | --ghost, --sm | --lg)
+   Button  (.btn, .btn--primary | --accent | --secondary | --outline | --light | --outline-light, --sm | --lg)
    -------------------------------------------------------------------------- */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  min-height: 48px;
-  padding: var(--space-3) var(--space-5);
-  border: 2px solid transparent;
+  min-height: 44px;
+  padding: 10px var(--space-5);
+  border: 1px solid transparent;
   border-radius: var(--radius-pill);
   font-family: var(--font-body);
   font-size: var(--fs-base);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-medium);
   line-height: 1.1;
   text-decoration: none;
   white-space: nowrap;
@@ -25,33 +25,36 @@
               border-color var(--duration) var(--ease), transform var(--duration) var(--ease),
               box-shadow var(--duration) var(--ease);
 }
-.btn:hover { transform: translateY(-1px); }
-.btn:active { transform: translateY(0); }
+
 .btn__icon { width: 1.1em; height: 1.1em; flex: none; }
 
-.btn--primary { background: var(--color-orange-strong); color: var(--color-white); }
-.btn--primary:hover { background: var(--color-orange-hover); color: var(--color-white); box-shadow: var(--shadow-sm); }
+.btn--primary { background: var(--color-bordeaux); color: var(--color-white); }
+.btn--primary:hover { background: var(--color-bordeaux-dark); color: var(--color-white); }
+
+/* Akzent: nur für den einen Reservieren-Button im Header */
+.btn--accent { background: var(--color-orange-strong); color: var(--color-white); }
+.btn--accent:hover { background: var(--color-orange-hover); color: var(--color-white); }
 
 .btn--secondary { background: var(--color-bordeaux); color: var(--color-white); }
 .btn--secondary:hover { background: var(--color-bordeaux-dark); color: var(--color-white); }
 
-.btn--outline { background: transparent; border-color: var(--color-bordeaux); color: var(--color-bordeaux); }
-.btn--outline:hover { background: var(--color-bordeaux); color: var(--color-white); }
+.btn--outline { background: transparent; border-color: rgba(88, 42, 47, 0.35); color: var(--color-bordeaux); }
+.btn--outline:hover { background: var(--color-blush); border-color: var(--color-bordeaux); color: var(--color-bordeaux); }
 
 .btn--light { background: var(--color-white); color: var(--color-bordeaux); }
 .btn--light:hover { background: var(--color-blush); color: var(--color-bordeaux); }
 
-.btn--outline-light { background: transparent; border-color: var(--color-white); color: var(--color-white); }
-.btn--outline-light:hover { background: var(--color-white); color: var(--color-bordeaux); }
+.btn--outline-light { background: transparent; border-color: rgba(255, 250, 245, 0.45); color: var(--color-white); }
+.btn--outline-light:hover { background: rgba(255, 250, 245, 0.12); border-color: var(--color-white); color: var(--color-white); }
 
-.btn--sm { min-height: 40px; padding: var(--space-2) var(--space-4); font-size: var(--fs-sm); }
-.btn--lg { min-height: 56px; padding: var(--space-4) var(--space-6); font-size: var(--fs-md); }
+.btn--sm { min-height: 36px; padding: 6px var(--space-4); font-size: var(--fs-sm); }
+.btn--lg { min-height: 48px; padding: var(--space-3) var(--space-6); font-size: var(--fs-base); }
 .btn--block { width: 100%; }
 
 /* Text-Link mit Pfeil */
 .link-arrow {
   display: inline-flex; align-items: center; gap: var(--space-2);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-medium);
   color: var(--color-link);
   text-decoration: none;
 }
@@ -208,7 +211,9 @@ body.menu-open { overflow: hidden; }
    Section  (.section, --alt | --warm | --dark, .section-header)
    -------------------------------------------------------------------------- */
 .section { padding-block: var(--space-section); }
-.section--alt { background: var(--color-surface-alt); }
+.section--alt { background: transparent; }
+/* Abschnitte nur durch feine Linien getrennt statt durch Farbflächen */
+.section + .section:not(.section--flush-top) { border-top: 1px solid var(--color-border); }
 .section--warm { background: var(--color-surface-warm); }
 .section--tight { padding-block: var(--space-8); }
 .section--flush-top { padding-top: 0; }
@@ -231,7 +236,7 @@ body.menu-open { overflow: hidden; }
   font-weight: var(--fw-bold);
   letter-spacing: var(--ls-eyebrow);
   text-transform: uppercase;
-  color: var(--color-orange-strong);
+  color: var(--color-text-muted);
 }
 
 /* --------------------------------------------------------------------------
@@ -249,7 +254,7 @@ body.menu-open { overflow: hidden; }
 /* --------------------------------------------------------------------------
    Hero (Startseite)  (.hero)
    -------------------------------------------------------------------------- */
-.hero { background: var(--color-blush); }
+.hero { border-bottom: 1px solid var(--color-border); }
 /* Bühne: vollbreit, Bilder blenden nacheinander ein */
 .hero__stage {
   position: relative;
@@ -374,12 +379,12 @@ body.menu-open { overflow: hidden; }
   display: flex; flex-direction: column;
   height: 100%;
   background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
   overflow: hidden;
-  transition: transform var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
+  transition: border-color var(--duration) var(--ease);
 }
-.store-card:hover, .store-card:focus-within { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.store-card:hover, .store-card:focus-within { border-color: rgba(88, 42, 47, 0.35); }
 .store-card__media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--color-sand); }
 .store-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease); }
 .store-card:hover .store-card__media img { transform: scale(1.04); }
@@ -415,12 +420,12 @@ body.menu-open { overflow: hidden; }
   display: flex; flex-direction: column;
   height: 100%;
   background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
   overflow: hidden;
-  transition: transform var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
+  transition: border-color var(--duration) var(--ease);
 }
-.event-card:hover, .event-card:focus-within { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.event-card:hover, .event-card:focus-within { border-color: rgba(88, 42, 47, 0.35); }
 .event-card__media { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--color-sand); }
 .event-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease); }
 .event-card:hover .event-card__media img { transform: scale(1.04); }
@@ -479,7 +484,7 @@ body.menu-open { overflow: hidden; }
   overflow: hidden;
   transition: transform var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
 }
-.bento__tile:hover, .bento__tile:focus-within { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.bento__tile:hover, .bento__tile:focus-within { box-shadow: 0 0 0 1px rgba(88, 42, 47, 0.35); }
 .bento__tile--large { grid-column: span 2; grid-row: span 2; }
 .bento__tile--wide { grid-column: span 2; }
 .bento__tile--small { grid-column: span 1; }
@@ -487,7 +492,7 @@ body.menu-open { overflow: hidden; }
 .bento__tile--blush { background: var(--color-blush); }
 .bento__tile--image { background: var(--color-bordeaux); color: var(--color-white); }
 /* Split: Text links, Bild rechts (für Motive, die nicht überdeckt werden sollen) */
-.bento__tile--split { flex-direction: row; align-items: stretch; background: var(--color-white); }
+.bento__tile--split { flex-direction: row; align-items: stretch; background: var(--color-white); border: 1px solid var(--color-border); }
 .bento__tile--split .bento__image { position: static; order: 2; width: 50%; height: auto; min-height: 100%; }
 .bento__tile--split .bento__content { display: flex; flex-direction: column; justify-content: flex-end; width: 50%; }
 .bento__tile--large.bento__tile--split { flex-direction: column; }
@@ -500,7 +505,7 @@ body.menu-open { overflow: hidden; }
   background: linear-gradient(0deg, rgba(62, 28, 32, 0.85) 0%, rgba(62, 28, 32, 0.25) 55%, rgba(62, 28, 32, 0) 100%);
 }
 .bento__content { position: relative; z-index: 1; padding: var(--space-5); }
-.bento__eyebrow { display: block; margin-bottom: var(--space-2); font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--color-orange-strong); }
+.bento__eyebrow { display: block; margin-bottom: var(--space-2); font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--color-text-muted); }
 .bento__tile--image .bento__eyebrow { color: var(--color-sand); }
 .bento__title { margin-bottom: var(--space-2); font-size: var(--fs-lg); }
 .bento__tile--large .bento__title { font-size: var(--fs-2xl); }
@@ -594,13 +599,12 @@ body.menu-open { overflow: hidden; }
    Steps  (.steps) – "So funktioniert's"
    -------------------------------------------------------------------------- */
 .steps { display: grid; grid-template-columns: repeat(var(--steps, 4), minmax(0, 1fr)); gap: var(--space-5); margin: 0; padding: 0; list-style: none; counter-reset: step; }
-.steps__item { position: relative; padding: var(--space-6) var(--space-5) var(--space-5); background: var(--color-white); border-radius: var(--radius-md); counter-increment: step; }
+.steps__item { position: relative; padding: var(--space-6) var(--space-5) var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-md); counter-increment: step; }
 .steps__item::before {
   content: counter(step);
   display: grid; place-items: center;
   width: 44px; height: 44px; margin-bottom: var(--space-4);
-  border-radius: var(--radius-round);
-  background: var(--color-sand);
+  border: 1px solid var(--color-border); border-radius: var(--radius-round);
   font-family: var(--font-heading); font-size: var(--fs-lg); color: var(--color-bordeaux);
 }
 .steps__title { margin-bottom: var(--space-2); font-size: var(--fs-lg); }

@@ -308,7 +308,7 @@ const siteHeader = (site, stores, active) => {
     </nav>
     <div class="site-header__actions">
       ${button({ label: "Kontakt", url: "kontakt.html", variant: "outline-light", size: "sm", attrs: active === "kontakt" ? `aria-current="page"` : "" })}
-      ${button({ label: "Reservieren", url: "reservieren.html", variant: "primary", size: "sm", attrs: active === "reservieren" ? `aria-current="page"` : "" })}
+      ${button({ label: "Reservieren", url: "reservieren.html", variant: "accent", size: "sm", attrs: active === "reservieren" ? `aria-current="page"` : "" })}
       <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü öffnen"><span class="burger__bars"></span></button>
     </div>
   </div>

@@ -31,3 +31,8 @@
     - „Schenken & stöbern“: Gutscheine ist die große Kachel (Bild oben, Text darunter), Galerie und Stempelkarte sind die kleinen Kacheln.
     - Der Footer zeigt nur noch, was weder im Header noch auf der Startseite verlinkt ist: Über uns, E-Mail, Social Media, Impressum, Datenschutz. Store-Liste und Navigationsspalte sind entfallen. `site.json → footerNav` wird nicht mehr verwendet.
 15. **Hero als vollbreiter Bild-Slider.** Die Bilder blenden alle 5 Sekunden über. Verwendet werden die Galeriebilder im Querformat (`site.json → gallery[].landscape`). Auf den Bildern steht nur die Überschrift. Text und Buttons (Standardgröße statt `lg`) stehen darunter auf Rosé. Ein Pause-Button hält den Bildwechsel an (WCAG 2.2.2). Bei „Bewegung reduzieren“ läuft der Slider nicht automatisch. Für WordPress sollten die Slider-Bilder mindestens 1600 px breit sein, die aktuellen Bilder sind nur 1024 px breit.
+16. **Schlichter: Buttons und Abschnitte zurückgenommen.**
+    - Buttons haben 1 px Rand, mittleres Schriftgewicht, sind etwas kleiner und heben sich beim Hover nicht an.
+    - `btn--primary` ist jetzt Bordeaux. Orange gibt es nur noch als `btn--accent`, und zwar einmal für „Reservieren“ im Header.
+    - Abschnitte werden durch feine Linien getrennt statt durch Farbflächen. Kleine Überschriften (Eyebrows) sind grau statt orange.
+    - Karten haben einen feinen Rahmen statt Schatten und heben sich beim Hover nicht an.
