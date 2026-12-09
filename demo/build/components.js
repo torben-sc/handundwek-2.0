@@ -22,8 +22,9 @@ const icon = {
 };
 
 /* ---- Button ---- */
-const button = ({ label, url = "#", variant = "primary", size = "", attrs = "", iconLeft = "" }) =>
-  `<a class="btn btn--${variant}${size ? ` btn--${size}` : ""}" href="${esc(url)}"${attrs ? " " + attrs : ""}>${iconLeft}${esc(label)}</a>`;
+// className: zusätzliche Klasse, z. B. "card-action" für Buttons über klickbaren Karten
+const button = ({ label, url = "#", variant = "primary", size = "", attrs = "", iconLeft = "", className = "" }) =>
+  `<a class="btn btn--${variant}${size ? ` btn--${size}` : ""}${className ? " " + className : ""}" href="${esc(url)}"${attrs ? " " + attrs : ""}>${iconLeft}${esc(label)}</a>`;
 
 /* ---- Section-Wrapper ---- */
 const section = ({ id = "", modifier = "", content, label = "" }) =>
@@ -108,7 +109,10 @@ const storeCard = (store) =>
       <p class="store-card__hours-title">Öffnungszeiten</p>
       ${openingHours(store, "compact")}
     </div>
-    <span class="store-card__cta link-arrow" aria-hidden="true">Zum Studio</span>
+    <div class="store-card__actions">
+      <span class="store-card__cta link-arrow" aria-hidden="true">Zum Studio</span>
+      ${button({ label: "Reservieren", url: `reservieren.html?store=${store.slug}`, variant: "primary", size: "sm", className: "card-action", attrs: `aria-label="${esc(store.name)} reservieren"` })}
+    </div>
   </div>
 </article>`;
 
@@ -126,7 +130,7 @@ const eventCard = (event, stores = []) => {
     <ul class="chip-list" aria-label="Standorte">${storeNames.map((n) => `<li class="chip">${esc(n)}</li>`).join("")}</ul>
     <div class="event-card__footer">
       <span class="event-card__price">${esc(event.price)}</span>
-      <span class="event-card__more link-arrow" aria-hidden="true">${event.bookingType === "request" ? "Anfragen" : "Buchen"}</span>
+      ${button({ label: event.bookingType === "request" ? "Anfragen" : "Buchen", url: `buchung-event.html?event=${event.slug}`, variant: "primary", size: "sm", className: "card-action", attrs: `aria-label="${esc(event.title)} ${event.bookingType === "request" ? "anfragen" : "buchen"}"` })}
     </div>
   </div>
 </article>`;

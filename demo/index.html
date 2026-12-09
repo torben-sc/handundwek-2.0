@@ -90,24 +90,24 @@
 </div>
 <main id="main">
 <section class="hero" aria-labelledby="hero-title">
-  <div class="container hero__grid">
+  <div class="hero__media">
+    <img class="hero__image" src="assets/images/hero.jpg" alt="Hände bemalen eine rosa Keramiktasse mit feinem Pinsel" width="2048" height="1365" fetchpriority="high">
+  </div>
+  <img class="hero__stamp" src="assets/images/logo.png" alt="" width="128" height="128">
+  <div class="container hero__inner">
     <div class="hero__content">
       <span class="eyebrow">Willkommen bei Hand und Werk</span>
       <h1 class="hero__title" id="hero-title">Keramik bemalen, <em>ganz ohne</em> Vorkenntnisse.</h1>
-      <p class="hero__text">Bei uns suchst du dir ein Keramikstück aus und bemalst es selbst. Unsere Studios funktionieren wie offene, kreative Workshops mit entspannter Atmosphäre. Du kannst spontan vorbeikommen oder kostenlos einen Tisch reservieren.</p>
+      <p class="hero__text">Such dir ein Keramikstück aus und bemal es selbst – in entspannter Workshop-Atmosphäre. Komm spontan vorbei oder reserviere kostenlos deinen Tisch.</p>
       <div class="hero__actions btn-group">
         <a class="btn btn--primary btn--lg" href="reservieren.html"><svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Tisch reservieren</a>
-        <a class="btn btn--outline btn--lg" href="#stores">Standorte ansehen</a>
+        <a class="btn btn--outline-light btn--lg" href="#stores">Standorte ansehen</a>
       </div>
       <ul class="hero__usps">
         <li>Reservierung kostenlos</li>
         <li>Farben, Glasur &amp; Brennen inklusive</li>
         <li>Für Jung und Alt</li>
       </ul>
-    </div>
-    <div class="hero__media">
-      <img class="hero__image" src="assets/images/hero.jpg" alt="Hände bemalen eine rosa Keramiktasse mit feinem Pinsel" width="2048" height="1365" fetchpriority="high">
-      <img class="hero__stamp" src="assets/images/logo.png" alt="" width="140" height="140">
     </div>
   </div>
 </section>
@@ -142,7 +142,10 @@
     <dt data-day="So">So</dt><dd>12:00–14:30, 15:00–17:30</dd>
   </dl>
     </div>
-    <span class="store-card__cta link-arrow" aria-hidden="true">Zum Studio</span>
+    <div class="store-card__actions">
+      <span class="store-card__cta link-arrow" aria-hidden="true">Zum Studio</span>
+      <a class="btn btn--primary btn--sm card-action" href="reservieren.html?store=soest" aria-label="Studio Soest reservieren">Reservieren</a>
+    </div>
   </div>
 </article></li>
       <li><article class="store-card">
@@ -165,7 +168,10 @@
     <dt data-day="So">So</dt><dd>[Zeiten folgen]</dd>
   </dl>
     </div>
-    <span class="store-card__cta link-arrow" aria-hidden="true">Zum Studio</span>
+    <div class="store-card__actions">
+      <span class="store-card__cta link-arrow" aria-hidden="true">Zum Studio</span>
+      <a class="btn btn--primary btn--sm card-action" href="reservieren.html?store=menden" aria-label="Studio Menden reservieren">Reservieren</a>
+    </div>
   </div>
 </article></li>
       <li><article class="store-card">
@@ -188,7 +194,10 @@
     <dt data-day="So">So</dt><dd>[Zeiten folgen]</dd>
   </dl>
     </div>
-    <span class="store-card__cta link-arrow" aria-hidden="true">Zum Studio</span>
+    <div class="store-card__actions">
+      <span class="store-card__cta link-arrow" aria-hidden="true">Zum Studio</span>
+      <a class="btn btn--primary btn--sm card-action" href="reservieren.html?store=dortmund" aria-label="Studio Dortmund reservieren">Reservieren</a>
+    </div>
   </div>
 </article></li>
       <li><article class="store-card">
@@ -209,7 +218,10 @@
     <dt data-day="So">So</dt><dd>12:00–14:30, 15:00–17:30</dd>
   </dl>
     </div>
-    <span class="store-card__cta link-arrow" aria-hidden="true">Zum Studio</span>
+    <div class="store-card__actions">
+      <span class="store-card__cta link-arrow" aria-hidden="true">Zum Studio</span>
+      <a class="btn btn--primary btn--sm card-action" href="reservieren.html?store=bad-sassendorf" aria-label="Studio Bad Sassendorf reservieren">Reservieren</a>
+    </div>
   </div>
 </article></li>
     </ul>
@@ -237,7 +249,7 @@
     <ul class="chip-list" aria-label="Standorte"><li class="chip">Soest</li><li class="chip">Bad Sassendorf</li></ul>
     <div class="event-card__footer">
       <span class="event-card__price">15 € Pauschale</span>
-      <span class="event-card__more link-arrow" aria-hidden="true">Anfragen</span>
+      <a class="btn btn--primary btn--sm card-action" href="buchung-event.html?event=babyfussabdruck" aria-label="Babyfußabdruck anfragen">Anfragen</a>
     </div>
   </div>
 </article></li>
@@ -252,7 +264,7 @@
     <ul class="chip-list" aria-label="Standorte"><li class="chip">Soest</li></ul>
     <div class="event-card__footer">
       <span class="event-card__price">[Preis folgt]</span>
-      <span class="event-card__more link-arrow" aria-hidden="true">Buchen</span>
+      <a class="btn btn--primary btn--sm card-action" href="buchung-event.html?event=weihnachtskugel-workshop" aria-label="Weihnachtskugel-Workshop buchen">Buchen</a>
     </div>
   </div>
 </article></li>
@@ -267,7 +279,7 @@
     <ul class="chip-list" aria-label="Standorte"><li class="chip">Bad Sassendorf</li></ul>
     <div class="event-card__footer">
       <span class="event-card__price">nur Keramikpreis</span>
-      <span class="event-card__more link-arrow" aria-hidden="true">Buchen</span>
+      <a class="btn btn--primary btn--sm card-action" href="buchung-event.html?event=kurgaeste-special" aria-label="Kurgäste-Special buchen">Buchen</a>
     </div>
   </div>
 </article></li>

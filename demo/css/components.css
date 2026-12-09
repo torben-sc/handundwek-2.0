@@ -41,6 +41,9 @@
 .btn--light { background: var(--color-white); color: var(--color-bordeaux); }
 .btn--light:hover { background: var(--color-blush); color: var(--color-bordeaux); }
 
+.btn--outline-light { background: transparent; border-color: var(--color-white); color: var(--color-white); }
+.btn--outline-light:hover { background: var(--color-white); color: var(--color-bordeaux); }
+
 .btn--sm { min-height: 40px; padding: var(--space-2) var(--space-4); font-size: var(--fs-sm); }
 .btn--lg { min-height: 56px; padding: var(--space-4) var(--space-6); font-size: var(--fs-md); }
 .btn--block { width: 100%; }
@@ -246,28 +249,49 @@ body.menu-open { overflow: hidden; }
 /* --------------------------------------------------------------------------
    Hero (Startseite)  (.hero)
    -------------------------------------------------------------------------- */
-.hero { position: relative; padding-block: var(--space-8); background: linear-gradient(180deg, var(--color-blush) 0%, var(--color-cream) 100%); overflow: hidden; }
-.hero__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: var(--space-8); }
-.hero__title { font-size: var(--fs-3xl); margin-bottom: var(--space-5); }
-.hero__title em { font-style: italic; color: var(--color-orange-strong); }
-.hero__text { max-width: 52ch; margin-bottom: var(--space-6); font-size: var(--fs-md); }
-.hero__actions { margin-bottom: var(--space-6); }
-.hero__usps { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: 0; padding: 0; list-style: none; font-size: var(--fs-sm); color: var(--color-text-muted); }
+.hero {
+  position: relative;
+  display: flex; align-items: flex-end;
+  min-height: clamp(520px, 72vh, 680px);
+  padding-block: var(--space-8);
+  overflow: hidden;
+  color: var(--color-white);
+  background: var(--color-bordeaux);
+}
+.hero__media { position: absolute; inset: 0; }
+.hero__image { width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+/* Verlauf für Lesbarkeit (Bordeaux statt Schwarz → Markenfarbe bleibt) */
+.hero__media::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(62, 28, 32, 0.88) 0%, rgba(62, 28, 32, 0.62) 45%, rgba(62, 28, 32, 0.10) 80%);
+}
+.hero__inner { position: relative; z-index: 1; width: 100%; }
+.hero__content { max-width: 620px; }
+.hero .eyebrow { color: var(--color-sand); }
+.hero__title { font-size: var(--fs-3xl); margin-bottom: var(--space-4); color: var(--color-white); }
+.hero__title em { font-style: italic; color: var(--color-sand); }
+.hero__text { max-width: 50ch; margin-bottom: var(--space-6); font-size: var(--fs-md); }
+.hero__actions { margin-bottom: var(--space-5); }
+.hero__usps { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: 0; padding: 0; list-style: none; font-size: var(--fs-sm); }
 .hero__usps li { display: flex; align-items: center; gap: var(--space-2); }
-.hero__usps li::before { content: ""; width: 8px; height: 8px; border-radius: var(--radius-round); background: var(--color-orange); }
-.hero__media { position: relative; }
-.hero__image { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); }
+.hero__usps li::before { content: ""; width: 8px; height: 8px; border-radius: var(--radius-round); background: var(--color-sand); }
 .hero__stamp {
-  position: absolute; left: -48px; bottom: -40px;
-  width: 140px; height: 140px;
-  filter: drop-shadow(0 10px 24px rgba(88, 42, 47, 0.18));
+  position: absolute; right: var(--gutter); top: var(--space-7); z-index: 1;
+  width: 128px; height: 128px;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.25));
   transform: rotate(-12deg);
 }
 @media (max-width: 899px) {
-  .hero { padding-top: var(--space-6); }
-  .hero__grid { grid-template-columns: 1fr; gap: var(--space-7); }
-  .hero__image { aspect-ratio: 4 / 3; }
-  .hero__stamp { width: 96px; height: 96px; left: auto; right: 16px; bottom: -32px; }
+  .hero { min-height: 560px; padding-block: var(--space-7) var(--space-6); }
+  .hero__image { object-position: 30% 50%; }
+  .hero__media::after { background: linear-gradient(0deg, rgba(62, 28, 32, 0.92) 0%, rgba(62, 28, 32, 0.70) 50%, rgba(62, 28, 32, 0.15) 100%); }
+  .hero__stamp { width: 84px; height: 84px; top: var(--space-5); }
+}
+@media (max-width: 599px) {
+  .hero { min-height: 0; padding-top: 180px; }
+  .hero__text { font-size: var(--fs-base); margin-bottom: var(--space-5); }
+  .hero__usps { display: none; }   /* auf dem Handy kürzer */
+  .hero__actions .btn { flex: 1 1 auto; }
 }
 
 /* --------------------------------------------------------------------------
@@ -340,7 +364,9 @@ body.menu-open { overflow: hidden; }
 .store-card__info { margin: 0; font-size: var(--fs-sm); }
 .store-card__hours { margin-top: auto; padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
 .store-card__hours-title { margin: 0 0 var(--space-2); font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--color-text-muted); }
-.store-card__cta { margin-top: var(--space-2); }
+.store-card__actions { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-2); }
+/* Button über der klickbaren Karten-Fläche (stretched link) */
+.card-action { position: relative; z-index: 2; }
 
 /* Öffnungszeiten (kompakt + Tabelle) */
 .hours { display: grid; grid-template-columns: auto 1fr; gap: 2px var(--space-3); margin: 0; font-size: var(--fs-sm); }
@@ -378,7 +404,6 @@ body.menu-open { overflow: hidden; }
 .event-card__text { margin: 0; font-size: var(--fs-sm); }
 .event-card__footer { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: auto; padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
 .event-card__price { font-weight: var(--fw-bold); font-size: var(--fs-sm); }
-.event-card__more { font-size: var(--fs-sm); }
 
 /* --------------------------------------------------------------------------
    Split Teaser  (.teaser) – Bild/Text nebeneinander

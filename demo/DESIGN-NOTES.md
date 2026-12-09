@@ -20,3 +20,5 @@
 6. **Navigation:** auf 4 Hauptpunkte reduziert (Stores ▾, Events, Gutscheine, FAQ & Ablauf). „Kontakt“ und „Reservieren“ stehen fest rechts. Der Header ist sticky, darüber sitzt eine schlanke Announcementbar.
 7. **Filter:** Pill-Chips (wie bei Makery) für FAQ und Events nach Standort.
 8. **Öffnungszeiten** nur in Storekacheln (kompakt) und auf den Standortseiten (Tabelle).
+9. **Hero mit Text über dem Bild** (wie bei Creative Space): vollflächiges Foto mit Bordeaux-Verlauf für die Lesbarkeit. Das spart vor allem auf dem Handy viel Höhe auf der Startseite.
+10. **Direkte Buchung aus den Kacheln:** Storekacheln haben einen Button „Reservieren“ (`reservieren.html?store=…`), Eventkacheln „Buchen“ bzw. „Anfragen“ (`buchung-event.html?event=…`). Die übrige Kachelfläche führt weiter zur Detailseite.

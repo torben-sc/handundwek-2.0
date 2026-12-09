@@ -6,24 +6,24 @@ module.exports = ({ site, stores, events }) => {
   const specials = events.filter((e) => e.category === "special" && e.featured);
 
   const hero = `<section class="hero" aria-labelledby="hero-title">
-  <div class="container hero__grid">
+  <div class="hero__media">
+    <img class="hero__image" src="assets/images/hero.jpg" alt="Hände bemalen eine rosa Keramiktasse mit feinem Pinsel" width="2048" height="1365" fetchpriority="high">
+  </div>
+  <img class="hero__stamp" src="assets/images/logo.png" alt="" width="128" height="128">
+  <div class="container hero__inner">
     <div class="hero__content">
       <span class="eyebrow">Willkommen bei Hand und Werk</span>
       <h1 class="hero__title" id="hero-title">Keramik bemalen, <em>ganz ohne</em> Vorkenntnisse.</h1>
-      <p class="hero__text">Bei uns suchst du dir ein Keramikstück aus und bemalst es selbst. Unsere Studios funktionieren wie offene, kreative Workshops mit entspannter Atmosphäre. Du kannst spontan vorbeikommen oder kostenlos einen Tisch reservieren.</p>
+      <p class="hero__text">Such dir ein Keramikstück aus und bemal es selbst – in entspannter Workshop-Atmosphäre. Komm spontan vorbei oder reserviere kostenlos deinen Tisch.</p>
       <div class="hero__actions btn-group">
         ${c.button({ label: "Tisch reservieren", url: "reservieren.html", variant: "primary", size: "lg", iconLeft: c.icon.calendar })}
-        ${c.button({ label: "Standorte ansehen", url: "#stores", variant: "outline", size: "lg" })}
+        ${c.button({ label: "Standorte ansehen", url: "#stores", variant: "outline-light", size: "lg" })}
       </div>
       <ul class="hero__usps">
         <li>Reservierung kostenlos</li>
         <li>Farben, Glasur &amp; Brennen inklusive</li>
         <li>Für Jung und Alt</li>
       </ul>
-    </div>
-    <div class="hero__media">
-      <img class="hero__image" src="assets/images/hero.jpg" alt="Hände bemalen eine rosa Keramiktasse mit feinem Pinsel" width="2048" height="1365" fetchpriority="high">
-      <img class="hero__stamp" src="assets/images/logo.png" alt="" width="140" height="140">
     </div>
   </div>
 </section>`;
