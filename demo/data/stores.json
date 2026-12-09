@@ -1,0 +1,296 @@
+[
+  {
+    "slug": "soest",
+    "name": "Studio Soest",
+    "city": "Soest",
+    "isPlaceholder": false,
+    "shortInfo": "Unser Stammstudio mitten in der Soester Altstadt – gemütlich, offen und nur zwei Gehminuten von den Parkplätzen entfernt.",
+    "description": "Bei uns suchst du dir ein Keramikstück aus und bemalst es selbst – ganz ohne Vorkenntnisse. Unser Studio funktioniert wie ein offener, kreativer Workshop mit entspannter Atmosphäre. Du kannst spontan vorbeikommen oder kostenlos einen Tisch reservieren.",
+    "image": "assets/images/studio-soest.jpg",
+    "imageAlt": "Das Studio Soest in der Salzgasse von außen",
+    "address": {
+      "street": "Salzgasse 3",
+      "zip": "59494",
+      "city": "Soest"
+    },
+    "mapsUrl": "https://maps.app.goo.gl/wGWqRsnxgcmmqYjZ6",
+    "email": "kontakt@handundwerk-soest.de",
+    "phone": "",
+    "openingHours": [
+      {
+        "day": "Mo",
+        "dayLong": "Montag",
+        "slots": []
+      },
+      {
+        "day": "Di",
+        "dayLong": "Dienstag",
+        "slots": []
+      },
+      {
+        "day": "Mi",
+        "dayLong": "Mittwoch",
+        "slots": [
+          "18:00–20:30"
+        ]
+      },
+      {
+        "day": "Do",
+        "dayLong": "Donnerstag",
+        "slots": [
+          "15:00–17:30",
+          "18:00–20:30"
+        ]
+      },
+      {
+        "day": "Fr",
+        "dayLong": "Freitag",
+        "slots": [
+          "15:00–17:30",
+          "18:00–20:30"
+        ]
+      },
+      {
+        "day": "Sa",
+        "dayLong": "Samstag",
+        "slots": [
+          "13:00–15:30",
+          "16:00–18:30"
+        ]
+      },
+      {
+        "day": "So",
+        "dayLong": "Sonntag",
+        "slots": [
+          "12:00–14:30",
+          "15:00–17:30"
+        ]
+      }
+    ],
+    "hoursNote": "Aktuelle Zeiten, auch an Feiertagen, findet ihr immer auf Google Maps.",
+    "parking": "C&A-Parkplatz oder Kress-Parkhaus, beides nur ca. 2 Gehminuten entfernt (kostenpflichtig).",
+    "accessibility": "Nur der Erdgeschossbereich ist zugänglich – Farben, Rohkeramik und Toilette liegen im ersten Stock. Wir helfen gern und machen die Farbeinweisung unten. Schreibt uns am besten vorher.",
+    "features": [
+      "Walk-ins willkommen",
+      "Gruppen bis 30 Personen",
+      "Kindergeburtstage"
+    ],
+    "hasKurgaesteSpecial": false
+  },
+  {
+    "slug": "menden",
+    "name": "Studio Menden",
+    "city": "Menden",
+    "isPlaceholder": true,
+    "shortInfo": "[Platzhalter] Kurzbeschreibung des Studios in Menden – Lage, Atmosphäre, Besonderheiten.",
+    "description": "[Platzhalter] Hier steht eine Beschreibung des Studios in Menden. Inhalte folgen vom Kunden.",
+    "image": "",
+    "imageAlt": "",
+    "address": {
+      "street": "[Straße & Hausnr.]",
+      "zip": "[PLZ]",
+      "city": "Menden"
+    },
+    "mapsUrl": "",
+    "email": "[E-Mail folgt]",
+    "phone": "",
+    "openingHours": [
+      {
+        "day": "Mo",
+        "dayLong": "Montag",
+        "slots": []
+      },
+      {
+        "day": "Di",
+        "dayLong": "Dienstag",
+        "slots": []
+      },
+      {
+        "day": "Mi",
+        "dayLong": "Mittwoch",
+        "slots": [
+          "[Zeiten folgen]"
+        ]
+      },
+      {
+        "day": "Do",
+        "dayLong": "Donnerstag",
+        "slots": [
+          "[Zeiten folgen]"
+        ]
+      },
+      {
+        "day": "Fr",
+        "dayLong": "Freitag",
+        "slots": [
+          "[Zeiten folgen]"
+        ]
+      },
+      {
+        "day": "Sa",
+        "dayLong": "Samstag",
+        "slots": [
+          "[Zeiten folgen]"
+        ]
+      },
+      {
+        "day": "So",
+        "dayLong": "Sonntag",
+        "slots": [
+          "[Zeiten folgen]"
+        ]
+      }
+    ],
+    "hoursNote": "[Platzhalter] Öffnungszeiten werden vom Kunden ergänzt.",
+    "parking": "[Platzhalter] Hinweise zum Parken folgen.",
+    "accessibility": "[Platzhalter] Hinweise zur Barrierefreiheit folgen.",
+    "features": [
+      "[Merkmal folgt]"
+    ],
+    "hasKurgaesteSpecial": false
+  },
+  {
+    "slug": "dortmund",
+    "name": "Studio Dortmund",
+    "city": "Dortmund",
+    "isPlaceholder": true,
+    "shortInfo": "[Platzhalter] Kurzbeschreibung des Studios in Dortmund – Lage, Atmosphäre, Besonderheiten.",
+    "description": "[Platzhalter] Hier steht eine Beschreibung des Studios in Dortmund. Inhalte folgen vom Kunden.",
+    "image": "",
+    "imageAlt": "",
+    "address": {
+      "street": "[Straße & Hausnr.]",
+      "zip": "[PLZ]",
+      "city": "Dortmund"
+    },
+    "mapsUrl": "",
+    "email": "[E-Mail folgt]",
+    "phone": "",
+    "openingHours": [
+      {
+        "day": "Mo",
+        "dayLong": "Montag",
+        "slots": []
+      },
+      {
+        "day": "Di",
+        "dayLong": "Dienstag",
+        "slots": []
+      },
+      {
+        "day": "Mi",
+        "dayLong": "Mittwoch",
+        "slots": [
+          "[Zeiten folgen]"
+        ]
+      },
+      {
+        "day": "Do",
+        "dayLong": "Donnerstag",
+        "slots": [
+          "[Zeiten folgen]"
+        ]
+      },
+      {
+        "day": "Fr",
+        "dayLong": "Freitag",
+        "slots": [
+          "[Zeiten folgen]"
+        ]
+      },
+      {
+        "day": "Sa",
+        "dayLong": "Samstag",
+        "slots": [
+          "[Zeiten folgen]"
+        ]
+      },
+      {
+        "day": "So",
+        "dayLong": "Sonntag",
+        "slots": [
+          "[Zeiten folgen]"
+        ]
+      }
+    ],
+    "hoursNote": "[Platzhalter] Öffnungszeiten werden vom Kunden ergänzt.",
+    "parking": "[Platzhalter] Hinweise zum Parken folgen.",
+    "accessibility": "[Platzhalter] Hinweise zur Barrierefreiheit folgen.",
+    "features": [
+      "[Merkmal folgt]"
+    ],
+    "hasKurgaesteSpecial": false
+  },
+  {
+    "slug": "bad-sassendorf",
+    "name": "Studio Bad Sassendorf",
+    "city": "Bad Sassendorf",
+    "isPlaceholder": false,
+    "shortInfo": "Hell, barrierefrei und mit großem Parkplatz direkt vor der Tür – plus Kurgäste-Special jeden Dienstag.",
+    "description": "Bei uns suchst du dir ein Keramikstück aus und bemalst es selbst – ganz ohne Vorkenntnisse. Unser Studio in Bad Sassendorf ist barrierefrei zugänglich und ideal für Rollstuhlfahrer:innen. Am Wochenende haben wir regulär geöffnet, dienstags gibt es zusätzlich unser Kurgäste-Special.",
+    "image": "assets/images/studio-bad-sassendorf.jpg",
+    "imageAlt": "Gast wählt Farben am großen Farbregal im Studio Bad Sassendorf",
+    "address": {
+      "street": "Kaiserstraße 3a",
+      "zip": "59505",
+      "city": "Bad Sassendorf"
+    },
+    "mapsUrl": "https://maps.app.goo.gl/FjhiMDcJ47qReqvL8",
+    "email": "kontakt@handundwerk-soest.de",
+    "phone": "",
+    "openingHours": [
+      {
+        "day": "Mo",
+        "dayLong": "Montag",
+        "slots": []
+      },
+      {
+        "day": "Di",
+        "dayLong": "Dienstag",
+        "slots": [
+          "18:00 Kurgäste-Special"
+        ]
+      },
+      {
+        "day": "Mi",
+        "dayLong": "Mittwoch",
+        "slots": []
+      },
+      {
+        "day": "Do",
+        "dayLong": "Donnerstag",
+        "slots": []
+      },
+      {
+        "day": "Fr",
+        "dayLong": "Freitag",
+        "slots": []
+      },
+      {
+        "day": "Sa",
+        "dayLong": "Samstag",
+        "slots": [
+          "13:00–15:30",
+          "16:00–18:30"
+        ]
+      },
+      {
+        "day": "So",
+        "dayLong": "Sonntag",
+        "slots": [
+          "12:00–14:30",
+          "15:00–17:30"
+        ]
+      }
+    ],
+    "hoursNote": "Aktuelle Zeiten, auch an Feiertagen, findet ihr immer auf Google Maps.",
+    "parking": "Großer Parkplatz direkt vor unserem Studio.",
+    "accessibility": "Rollstuhlgerecht: Wir haben eine Rampe, die wir auf Anfrage rauslegen, und barrierefreie Toiletten.",
+    "features": [
+      "Barrierefrei",
+      "Parkplatz vor der Tür",
+      "Kurgäste-Special"
+    ],
+    "hasKurgaesteSpecial": true
+  }
+]

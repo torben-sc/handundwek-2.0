@@ -1,0 +1,22 @@
+# Design-Notes – Hand und Werk Prototyp
+
+## Analyse der aktuellen Seite (handundwerk-soest.de)
+- **Farben:** Hintergrund Blush `#FBEBE1`, Text/Akzent Bordeaux-Braun `#582A2F`, Sekundär Braun `#744F39`, helles Creme `#F9F8F1`. Das Logo bringt Sand `#F1DBAD` (Kreis) und ein kräftiges Orange `#E84B12` (handgeschriebene Schrift).
+- **Schriften:** Überschriften *Noto Serif Display* (500, leicht negativer Zeichenabstand), Fließtext *Karla*. Beide sind im WordPress-Theme „Extendable“ lokal eingebunden. Der Prototyp nutzt dieselben Dateien lokal (kein Google-Fonts-CDN, DSGVO-freundlich).
+- **Logo:** runder Sand-Stempel mit handgeschriebenem Schriftzug, verspielt und handgemacht.
+- **Bildsprache:** warme, natürliche Fotos aus den Studios: Hände beim Malen, Pinsel, Keramik in Pastelltönen, Tageslicht.
+- **Schwächen:** 13 gleichrangige Menüpunkte in zwei Zeilen, kein klarer Haupt-CTA, auf dem Laptop schmale Inhalte mit sehr großen Abständen und uneinheitlich großen Bildern, Buttons als dünne Outline-Links, Öffnungszeiten auf einer eigenen Seite statt beim Standort.
+
+## Referenzen
+- **The Makery:** sehr sauberes 4-Spalten-Kartenraster, Bild oben mit fester Ratio, kleine Meta-Chips (Kategorie, Ort, Dauer), Filter als Pill-Chips über dem Raster, sanfter Schatten statt Rahmen.
+- **Creative Space:** ruhiger, warmer Off-White-Hintergrund, viel Weißraum, abwechselnde Bild/Text-Splits, kleine Eyebrow-Labels in Versalien, Pill-Buttons, klare Paket-Infos („Inkludiert: …“, Preis).
+
+## Abgeleitete Entscheidungen
+1. **Farbwelt bleibt:** Bordeaux für Text und Primär-Buttons, Blush und Sand als Sektionsflächen im Wechsel mit hellem Creme `#FFFAF5` für mehr Luft. Das Logo-Orange wird als Akzent genutzt. Für Buttons und Links gibt es eine dunklere, AA-konforme Variante `#C23B0C`.
+2. **Typografie-Hierarchie:** Noto Serif Display für H1–H3 in einer fluiden Skala (clamp), Karla 400/500 für Fließtext mit 17–18 px. Eyebrow-Labels in Karla, Versalien, gesperrt.
+3. **Raster:** Container mit max. 1280 px. Storekacheln 4-spaltig, Eventkacheln 3-spaltig ab 1024 px, 2-spaltig auf dem Tablet, 1-spaltig auf dem Handy. Bilder in fester Ratio (4:3 bzw. 3:2) mit `object-fit: cover`.
+4. **Karten:** 16 px Radius, kein Rahmen, sanfter Schatten. Beim Hover hebt sich die Karte um 4 px und das Bild zoomt leicht (1.04). Meta-Chips für Ort, Dauer und Preis.
+5. **Buttons:** einheitliche Pill-Buttons in drei Varianten (Primär = Akzent/Reservieren, Sekundär = Bordeaux, Outline) und zwei Größen.
+6. **Navigation:** auf 4 Hauptpunkte reduziert (Stores ▾, Events, Gutscheine, FAQ & Ablauf). „Kontakt“ und „Reservieren“ stehen fest rechts. Der Header ist sticky, darüber sitzt eine schlanke Announcementbar.
+7. **Filter:** Pill-Chips (wie bei Makery) für FAQ und Events nach Standort.
+8. **Öffnungszeiten** nur in Storekacheln (kompakt) und auf den Standortseiten (Tabelle).

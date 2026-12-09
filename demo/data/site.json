@@ -1,0 +1,119 @@
+{
+  "siteName": "Hand und Werk",
+  "tagline": "Keramik bemalen in Soest, Menden, Dortmund & Bad Sassendorf",
+  "announcement": {
+    "text": "🎄 Alle Keramikteile aus Buchungen bis zum 18.12. sind rechtzeitig vor Weihnachten abholbereit.",
+    "textShort": "🎄 Buchungen bis 18.12. sind vor Weihnachten abholbereit.",
+    "linkText": "Last-Minute-Gutschein",
+    "linkUrl": "gutscheine.html"
+  },
+  "mainNav": [
+    {
+      "label": "Stores",
+      "url": "stores.html",
+      "key": "stores",
+      "dropdown": "stores"
+    },
+    {
+      "label": "Events",
+      "url": "events.html",
+      "key": "events"
+    },
+    {
+      "label": "Gutscheine",
+      "url": "gutscheine.html",
+      "key": "gutscheine"
+    },
+    {
+      "label": "FAQ & Ablauf",
+      "url": "faq.html",
+      "key": "faq"
+    }
+  ],
+  "footerNav": [
+    {
+      "label": "Reservieren",
+      "url": "reservieren.html"
+    },
+    {
+      "label": "Events",
+      "url": "events.html"
+    },
+    {
+      "label": "Gutscheine",
+      "url": "gutscheine.html"
+    },
+    {
+      "label": "FAQ & Ablauf",
+      "url": "faq.html"
+    },
+    {
+      "label": "Galerie",
+      "url": "galerie.html"
+    }
+  ],
+  "email": "kontakt@handundwerk-soest.de",
+  "social": [
+    {
+      "network": "instagram",
+      "label": "Instagram",
+      "url": "https://www.instagram.com/"
+    },
+    {
+      "network": "facebook",
+      "label": "Facebook",
+      "url": "https://www.facebook.com/"
+    }
+  ],
+  "aboutShort": "Ein kreatives Wohnzimmer, in dem Menschen ohne Leistungsdruck zusammenkommen. Keramikbemalen bildet den Kern – inspiriert von Wabi Sabi, der Wertschätzung des Unvollkommenen.",
+  "gallery": [
+    {
+      "src": "assets/images/studio-soest.jpg",
+      "alt": "Das Studio Soest von außen bei Schnee"
+    },
+    {
+      "src": "assets/images/img_7826.jpeg",
+      "alt": "Bunte Fliesenwand mit gelbem Waschbecken im Studio"
+    },
+    {
+      "src": "assets/images/img_4815.jpeg",
+      "alt": "Person hält eine rot-weiß bemalte Schale"
+    },
+    {
+      "src": "assets/images/img_4707.jpeg",
+      "alt": "Hände bemalen einen kleinen Becher mit feinem Pinsel"
+    },
+    {
+      "src": "assets/images/studio-bad-sassendorf.jpg",
+      "alt": "Gast wählt Farben am großen Farbregal"
+    },
+    {
+      "src": "assets/images/img_7829.jpeg",
+      "alt": "Tisch mit Rohkeramik am Fenster"
+    },
+    {
+      "src": "assets/images/img_4797.jpeg",
+      "alt": "Hand bemalt eine blaue Keramikkugel mit Blattranken"
+    },
+    {
+      "src": "assets/images/img_4730.jpeg",
+      "alt": "Ein Dackel steht auf einem Tisch im Studio"
+    },
+    {
+      "src": "assets/images/img_4618.jpeg",
+      "alt": "Gast bemalt eine Schale in Rosa"
+    },
+    {
+      "src": "assets/images/img_4888.jpeg",
+      "alt": "Nahaufnahme: feine weiße Linien auf blauer Keramik"
+    },
+    {
+      "src": "assets/images/img_4930.jpeg",
+      "alt": "Pinsel setzt grüne Blätter in eine kleine Schale"
+    },
+    {
+      "src": "assets/images/img_4717.jpeg",
+      "alt": "Hände bemalen einen Becher mit feinen Linien"
+    }
+  ]
+}

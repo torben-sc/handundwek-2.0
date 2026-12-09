@@ -1,0 +1,120 @@
+/* ==========================================================================
+   Design-Tokens – Hand und Werk
+   Zentrale Quelle für Farben, Typo, Abstände, Radien, Schatten.
+   Mapping → theme.json siehe WORDPRESS-NOTES.md
+   ========================================================================== */
+
+@font-face {
+  font-family: "Karla";
+  src: url("../assets/fonts/karla.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Serif Display";
+  src: url("../assets/fonts/noto-serif-display.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ---- Farben (Palette) ---- */
+  --color-bordeaux: #582A2F;        /* Haupttext, Primärfarbe der alten Seite */
+  --color-bordeaux-dark: #3E1C20;
+  --color-brown: #744F39;           /* Sekundär */
+  --color-blush: #FBEBE1;           /* Hintergrund alte Seite */
+  --color-blush-deep: #F5DCCD;
+  --color-sand: #F1DBAD;            /* Logo-Kreis */
+  --color-sand-light: #F8EDD5;
+  --color-cream: #FFFAF5;           /* neuer, hellerer Grund */
+  --color-white: #FFFFFF;
+  --color-orange: #E84B12;          /* Logo-Schrift, nur dekorativ */
+  --color-orange-strong: #C23B0C;   /* AA-konform auf Weiß/Creme (≈5.3:1) */
+  --color-orange-hover: #A3300A;
+
+  /* ---- Semantische Farben ---- */
+  --color-bg: var(--color-cream);
+  --color-surface: var(--color-white);
+  --color-surface-alt: var(--color-blush);
+  --color-surface-warm: var(--color-sand-light);
+  --color-text: var(--color-bordeaux);
+  --color-text-muted: #7A5559;      /* ≈5.6:1 auf Creme */
+  --color-heading: var(--color-bordeaux);
+  --color-link: var(--color-orange-strong);
+  --color-link-hover: var(--color-orange-hover);
+  --color-border: #EAD6CA;
+  --color-focus: var(--color-orange-strong);
+  --color-on-dark: var(--color-cream);
+  --color-success-bg: #E6F0E3;
+  --color-success-text: #2F5429;
+
+  /* ---- Schriften ---- */
+  --font-heading: "Noto Serif Display", Georgia, "Times New Roman", serif;
+  --font-body: "Karla", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* ---- Schriftgrößen (fluide, 390px → 1280px) ---- */
+  --fs-xs: 0.8125rem;                                   /* 13px */
+  --fs-sm: 0.9375rem;                                   /* 15px */
+  --fs-base: 1.0625rem;                                 /* 17px */
+  --fs-md: 1.1875rem;                                   /* 19px */
+  --fs-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);      /* 20 → 24 */
+  --fs-xl: clamp(1.5rem, 1.25rem + 1vw, 2rem);          /* 24 → 32 */
+  --fs-2xl: clamp(1.875rem, 1.4rem + 1.9vw, 2.75rem);   /* 30 → 44 */
+  --fs-3xl: clamp(2.25rem, 1.5rem + 3vw, 4rem);         /* 36 → 64 */
+
+  --lh-tight: 1.12;
+  --lh-snug: 1.3;
+  --lh-body: 1.6;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-bold: 700;
+  --ls-heading: -0.02em;
+  --ls-eyebrow: 0.14em;
+
+  /* ---- Abstände (4px-Raster) ---- */
+  --space-1: 0.25rem;   /* 4  */
+  --space-2: 0.5rem;    /* 8  */
+  --space-3: 0.75rem;   /* 12 */
+  --space-4: 1rem;      /* 16 */
+  --space-5: 1.5rem;    /* 24 */
+  --space-6: 2rem;      /* 32 */
+  --space-7: 3rem;      /* 48 */
+  --space-8: 4rem;      /* 64 */
+  --space-9: 6rem;      /* 96 */
+  --space-section: clamp(3.5rem, 2rem + 5vw, 7rem);
+  --gutter: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+
+  /* ---- Layout ---- */
+  --container-max: 1280px;
+  --container-narrow: 820px;
+  --header-height: 76px;
+  --announcement-height: 40px;
+
+  /* ---- Radien ---- */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+  --radius-round: 50%;
+
+  /* ---- Schatten ---- */
+  --shadow-sm: 0 1px 2px rgba(88, 42, 47, 0.06), 0 2px 8px rgba(88, 42, 47, 0.05);
+  --shadow-md: 0 2px 4px rgba(88, 42, 47, 0.06), 0 12px 28px rgba(88, 42, 47, 0.10);
+  --shadow-lg: 0 24px 60px rgba(88, 42, 47, 0.16);
+
+  /* ---- Bewegung ---- */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration: 220ms;
+
+  /* ---- Breakpoints (Dokumentation; in Media Queries als Literal genutzt) ----
+     --bp-sm: 600px   Handy quer / kleine Tablets
+     --bp-md: 900px   Tablet
+     --bp-lg: 1100px  Laptop: Desktop-Navigation ab hier
+     --bp-xl: 1280px  Desktop                                        */
+  --bp-sm: 600px;
+  --bp-md: 900px;
+  --bp-lg: 1100px;
+  --bp-xl: 1280px;
+}

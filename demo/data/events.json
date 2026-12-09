@@ -1,0 +1,259 @@
+[
+  {
+    "slug": "babyfussabdruck",
+    "title": "Babyfußabdruck",
+    "category": "special",
+    "categoryLabel": "Special",
+    "teaser": "Eine ganz besondere Erinnerung oder ein persönliches Geschenk: der Fußabdruck eures Babys auf Keramik.",
+    "description": [
+      "Eine ganz besondere Erinnerung für euch oder ein schönes persönliches Geschenk.",
+      "Unsere Babyfußabdrücke finden zu exklusiven Terminen nach vorheriger Absprache statt. Wenn ihr einen Babyfußabdruck machen möchtet, kontaktiert uns einfach und wir vereinbaren gemeinsam einen passenden Termin.",
+      "Den Abdruck könnt ihr zum Beispiel auf einem kleinen Anhänger, einer Tasse, einem Teller oder vielen weiteren Keramikstücken verewigen.",
+      "Wenn ihr die Keramik rund um den Abdruck noch selbst gestalten möchtet, empfehlen wir euch sehr, eine Begleitperson mitzubringen, die sich währenddessen um das Baby kümmern kann. So habt ihr etwas mehr Ruhe und könnt selbst kreativ werden."
+    ],
+    "image": "assets/images/babyfuss.jpg",
+    "imageAlt": "Babyhand und -fuß in den Händen der Eltern",
+    "price": "15 € Pauschale",
+    "priceNote": "zzgl. Keramik nach Wahl",
+    "duration": "30 Minuten",
+    "groupSize": "1 Familie",
+    "includes": [
+      "ein exklusiver 30-Minuten-Termin",
+      "Unterstützung durch unsere Mitarbeiter:innen beim Anfertigen des Babyfußabdrucks",
+      "ein Getränk"
+    ],
+    "stores": [
+      "soest",
+      "bad-sassendorf"
+    ],
+    "bookingType": "request",
+    "featured": true,
+    "dates": "Exklusive Termine nach Absprache"
+  },
+  {
+    "slug": "weihnachtskugel-workshop",
+    "title": "Weihnachtskugel-Workshop",
+    "category": "special",
+    "categoryLabel": "Workshop",
+    "teaser": "Gestaltet drei individuelle Weihnachtskugeln bei Punsch, Leckereien und Weihnachtsstimmung!",
+    "description": [
+      "Gestaltet drei individuelle Weihnachtskugeln bei Punsch, Leckereien und Weihnachtsstimmung!",
+      "[Platzhalter] Ausführliche Beschreibung des Workshops: Ablauf, Termine, Dauer und Teilnehmerzahl folgen vom Kunden."
+    ],
+    "image": "assets/images/img_4888.jpeg",
+    "imageAlt": "Hand gestaltet eine blau grundierte Keramikkugel",
+    "price": "[Preis folgt]",
+    "priceNote": "",
+    "duration": "[Dauer folgt]",
+    "groupSize": "[Teilnehmerzahl folgt]",
+    "includes": [
+      "drei Keramik-Weihnachtskugeln",
+      "Punsch und Leckereien",
+      "Farben, Glasur und Brennen"
+    ],
+    "stores": [
+      "soest"
+    ],
+    "bookingType": "direct",
+    "featured": true,
+    "dates": "[Termine folgen]"
+  },
+  {
+    "slug": "kurgaeste-special",
+    "title": "Kurgäste-Special",
+    "category": "special",
+    "categoryLabel": "Special",
+    "teaser": "Jeden Dienstag um 18 Uhr in Bad Sassendorf – mit Schnellbrand, sodass ihr eure Keramik schon am Wochenende abholen könnt.",
+    "description": [
+      "Jeden Dienstag um 18 Uhr kannst du bei uns in Bad Sassendorf deine eigene Keramik gestalten.",
+      "Das Beste daran: Deine Keramik wird besonders schnell gebrannt, sodass du sie noch in derselben Woche am Samstag oder Sonntag abholen und mit nach Hause nehmen kannst!",
+      "Du zahlst nur die Keramik, die du dir aussuchst. Die Farben, Materialien, das Glasieren und Brennen sind bereits im Keramikpreis enthalten."
+    ],
+    "image": "assets/images/kurgaeste.jpeg",
+    "imageAlt": "Hand bemalt eine rosa Tasse mit feinem Pinsel",
+    "price": "nur Keramikpreis",
+    "priceNote": "viele Stücke zwischen 20 und 45 €",
+    "duration": "ab 18:00 Uhr",
+    "groupSize": "Einzelpersonen & kleine Gruppen",
+    "includes": [
+      "Farben und Materialien",
+      "ausführliche Einweisung",
+      "Glasieren und Schnellbrand – Abholung am Wochenende"
+    ],
+    "stores": [
+      "bad-sassendorf"
+    ],
+    "bookingType": "direct",
+    "featured": true,
+    "dates": "Jeden Dienstag, 18:00 Uhr"
+  },
+  {
+    "slug": "kindergeburtstag",
+    "title": "Kindergeburtstag",
+    "category": "anlass",
+    "categoryLabel": "Anlass",
+    "teaser": "Feiert einen kreativen Kindergeburtstag bei uns, bemalt gemeinsam Keramik und gestaltet eure eigenen kleinen Kunstwerke!",
+    "description": [
+      "Feiert einen kreativen Kindergeburtstag bei uns, bemalt gemeinsam Keramik und gestaltet eure eigenen kleinen Kunstwerke!",
+      "Wir empfehlen unsere Kindergeburtstage ab 8 Jahren. Mindestens eine erwachsene Begleitperson sollte während des Geburtstags anwesend sein.",
+      "Nach etwa 1–3 Wochen sind eure Kunstwerke abholbereit. Ihr werdet per E-Mail benachrichtigt."
+    ],
+    "image": "assets/images/img_5957.jpg",
+    "imageAlt": "Kinder suchen sich Farben am Farbregal aus",
+    "price": "10 € pro Kind",
+    "priceNote": "zzgl. Keramik, ein Getränk inklusive",
+    "duration": "bis zu 2,5 Stunden",
+    "groupSize": "bis zu 25 Kinder",
+    "includes": [
+      "ein Getränk pro Kind",
+      "Farbeinweisung und Betreuung",
+      "Glasieren und Brennen"
+    ],
+    "stores": [
+      "soest",
+      "bad-sassendorf"
+    ],
+    "bookingType": "request",
+    "featured": true,
+    "dates": "auf Anfrage"
+  },
+  {
+    "slug": "jga",
+    "title": "JGA",
+    "category": "anlass",
+    "categoryLabel": "Anlass",
+    "teaser": "Verbringt euren JGA kreativ bei uns, bemalt gemeinsam Keramik und gestaltet eure persönlichen Erinnerungsstücke an einen besonderen Tag.",
+    "description": [
+      "Verbringt euren JGA kreativ bei uns, bemalt gemeinsam Keramik und gestaltet eure persönlichen Erinnerungsstücke an einen besonderen Tag."
+    ],
+    "image": "assets/images/img_4618.jpeg",
+    "imageAlt": "Gast bemalt eine Schale in Rosa",
+    "price": "10 € p. P.",
+    "priceNote": "zzgl. Keramik, ein Getränk inklusive",
+    "duration": "[Dauer folgt]",
+    "groupSize": "bis zu 30 Personen",
+    "includes": [
+      "ein Getränk pro Person",
+      "alkoholfreier Sekt auf Wunsch",
+      "Glasieren und Brennen"
+    ],
+    "stores": [
+      "soest",
+      "bad-sassendorf"
+    ],
+    "bookingType": "request",
+    "featured": false,
+    "dates": "auf Anfrage"
+  },
+  {
+    "slug": "weihnachtsfeier",
+    "title": "Weihnachtsfeier",
+    "category": "anlass",
+    "categoryLabel": "Anlass",
+    "teaser": "Bemalt gemeinsam Keramik und verbringt eine gemütliche Weihnachtsfeier bei uns – mit Plätzchen und ganz viel kreativer Zeit.",
+    "description": [
+      "Bemalt gemeinsam Keramik und verbringt eine gemütliche Weihnachtsfeier bei uns – mit Plätzchen und ganz viel kreativer Zeit in besonderer Atmosphäre."
+    ],
+    "image": "assets/images/studio-soest.jpg",
+    "imageAlt": "Das Studio Soest von außen bei Schnee",
+    "price": "10 € p. P.",
+    "priceNote": "zzgl. Keramik, ein Getränk inklusive",
+    "duration": "[Dauer folgt]",
+    "groupSize": "bis zu 30 Personen",
+    "includes": [
+      "ein Getränk pro Person",
+      "Plätzchen",
+      "Glasieren und Brennen"
+    ],
+    "stores": [
+      "soest",
+      "bad-sassendorf"
+    ],
+    "bookingType": "request",
+    "featured": false,
+    "dates": "auf Anfrage"
+  },
+  {
+    "slug": "babyparty",
+    "title": "Babyparty",
+    "category": "anlass",
+    "categoryLabel": "Anlass",
+    "teaser": "Bemalt gemeinsam Keramik und verbringt eine kreative Babyparty bei uns – mit euren Liebsten und ganz besonderen Erinnerungen.",
+    "description": [
+      "Bemalt gemeinsam Keramik und verbringt eine kreative Babyparty bei uns – mit euren Liebsten und ganz besonderen Erinnerungen an diesen schönen Tag."
+    ],
+    "image": "assets/images/img_4937.jpeg",
+    "imageAlt": "Schale mit rosa Punkten wird bemalt",
+    "price": "10 € p. P.",
+    "priceNote": "zzgl. Keramik, ein Getränk inklusive",
+    "duration": "[Dauer folgt]",
+    "groupSize": "bis zu 30 Personen",
+    "includes": [
+      "ein Getränk pro Person",
+      "Glasieren und Brennen"
+    ],
+    "stores": [
+      "soest",
+      "bad-sassendorf"
+    ],
+    "bookingType": "request",
+    "featured": false,
+    "dates": "auf Anfrage"
+  },
+  {
+    "slug": "geburtstag",
+    "title": "Geburtstag",
+    "category": "anlass",
+    "categoryLabel": "Anlass",
+    "teaser": "Feiert euren Geburtstag kreativ bei uns, bemalt gemeinsam Keramik und verbringt eine besondere Zeit mit euren Liebsten.",
+    "description": [
+      "Feiert euren Geburtstag kreativ bei uns, bemalt gemeinsam Keramik und verbringt eine besondere Zeit mit euren Liebsten."
+    ],
+    "image": "assets/images/img_4907.jpeg",
+    "imageAlt": "Mehrere Gäste bemalen gemeinsam Keramik",
+    "price": "10 € p. P.",
+    "priceNote": "zzgl. Keramik, ein Getränk inklusive",
+    "duration": "[Dauer folgt]",
+    "groupSize": "bis zu 30 Personen",
+    "includes": [
+      "ein Getränk pro Person",
+      "Glasieren und Brennen"
+    ],
+    "stores": [
+      "soest",
+      "bad-sassendorf"
+    ],
+    "bookingType": "request",
+    "featured": false,
+    "dates": "auf Anfrage"
+  },
+  {
+    "slug": "gruppen-teams",
+    "title": "Gruppen & Teams",
+    "category": "anlass",
+    "categoryLabel": "Anlass",
+    "teaser": "Ab sieben Personen könnt ihr eure kreative Auszeit als Event bei uns buchen – perfekt für Teams, Vereine und größere Gruppen.",
+    "description": [
+      "Ab sieben Personen könnt ihr eure kreative Auszeit als Event bei uns buchen – perfekt für Teams, Vereine und größere Gruppen.",
+      "Das Studio kann auch exklusiv gemietet werden – schreibt uns einfach an und wir besprechen alles gemeinsam."
+    ],
+    "image": "assets/images/img_4717.jpeg",
+    "imageAlt": "Hände bemalen einen Becher mit feinen Linien",
+    "price": "10 € p. P.",
+    "priceNote": "zzgl. Keramik, ein Getränk inklusive",
+    "duration": "[Dauer folgt]",
+    "groupSize": "7 bis 30 Personen",
+    "includes": [
+      "ein Getränk pro Person",
+      "auf Wunsch exklusive Studiomiete",
+      "Glasieren und Brennen"
+    ],
+    "stores": [
+      "soest",
+      "bad-sassendorf"
+    ],
+    "bookingType": "request",
+    "featured": false,
+    "dates": "auf Anfrage"
+  }
+]
