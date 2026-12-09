@@ -1,5 +1,5 @@
 /* Startseite – index.html
-   Sektionen: Hero → Stores → Special Events → Gutscheine → Galerie → So funktioniert's → CTA */
+   Sektionen: Hero → Stores (kompakt) → Special Events (kompakt) → Bento (Galerie, Gutscheine, Ablauf, Stempelkarte) */
 const c = require("../components");
 
 module.exports = ({ site, stores, events }) => {
@@ -35,11 +35,10 @@ module.exports = ({ site, stores, events }) => {
       eyebrow: "Unsere Studios",
       title: "Vier Studios, ein Gefühl",
       id: "stores-title",
-      intro: "Such dir dein Studio aus – überall gilt: Keramik aussuchen, Platz nehmen, kreativ werden.",
       action: `<a class="link-arrow" href="stores.html">Alle Standorte</a>`
     })}
-    <ul class="card-grid card-grid--4">
-      ${stores.map((s) => `<li>${c.storeCard(s)}</li>`).join("\n      ")}
+    <ul class="card-grid card-grid--4 card-grid--swipe" aria-label="Studios">
+      ${stores.map((s) => `<li>${c.storeCardCompact(s)}</li>`).join("\n      ")}
     </ul>`
   });
 
@@ -51,77 +50,24 @@ module.exports = ({ site, stores, events }) => {
       eyebrow: "Specials & Workshops",
       title: "Besondere Momente in Keramik",
       id: "specials-title",
-      intro: "Ob Babyfußabdruck, Workshop oder Kurgäste-Special – jedes Event hat seine eigene Seite mit allen Infos und Buchung.",
-      action: c.button({ label: "Alle Events", url: "events.html", variant: "outline" })
+      action: `<a class="link-arrow" href="events.html">Alle Events</a>`
     })}
-    <ul class="card-grid card-grid--3">
-      ${specials.map((e) => `<li>${c.eventCard(e, stores)}</li>`).join("\n      ")}
+    <ul class="card-grid card-grid--3 card-grid--swipe" aria-label="Special Events">
+      ${specials.map((e) => `<li>${c.eventCardCompact(e)}</li>`).join("\n      ")}
     </ul>`
   });
 
-  const voucherSection = c.section({
-    id: "gutscheine",
-    label: "voucher-title",
-    content: `<div class="teaser">
-      <div class="teaser__media">
-        <img class="teaser__image teaser__image--contain" src="assets/images/gutschein.png" alt="Hand und Werk Geschenkgutschein als Karte mit Umschlag" loading="lazy" width="1024" height="512">
-      </div>
-      <div class="teaser__content">
-        <span class="eyebrow">Gutscheine</span>
-        <h2 class="teaser__title" id="voucher-title">Verschenke kreative Zeit!</h2>
-        <p class="teaser__text">Ihr könnt unsere Gutscheine ganz einfach online kaufen oder einen schönen Papiergutschein vor Ort im Studio erwerben. Alle Gutscheine sind in all unseren Studios einlösbar.</p>
-        <div class="btn-group">
-          ${c.button({ label: "Gutschein kaufen", url: "gutscheine.html", variant: "secondary" })}
-        </div>
-        <div class="teaser__aside">
-          <h3>Unsere Stempelkarte</h3>
-          <p>Für jedes Teil erhältst du einen Stempel. Sobald du zehn Stempel gesammelt hast, darfst du dir ein Teil deiner Wahl bis zu 10 Euro kostenlos aussuchen.</p>
-        </div>
-      </div>
-    </div>`
-  });
-
-  const gallerySection = c.section({
-    id: "galerie",
-    modifier: "warm",
-    label: "gallery-title",
-    content: `${c.sectionHeader({
-      eyebrow: "Galerie",
-      title: "Einfach kreativ werden.",
-      id: "gallery-title",
-      intro: "Ein Vorgeschmack darauf, was du bei uns erschaffen kannst.",
-      action: c.sliderControls("home-gallery")
-    })}
-    ${c.gallerySlider(site.gallery.slice(0, 8), "home-gallery")}
-    <div class="section-cta">${c.button({ label: "Mehr Bilder", url: "galerie.html", variant: "outline" })}</div>`
-  });
-
-  const howSection = c.section({
-    id: "ablauf",
-    label: "how-title",
-    content: `${c.sectionHeader({
-      eyebrow: "So funktioniert’s",
-      title: "In vier Schritten zu deinem Lieblingsstück",
-      id: "how-title",
-      action: `<a class="link-arrow" href="faq.html">Alle Fragen &amp; Antworten</a>`
-    })}
-    ${c.steps([
-      { title: "Keramik aussuchen", text: "Wähle vor Ort deine Lieblingskeramik aus – zum Beispiel eine Tasse, einen Teller oder eine Schale.", image: "assets/images/img_4870.jpg" },
-      { title: "Einweisung bekommen", text: "Wir erklären dir alles ganz in Ruhe und helfen jederzeit mit Techniken. Du brauchst keine Vorkenntnisse!", image: "assets/images/img_4912.jpg" },
-      { title: "Kreativ werden", text: "Jetzt gestaltest du deine Keramik ganz nach deinen Vorstellungen – Farben und Material sind inklusive.", image: "assets/images/img_4937.jpeg" },
-      { title: "Brennen & abholen", text: "Wir glasieren und brennen dein Kunstwerk. Spätestens nach 14 Tagen kannst du es abholen.", image: "assets/images/brennen.jpg" }
+  // Gutschein, Galerie, Ablauf, Stempelkarte gebündelt in einem Bento-Raster
+  const discoverSection = c.section({
+    id: "entdecken",
+    label: "discover-title",
+    content: `${c.sectionHeader({ eyebrow: "Mehr entdecken", title: "Schenken, stöbern, loslegen", id: "discover-title" })}
+    ${c.bento([
+      { size: "large", tone: "image", image: "assets/images/img_4815.jpeg", imageAlt: "Person hält eine rot-weiß bemalte Schale", eyebrow: "Galerie", title: "Einfach kreativ werden.", text: `${site.gallery.length} Eindrücke aus unseren Studios`, url: "galerie.html", linkLabel: "Zur Galerie" },
+      { size: "wide", tone: "split", image: "assets/images/gutschein.png", imageAlt: "Hand und Werk Geschenkgutschein", eyebrow: "Gutscheine", title: "Verschenke kreative Zeit!", text: "Online kaufen oder vor Ort – in allen Studios einlösbar.", url: "gutscheine.html", linkLabel: "Gutschein kaufen" },
+      { size: "small", tone: "sand", eyebrow: "So funktioniert’s", title: "In 4 Schritten", list: ["Aussuchen", "Bemalen", "Brennen", "Abholen"], url: "faq.html", linkLabel: "Ablauf & FAQ" },
+      { size: "small", tone: "blush", eyebrow: "Stempelkarte", title: "10 Stempel = 1 Teil gratis", text: "Für jedes Teil ein Stempel – das zehnte bis 10 € geht auf uns.", url: "gutscheine.html#stempelkarte", linkLabel: "Mehr erfahren" }
     ])}`
-  });
-
-  const cta = c.section({
-    modifier: "flush-top",
-    content: `<div class="cta-band">
-      <div>
-        <h2 class="cta-band__title">Lust, kreativ zu werden?</h2>
-        <p class="cta-band__text">Reserviere kostenlos deinen Tisch in einem unserer vier Studios.</p>
-      </div>
-      ${c.button({ label: "Jetzt reservieren", url: "reservieren.html", variant: "light", size: "lg" })}
-    </div>`
   });
 
   return {
@@ -132,7 +78,7 @@ module.exports = ({ site, stores, events }) => {
       title: "Keramik bemalen",
       active: "home",
       description: "Keramik selbst bemalen in Soest, Menden, Dortmund und Bad Sassendorf – ohne Vorkenntnisse, Tisch kostenlos reservieren.",
-      body: [hero, storesSection, eventsSection, voucherSection, gallerySection, howSection, cta].join("\n")
+      body: [hero, storesSection, eventsSection, discoverSection].join("\n")
     })
   };
 };

@@ -136,6 +136,69 @@ const eventCard = (event, stores = []) => {
 </article>`;
 };
 
+/* ---- Store Card – kompakt (Startseite) ----
+   Bild, Name, Adresse, "Heute …" (per JS aus der Liste ermittelt), aufklappbare Zeiten, Reservieren */
+const storeCardCompact = (store) =>
+  `<article class="store-card store-card--compact">
+  <div class="store-card__media">
+    ${storeImage(store)}
+    ${store.isPlaceholder ? `<span class="store-card__badge chip chip--placeholder">Inhalte folgen</span>` : ""}
+    ${store.hasKurgaesteSpecial ? `<span class="store-card__badge chip chip--accent">Kurgäste-Special</span>` : ""}
+  </div>
+  <div class="store-card__body">
+    <h3 class="store-card__title"><a class="store-card__link" href="store-${store.slug}.html">${esc(store.name)}</a></h3>
+    <address class="store-card__address">${addressLine(store)}</address>
+    <details class="store-card__hours-toggle">
+      <summary>
+        <span class="store-card__today" data-today-hours>Öffnungszeiten</span>
+        <span class="store-card__more">Alle Zeiten</span>
+      </summary>
+      ${openingHours(store, "compact")}
+    </details>
+    <div class="store-card__actions">
+      ${button({ label: "Reservieren", url: `reservieren.html?store=${store.slug}`, variant: "primary", size: "sm", className: "card-action btn--block", attrs: `aria-label="${esc(store.name)} reservieren"` })}
+    </div>
+  </div>
+</article>`;
+
+/* ---- Event Card – kompakt (Startseite): Breitbild, Titel, Preis, Button ---- */
+const eventCardCompact = (event) => {
+  const verb = event.bookingType === "request" ? "Anfragen" : "Buchen";
+  return `<article class="event-card event-card--compact">
+  <div class="event-card__media">
+    <img src="${event.image}" alt="${esc(event.imageAlt)}" loading="lazy" width="1024" height="683">
+    <ul class="event-card__tags chip-list"><li class="chip ${event.category === "special" ? "chip--accent" : "chip--sand"}">${esc(event.categoryLabel)}</li></ul>
+  </div>
+  <div class="event-card__body">
+    <h3 class="event-card__title"><a class="event-card__link" href="event-${event.slug}.html">${esc(event.title)}</a></h3>
+    <div class="event-card__footer">
+      <span class="event-card__price">${esc(event.price)}</span>
+      ${button({ label: verb, url: `buchung-event.html?event=${event.slug}`, variant: "primary", size: "sm", className: "card-action", attrs: `aria-label="${esc(event.title)} ${verb.toLowerCase()}"` })}
+    </div>
+  </div>
+</article>`;
+};
+
+/* ---- Bento-Raster: mehrere Einstiege als unterschiedlich große Kacheln ----
+   tiles: [{ size: "large"|"wide"|"small", tone: "image"|"sand"|"blush", eyebrow, title, text, url, linkLabel, image, imageAlt, list[] }] */
+const bento = (tiles) =>
+  `<ul class="bento">
+    ${tiles
+      .map(
+        (t) => `<li class="bento__tile bento__tile--${t.size} bento__tile--${t.tone}">
+      ${t.image ? `<img class="bento__image${t.imageFit === "contain" ? " bento__image--contain" : ""}" src="${t.image}" alt="${esc(t.imageAlt || "")}" loading="lazy">` : ""}
+      <div class="bento__content">
+        ${t.eyebrow ? `<span class="bento__eyebrow">${esc(t.eyebrow)}</span>` : ""}
+        <h3 class="bento__title"><a class="bento__link" href="${t.url}">${esc(t.title)}</a></h3>
+        ${t.text ? `<p class="bento__text">${esc(t.text)}</p>` : ""}
+        ${t.list ? `<ol class="bento__list">${t.list.map((i) => `<li>${esc(i)}</li>`).join("")}</ol>` : ""}
+        <span class="bento__more link-arrow" aria-hidden="true">${esc(t.linkLabel)}</span>
+      </div>
+    </li>`
+      )
+      .join("\n    ")}
+  </ul>`;
+
 /* ---- FAQ Item (Accordion) ---- */
 let faqCounter = 0;
 const faqItem = ({ q, a, stores = ["alle"] }) => {
@@ -343,6 +406,6 @@ ${siteFooter(site, stores)}
 
 module.exports = {
   esc, icon, button, section, sectionHeader, pageHero, breadcrumb, placeholderImg, storeImage,
-  openingHours, addressLine, storeCard, eventCard, faqItem, gallerySlider, sliderControls, steps,
+  openingHours, addressLine, storeCard, storeCardCompact, eventCard, eventCardCompact, bento, faqItem, gallerySlider, sliderControls, steps,
   announcementBar, siteHeader, siteFooter, layout
 };

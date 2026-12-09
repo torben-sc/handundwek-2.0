@@ -146,4 +146,20 @@
   /* ---- Öffnungszeiten: heutigen Tag hervorheben ---- */
   const today = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][new Date().getDay()];
   $$(`[data-hours] dt[data-day="${today}"]`).forEach((dt) => dt.classList.add("is-today"));
+
+  /* ---- Kompakte Storekachel: "Heute …"-Zeile aus der Öffnungszeiten-Liste ableiten ---- */
+  $$("[data-today-hours]").forEach((label) => {
+    const list = label.closest("details")?.querySelector("[data-hours]");
+    const dt = list && $(`dt[data-day="${today}"]`, list);
+    const text = dt ? dt.nextElementSibling.textContent.trim() : "";
+    if (!dt || /geschlossen/i.test(text)) {
+      label.textContent = "Heute geschlossen";
+      label.classList.add("is-closed");
+    } else if (text.includes("[")) {
+      label.textContent = "Heute: Zeiten folgen";
+    } else {
+      const times = text.match(/\d{1,2}:\d{2}/g) || [];
+      label.textContent = times.length >= 2 ? `Heute ${times[0]}–${times[times.length - 1]}` : `Heute ${text}`;
+    }
+  });
 })();
