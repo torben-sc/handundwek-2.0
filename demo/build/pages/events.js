@@ -29,23 +29,19 @@ module.exports = ({ site, stores, events }) => {
         { value: "special", label: "Specials & Workshops" },
         { value: "anlass", label: "Feiern & Anlässe" }
       ],
-      "event-list",
-      "Nach Art filtern",
-      "category"
+      "Nach Art filtern"
     )}
-    <ul class="card-grid card-grid--3" id="event-list">
-      ${events.map((e) => `<li>${c.eventCard(e, stores)}</li>`).join("\n      ")}
-    </ul>
-    <p class="empty-state" id="event-list-empty" hidden>Keine Events in dieser Kategorie.</p>`
+    ${c.cardGrid(events.map((e) => c.eventCard(e, stores)), 3, { cls: "js-filter-items" })}
+    ${c.filterEmpty("Keine Events in dieser Kategorie.")}`
         }),
         c.section({
           label: "groups-title",
           content: `${c.sectionHeader({ eyebrow: "Für Gruppen", title: "Feiern bei Hand und Werk", id: "groups-title" })}
-    <ul class="stat-list">
-      <li class="stat-list__item"><span class="stat-list__value">bis 30</span><span class="stat-list__label">Personen pro Event, Kindergeburtstage bis 25 Kinder</span></li>
-      <li class="stat-list__item"><span class="stat-list__value">10 € p. P.</span><span class="stat-list__label">zzgl. Keramik, ein Getränk inklusive</span></li>
-      <li class="stat-list__item"><span class="stat-list__value">exklusiv</span><span class="stat-list__label">Store auf Wunsch ganz für euch allein</span></li>
-    </ul>`
+    ${c.statList([
+      { value: "bis 30", label: "Personen pro Event, Kindergeburtstage bis 25 Kinder" },
+      { value: "10 € p. P.", label: "zzgl. Keramik, ein Getränk inklusive" },
+      { value: "exklusiv", label: "Store auf Wunsch ganz für euch allein" }
+    ])}`
         }),
         c.section({
           modifier: "flush-top",
@@ -67,8 +63,8 @@ module.exports = ({ site, stores, events }) => {
 
     const hero = c.detailHero({
       crumbs: [{ label: "Events", url: "events.html" }, { label: e.title }],
-      media: `<img src="${e.image}" alt="${c.esc(e.imageAlt)}" width="1024" height="683">`,
-      badge: `<span class="chip ${e.category === "special" ? "chip--accent" : "chip--sand"}">${c.esc(e.categoryLabel)}</span>`,
+      media: `<figure><img src="${e.image}" alt="${c.esc(e.imageAlt)}" width="1024" height="683"></figure>`,
+      badge: `<p class="detail-hero__badge chip ${e.category === "special" ? "chip--accent" : "chip--sand"}">${c.esc(e.categoryLabel)}</p>`,
       eyebrow: e.category === "special" ? "Special" : "Feiern & Anlässe",
       title: c.esc(e.title),
       intro: c.esc(e.teaser),
@@ -119,9 +115,7 @@ module.exports = ({ site, stores, events }) => {
             id: "related-title",
             action: `<a class="link-arrow" href="events.html">Alle Events</a>`
           })}
-    <ul class="card-grid card-grid--3 card-grid--swipe">
-      ${related.map((r) => `<li>${c.eventCardCompact(r)}</li>`).join("\n      ")}
-    </ul>`
+    ${c.cardGrid(related.map(c.eventCardCompact), 3, { swipe: true })}`
         })
       : "";
 

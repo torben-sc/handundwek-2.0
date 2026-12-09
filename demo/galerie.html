@@ -8,10 +8,10 @@
   <meta name="description" content="Eindrücke aus unseren Stores: bemalte Keramik, Workshops und kreative Momente.">
   <link rel="icon" href="assets/images/logo.png">
   <link rel="preload" href="assets/fonts/karla.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/tokens.css?v=mxgg6ns4">
-  <link rel="stylesheet" href="css/base.css?v=mxgg6ns4">
-  <link rel="stylesheet" href="css/components.css?v=mxgg6ns4">
-  <link rel="stylesheet" href="css/pages.css?v=mxgg6ns4">
+  <link rel="stylesheet" href="css/tokens.css?v=mxgi3ax1">
+  <link rel="stylesheet" href="css/base.css?v=mxgi3ax1">
+  <link rel="stylesheet" href="css/components.css?v=mxgi3ax1">
+  <link rel="stylesheet" href="css/pages.css?v=mxgi3ax1">
 </head>
 <body>
 <!-- Generiert aus build/ – nicht direkt bearbeiten, sondern "node build/build.js" ausführen -->
@@ -22,7 +22,7 @@
     <a class="announcement-bar__link" href="gutscheine.html">Last-Minute-Gutschein →</a>
   </div>
 </div>
-<header class="site-header" data-header>
+<header class="site-header js-header">
   <div class="container site-header__inner">
     <a class="site-header__logo" href="index.html" aria-label="Hand und Werk – zur Startseite">
       <img src="assets/images/logo.png" alt="" width="56" height="56">
@@ -30,7 +30,7 @@
     </a>
     <nav class="main-nav" aria-label="Hauptnavigation">
       <ul class="main-nav__list">
-      <li class="main-nav__item" data-dropdown>
+      <li class="main-nav__item js-dropdown">
         <button class="main-nav__link" type="button" aria-expanded="false" aria-controls="dropdown-stores">Stores <svg class="main-nav__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="dropdown" id="dropdown-stores">
           <ul class="dropdown__list">
@@ -103,20 +103,21 @@
 <section class="section" aria-labelledby="gallery-title">
   <div class="container">
 <h2 class="visually-hidden" id="gallery-title">Bilder</h2>
-    <ul class="gallery-grid">
-      <li class="gallery-grid__item"><img src="assets/images/studio-soest.jpg" alt="Der Store Soest von außen bei Schnee" loading="lazy"></li>
-      <li class="gallery-grid__item"><img src="assets/images/img_7826.jpeg" alt="Bunte Fliesenwand mit gelbem Waschbecken im Store" loading="lazy"></li>
-      <li class="gallery-grid__item"><img src="assets/images/img_4815.jpeg" alt="Person hält eine rot-weiß bemalte Schale" loading="lazy"></li>
-      <li class="gallery-grid__item"><img src="assets/images/img_4707.jpeg" alt="Hände bemalen einen kleinen Becher mit feinem Pinsel" loading="lazy"></li>
-      <li class="gallery-grid__item"><img src="assets/images/studio-bad-sassendorf.jpg" alt="Gast wählt Farben am großen Farbregal" loading="lazy"></li>
-      <li class="gallery-grid__item"><img src="assets/images/img_7829.jpeg" alt="Tisch mit Rohkeramik am Fenster" loading="lazy"></li>
-      <li class="gallery-grid__item"><img src="assets/images/img_4797.jpeg" alt="Hand bemalt eine blaue Keramikkugel mit Blattranken" loading="lazy"></li>
-      <li class="gallery-grid__item"><img src="assets/images/img_4730.jpeg" alt="Ein Dackel steht auf einem Tisch im Store" loading="lazy"></li>
-      <li class="gallery-grid__item"><img src="assets/images/img_4618.jpeg" alt="Gast bemalt eine Schale in Rosa" loading="lazy"></li>
-      <li class="gallery-grid__item"><img src="assets/images/img_4888.jpeg" alt="Nahaufnahme: feine weiße Linien auf blauer Keramik" loading="lazy"></li>
-      <li class="gallery-grid__item"><img src="assets/images/img_4930.jpeg" alt="Pinsel setzt grüne Blätter in eine kleine Schale" loading="lazy"></li>
-      <li class="gallery-grid__item"><img src="assets/images/img_4717.jpeg" alt="Hände bemalen einen Becher mit feinen Linien" loading="lazy"></li>
-    </ul>
+    <!-- WordPress: Galerie-Block mit Klasse "gallery-grid" -->
+    <div class="gallery-grid">
+      <figure class="gallery-grid__item"><img src="assets/images/studio-soest.jpg" alt="Der Store Soest von außen bei Schnee" loading="lazy"></figure>
+      <figure class="gallery-grid__item"><img src="assets/images/img_7826.jpeg" alt="Bunte Fliesenwand mit gelbem Waschbecken im Store" loading="lazy"></figure>
+      <figure class="gallery-grid__item"><img src="assets/images/img_4815.jpeg" alt="Person hält eine rot-weiß bemalte Schale" loading="lazy"></figure>
+      <figure class="gallery-grid__item"><img src="assets/images/img_4707.jpeg" alt="Hände bemalen einen kleinen Becher mit feinem Pinsel" loading="lazy"></figure>
+      <figure class="gallery-grid__item"><img src="assets/images/studio-bad-sassendorf.jpg" alt="Gast wählt Farben am großen Farbregal" loading="lazy"></figure>
+      <figure class="gallery-grid__item"><img src="assets/images/img_7829.jpeg" alt="Tisch mit Rohkeramik am Fenster" loading="lazy"></figure>
+      <figure class="gallery-grid__item"><img src="assets/images/img_4797.jpeg" alt="Hand bemalt eine blaue Keramikkugel mit Blattranken" loading="lazy"></figure>
+      <figure class="gallery-grid__item"><img src="assets/images/img_4730.jpeg" alt="Ein Dackel steht auf einem Tisch im Store" loading="lazy"></figure>
+      <figure class="gallery-grid__item"><img src="assets/images/img_4618.jpeg" alt="Gast bemalt eine Schale in Rosa" loading="lazy"></figure>
+      <figure class="gallery-grid__item"><img src="assets/images/img_4888.jpeg" alt="Nahaufnahme: feine weiße Linien auf blauer Keramik" loading="lazy"></figure>
+      <figure class="gallery-grid__item"><img src="assets/images/img_4930.jpeg" alt="Pinsel setzt grüne Blätter in eine kleine Schale" loading="lazy"></figure>
+      <figure class="gallery-grid__item"><img src="assets/images/img_4717.jpeg" alt="Hände bemalen einen Becher mit feinen Linien" loading="lazy"></figure>
+    </div>
   </div>
 </section>
 <section class="section section--flush-top">
@@ -158,6 +159,6 @@
     </div>
   </div>
 </footer>
-<script src="js/main.js?v=mxgg6ns4" defer></script>
+<script src="js/main.js?v=mxgi3ax1" defer></script>
 </body>
 </html>

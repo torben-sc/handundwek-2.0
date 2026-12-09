@@ -21,9 +21,7 @@ module.exports = ({ site, stores, events, faq }) => {
         c.section({
           label: "stores-list-title",
           content: `<h2 class="visually-hidden" id="stores-list-title">Alle Stores</h2>
-    <ul class="card-grid card-grid--2">
-      ${stores.map((s) => `<li>${c.storeCard(s)}</li>`).join("\n      ")}
-    </ul>`
+    ${c.cardGrid(stores.map(c.storeCard), 2)}`
         }),
         c.section({
           modifier: "flush-top",
@@ -55,9 +53,9 @@ module.exports = ({ site, stores, events, faq }) => {
       crumbs: [{ label: "Stores", url: "stores.html" }, { label: store.city }],
       media: c.storeImage(store, "", "eager"),
       badge: store.isPlaceholder
-        ? `<span class="chip chip--placeholder">Inhalte folgen</span>`
+        ? `<p class="detail-hero__badge chip chip--placeholder">Inhalte folgen</p>`
         : store.hasKurgaesteSpecial
-        ? `<span class="chip chip--accent">Kurgäste-Special</span>`
+        ? `<p class="detail-hero__badge chip chip--accent">Kurgäste-Special</p>`
         : "",
       eyebrow: "Store",
       title: c.esc(store.name),
@@ -80,18 +78,18 @@ module.exports = ({ site, stores, events, faq }) => {
         ${c.sectionHeader({ eyebrow: "Über den Store", title: "Gut zu wissen", id: "info-title" })}
         <div class="prose"><p>${c.esc(store.description)}</p></div>
         <ul class="chip-list chip-list--spaced" aria-label="Besonderheiten">
-          ${store.features.map((f) => `<li class="chip">${c.esc(f)}</li>`).join("")}
+          ${store.features.map((f) => `<li>${c.esc(f)}</li>`).join("")}
         </ul>
-        <ul class="info-grid">
-          <li>${c.infoCard({
+        <div class="info-grid">
+          ${c.infoCard({
             title: "Anfahrt & Parken",
             iconName: "pin",
             content: `<div class="map-placeholder">${c.placeholderImg("Karte (Google Maps) – Platzhalter")}</div>
             <p>${c.esc(store.parking)}</p>
-            ${store.mapsUrl ? `<a class="link-arrow" href="${store.mapsUrl}" target="_blank" rel="noopener">In Google Maps öffnen</a>` : ""}`
-          })}</li>
-          <li>${c.infoCard({ title: "Barrierefreiheit", content: `<p>${c.esc(store.accessibility)}</p>` })}</li>
-        </ul>
+            ${store.mapsUrl ? `<p><a class="link-arrow" href="${store.mapsUrl}" target="_blank" rel="noopener">In Google Maps öffnen</a></p>` : ""}`
+          })}
+          ${c.infoCard({ title: "Barrierefreiheit", content: `<p>${c.esc(store.accessibility)}</p>` })}
+        </div>
       </div>
       <aside class="layout-aside__side" aria-label="Öffnungszeiten und Kontakt">
         ${c.infoCard({
@@ -103,7 +101,7 @@ module.exports = ({ site, stores, events, faq }) => {
         ${c.infoCard({
           title: "Kontakt",
           iconName: "mail",
-          content: `<address>${c.esc(store.address.street)}<br>${c.esc(store.address.zip)} ${c.esc(store.address.city)}</address>
+          content: `<p>${c.esc(store.address.street)}<br>${c.esc(store.address.zip)} ${c.esc(store.address.city)}</p>
           <p>${email}<br>${phone}</p>`
         })}
       </aside>
@@ -118,9 +116,9 @@ module.exports = ({ site, stores, events, faq }) => {
             modifier: "flush-top",
             label: "kurgaeste-title",
             content: `<div class="highlight">
-      <img class="highlight__image" src="${kurgaeste.image}" alt="${c.esc(kurgaeste.imageAlt)}" loading="lazy">
+      <figure class="highlight__image"><img src="${kurgaeste.image}" alt="${c.esc(kurgaeste.imageAlt)}" loading="lazy"></figure>
       <div>
-        <span class="chip chip--accent">Nur in Bad Sassendorf</span>
+        <p class="chip chip--accent">Nur in Bad Sassendorf</p>
         <h2 class="highlight__title" id="kurgaeste-title">Kurgäste-Special</h2>
         <p>${c.esc(kurgaeste.description[0])} ${c.esc(kurgaeste.description[1])}</p>
         ${c.factList([
@@ -146,9 +144,7 @@ module.exports = ({ site, stores, events, faq }) => {
       })}
     ${
       storeEvents.length
-        ? `<ul class="card-grid card-grid--3 card-grid--swipe">
-      ${storeEvents.slice(0, 6).map((e) => `<li>${c.eventCardCompact(e)}</li>`).join("\n      ")}
-    </ul>`
+        ? c.cardGrid(storeEvents.slice(0, 6).map(c.eventCardCompact), 3, { swipe: true })
         : `<p class="empty-state">Für diesen Store sind noch keine Events hinterlegt. <a href="events.html">Alle Events ansehen</a></p>`
     }`
     });
@@ -161,9 +157,7 @@ module.exports = ({ site, stores, events, faq }) => {
         id: "store-faq-title",
         action: c.button({ label: "Alle Fragen", url: `faq.html?store=${store.slug}#fragen`, variant: "outline" })
       })}
-    <ul class="faq-list">
-      ${faqTeaser.map(c.faqItem).join("\n      ")}
-    </ul>`
+    ${c.faqList(faqTeaser)}`
     });
 
     const cta = c.section({

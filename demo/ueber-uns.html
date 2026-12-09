@@ -8,10 +8,10 @@
   <meta name="description" content="Ein kreatives Wohnzimmer, in dem Menschen ohne Leistungsdruck zusammenkommen. Keramikbemalen bildet den Kern – inspiriert von Wabi Sabi, der Wertschätzung des Unvollkommenen.">
   <link rel="icon" href="assets/images/logo.png">
   <link rel="preload" href="assets/fonts/karla.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/tokens.css?v=mxgg6ns4">
-  <link rel="stylesheet" href="css/base.css?v=mxgg6ns4">
-  <link rel="stylesheet" href="css/components.css?v=mxgg6ns4">
-  <link rel="stylesheet" href="css/pages.css?v=mxgg6ns4">
+  <link rel="stylesheet" href="css/tokens.css?v=mxgi3ax1">
+  <link rel="stylesheet" href="css/base.css?v=mxgi3ax1">
+  <link rel="stylesheet" href="css/components.css?v=mxgi3ax1">
+  <link rel="stylesheet" href="css/pages.css?v=mxgi3ax1">
 </head>
 <body>
 <!-- Generiert aus build/ – nicht direkt bearbeiten, sondern "node build/build.js" ausführen -->
@@ -22,7 +22,7 @@
     <a class="announcement-bar__link" href="gutscheine.html">Last-Minute-Gutschein →</a>
   </div>
 </div>
-<header class="site-header" data-header>
+<header class="site-header js-header">
   <div class="container site-header__inner">
     <a class="site-header__logo" href="index.html" aria-label="Hand und Werk – zur Startseite">
       <img src="assets/images/logo.png" alt="" width="56" height="56">
@@ -30,7 +30,7 @@
     </a>
     <nav class="main-nav" aria-label="Hauptnavigation">
       <ul class="main-nav__list">
-      <li class="main-nav__item" data-dropdown>
+      <li class="main-nav__item js-dropdown">
         <button class="main-nav__link" type="button" aria-expanded="false" aria-controls="dropdown-stores">Stores <svg class="main-nav__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="dropdown" id="dropdown-stores">
           <ul class="dropdown__list">
@@ -103,7 +103,7 @@
 <section class="section" aria-labelledby="letter-title">
   <div class="container">
 <div class="teaser">
-      <div class="teaser__media"><img class="teaser__image" src="assets/images/ueber-uns.jpg" alt="Nalan Schmitz-Taptik bei der Handarbeit im Store" width="1400" height="933"></div>
+      <figure class="teaser__media"><img src="assets/images/ueber-uns.jpg" alt="Nalan Schmitz-Taptik bei der Handarbeit im Store" width="1400" height="933"></figure>
       <div class="letter">
         <h2 class="teaser__title" id="letter-title">Ihr Lieben,</h2>
         <p>Seit vielen Jahren bin ich mit Herz und Hingabe in der Handarbeit zuhause. Als Handarbeitslehrerin an der Waldorfschule Soest durfte ich unzählige Menschen begleiten, die Freude am Gestalten mit den eigenen Händen gefunden haben.</p>
@@ -120,29 +120,29 @@
   <div class="container">
 <header class="section-header">
     <div class="section-header__text">
-      <span class="eyebrow">Wofür wir stehen</span>
+      <p class="eyebrow">Wofür wir stehen</p>
       <h2 class="section-header__title" id="values-title">Ein kreatives Wohnzimmer</h2>
       
     </div>
     
   </header>
-    <ul class="info-grid">
-      <li><article class="info-card">
+    <div class="info-grid">
+      <article class="info-card">
   <h3 class="info-card__title">Ohne Leistungsdruck</h3>
   <p>Bei uns zählt der Prozess, nicht das perfekte Ergebnis.</p>
   
-</article></li>
-      <li><article class="info-card">
+</article>
+      <article class="info-card">
   <h3 class="info-card__title">Wabi Sabi</h3>
   <p>Wir schätzen das Unvollkommene und Einzigartige jedes Stücks.</p>
   
-</article></li>
-      <li><article class="info-card">
+</article>
+      <article class="info-card">
   <h3 class="info-card__title">Handwerk, das wächst</h3>
   <p>Neben Keramik öffnen wir den Raum für Häkeln, Stricken und textile Projekte.</p>
   
-</article></li>
-    </ul>
+</article>
+    </div>
   </div>
 </section>
 <section class="section section--flush-top">
@@ -184,6 +184,6 @@
     </div>
   </div>
 </footer>
-<script src="js/main.js?v=mxgg6ns4" defer></script>
+<script src="js/main.js?v=mxgi3ax1" defer></script>
 </body>
 </html>

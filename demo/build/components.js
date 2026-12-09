@@ -2,6 +2,11 @@
    Komponenten-Bibliothek (Template-Funktionen)
    Jede Funktion = ein Baustein. 1:1-Vorlage für Gutenberg-Patterns /
    Template-Parts (siehe WORDPRESS-NOTES.md).
+   Regeln, damit alles mit WordPress-Standardblöcken nachbaubar bleibt:
+   - nur Elemente, die Core-Blöcke erzeugen: div/section/article (Gruppe), h1–h6, p, figure>img (Bild),
+     ul/ol>li ohne Klassen (Liste), table (Tabelle), details>summary (Details), a.btn (Button)
+   - Script-Hooks nur über CSS-Klassen (js-…, filter-…), keine data-Attribute
+     (Ausnahme: Inhalte, die in WordPress ohnehin ein Custom-HTML-Block sind, z. B. Buchungsseite)
    ========================================================================== */
 
 const esc = (s = "") =>
@@ -37,7 +42,7 @@ ${content}
 const sectionHeader = ({ eyebrow = "", title, intro = "", id = "", action = "", center = false, level = 2 }) =>
   `<header class="section-header${center ? " section-header--center" : ""}">
     <div class="section-header__text">
-      ${eyebrow ? `<span class="eyebrow">${esc(eyebrow)}</span>` : ""}
+      ${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ""}
       <h${level} class="section-header__title"${id ? ` id="${id}"` : ""}>${title}</h${level}>
       ${intro ? `<p class="section-header__intro">${intro}</p>` : ""}
     </div>
@@ -49,7 +54,7 @@ const pageHero = ({ title, intro = "", crumbs = [], eyebrow = "" }) =>
   `<section class="page-hero">
   <div class="container">
     ${crumbs.length ? breadcrumb(crumbs) : ""}
-    ${eyebrow ? `<span class="eyebrow">${esc(eyebrow)}</span>` : ""}
+    ${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ""}
     <h1 class="page-hero__title">${title}</h1>
     ${intro ? `<p class="page-hero__intro">${intro}</p>` : ""}
   </div>
@@ -72,64 +77,69 @@ const placeholderImg = (label) => `<div class="placeholder-img" role="img" aria-
 
 const storeImage = (store, cls = "", loading = "lazy") =>
   store.image
-    ? `<img${cls ? ` class="${cls}"` : ""} src="${store.image}" alt="${esc(store.imageAlt)}" loading="${loading}" width="1024" height="683">`
-    : placeholderImg(`Foto ${store.name} folgt`);
+    ? `<figure${cls ? ` class="${cls}"` : ""}><img src="${store.image}" alt="${esc(store.imageAlt)}" loading="${loading}" width="1024" height="683"></figure>`
+    : `<div${cls ? ` class="${cls}"` : ""}>${placeholderImg(`Foto ${store.name} folgt`)}</div>`;
 
-/* ---- Öffnungszeiten ---- */
-// compact: zusammengefasst für Kacheln (nur geöffnete Tage); table: alle Tage für Store-Seite
+/* ---- Öffnungszeiten ----
+   compact: nur geöffnete Tage (Kacheln); table: alle Tage (Store-Seite).
+   WordPress: Tabellen-Block mit Klasse "hours js-hours" (+ "hours--table"). Der heutige Tag wird per JS
+   anhand der ersten Spalte (Mo, Di … bzw. Montag …) markiert. */
 const openingHours = (store, variant = "compact") => {
   const days = variant === "compact" ? store.openingHours.filter((d) => d.slots.length) : store.openingHours;
-  return `<dl class="hours${variant === "table" ? " hours--table" : ""}" data-hours>
+  return `<figure class="hours js-hours${variant === "table" ? " hours--table" : ""}"><table><tbody>
     ${days
       .map(
         (d) =>
-          `<dt data-day="${d.day}">${variant === "table" ? d.dayLong : d.day}</dt><dd>${
-            d.slots.length ? d.slots.map(esc).join(variant === "table" ? "<br>" : ", ") : `<span class="hours__closed">geschlossen</span>`
-          }</dd>`
+          `<tr><td>${variant === "table" ? d.dayLong : d.day}</td><td>${
+            d.slots.length ? d.slots.map(esc).join(variant === "table" ? "<br>" : ", ") : "geschlossen"
+          }</td></tr>`
       )
       .join("\n    ")}
-  </dl>`;
+  </tbody></table></figure>`;
 };
 
 const addressLine = (s) => `${esc(s.address.street)}, ${esc(s.address.zip)} ${esc(s.address.city)}`;
 
-/* ---- Store Card ---- */
+/* ---- Store Card ----
+   Ganze Karte klickbar über den Link in der Überschrift (CSS: .store-card__title a::after).
+   Buttons/Details mit .card-action liegen darüber. */
 const storeCard = (store) =>
   `<article class="store-card">
-  <div class="store-card__media">
-    ${storeImage(store)}
-    ${store.isPlaceholder ? `<span class="store-card__badge chip chip--placeholder">Inhalte folgen</span>` : ""}
-    ${store.hasKurgaesteSpecial ? `<span class="store-card__badge chip chip--accent">Kurgäste-Special</span>` : ""}
-  </div>
+    ${storeImage(store, "store-card__media")}
+    ${store.isPlaceholder ? `<p class="store-card__badge chip chip--placeholder">Inhalte folgen</p>` : ""}
+    ${store.hasKurgaesteSpecial ? `<p class="store-card__badge chip chip--accent">Kurgäste-Special</p>` : ""}
   <div class="store-card__body">
-    <h3 class="store-card__title"><a class="store-card__link" href="store-${store.slug}.html">${esc(store.name)}</a></h3>
-    <address class="store-card__address">${addressLine(store)}</address>
+    <h3 class="store-card__title"><a href="store-${store.slug}.html">${esc(store.name)}</a></h3>
+    <p class="store-card__address">${addressLine(store)}</p>
     <p class="store-card__info">${esc(store.shortInfo)}</p>
     <div class="store-card__hours">
       <p class="store-card__hours-title">Öffnungszeiten</p>
       ${openingHours(store, "compact")}
     </div>
     <div class="store-card__actions">
-      <span class="store-card__cta link-arrow" aria-hidden="true">Zum Store</span>
+      <p class="store-card__cta link-arrow" aria-hidden="true">Zum Store</p>
       ${button({ label: "Buchen", url: `buchen.html?store=${store.slug}`, variant: "primary", size: "sm", className: "card-action", attrs: `aria-label="${esc(store.name)} buchen"` })}
     </div>
   </div>
 </article>`;
 
-/* ---- Event Card ---- */
+/* ---- Event Card ----
+   Filter-Klassen: js-filter-item + filter-<store> + filter-<kategorie> (WordPress: "Zusätzliche CSS-Klasse") */
+const eventBadge = (event) =>
+  `<p class="event-card__badge chip ${event.category === "special" ? "chip--accent" : "chip--sand"}">${esc(event.categoryLabel)}</p>`;
+
 const eventCard = (event, stores = []) => {
   const storeNames = event.stores.map((slug) => stores.find((s) => s.slug === slug)?.city).filter(Boolean);
-  return `<article class="event-card" data-stores="${event.stores.join(" ")}" data-category="${event.category}">
-  <div class="event-card__media">
-    <img src="${event.image}" alt="${esc(event.imageAlt)}" loading="lazy" width="1024" height="683">
-    <ul class="event-card__tags chip-list"><li class="chip ${event.category === "special" ? "chip--accent" : "chip--sand"}">${esc(event.categoryLabel)}</li></ul>
-  </div>
+  const filters = [...event.stores, event.category].map((v) => `filter-${v}`).join(" ");
+  return `<article class="event-card js-filter-item ${filters}">
+  <figure class="event-card__media"><img src="${event.image}" alt="${esc(event.imageAlt)}" loading="lazy" width="1024" height="683"></figure>
+  ${eventBadge(event)}
   <div class="event-card__body">
-    <h3 class="event-card__title"><a class="event-card__link" href="event-${event.slug}.html">${esc(event.title)}</a></h3>
+    <h3 class="event-card__title"><a href="event-${event.slug}.html">${esc(event.title)}</a></h3>
     <p class="event-card__text">${esc(event.teaser)}</p>
-    <ul class="chip-list" aria-label="Stores">${storeNames.map((n) => `<li class="chip">${esc(n)}</li>`).join("")}</ul>
+    <ul class="chip-list" aria-label="Stores">${storeNames.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>
     <div class="event-card__footer">
-      <span class="event-card__price">${esc(event.price)}</span>
+      <p class="event-card__price">${esc(event.price)}</p>
       ${button({ label: "Buchen", url: `buchen.html?event=${event.slug}`, variant: "primary", size: "sm", className: "card-action", attrs: `aria-label="${esc(event.title)} buchen"` })}
     </div>
   </div>
@@ -137,22 +147,18 @@ const eventCard = (event, stores = []) => {
 };
 
 /* ---- Store Card – kompakt (Startseite) ----
-   Bild, Name, Adresse, "Heute …" (per JS aus der Liste ermittelt), aufklappbare Zeiten, Mehr Infos + Buchen */
+   Bild, Name, Adresse, aufklappbare Öffnungszeiten (Details-Block), Mehr Infos + Buchen.
+   Die Zeile "Heute …" setzt das Script in die Zusammenfassung (Klasse js-today-hours). */
 const storeCardCompact = (store) =>
   `<article class="store-card store-card--compact">
-  <div class="store-card__media">
-    ${storeImage(store)}
-    ${store.isPlaceholder ? `<span class="store-card__badge chip chip--placeholder">Inhalte folgen</span>` : ""}
-    ${store.hasKurgaesteSpecial ? `<span class="store-card__badge chip chip--accent">Kurgäste-Special</span>` : ""}
-  </div>
+    ${storeImage(store, "store-card__media")}
+    ${store.isPlaceholder ? `<p class="store-card__badge chip chip--placeholder">Inhalte folgen</p>` : ""}
+    ${store.hasKurgaesteSpecial ? `<p class="store-card__badge chip chip--accent">Kurgäste-Special</p>` : ""}
   <div class="store-card__body">
-    <h3 class="store-card__title"><a class="store-card__link" href="store-${store.slug}.html">${esc(store.name)}</a></h3>
-    <address class="store-card__address">${addressLine(store)}</address>
-    <details class="store-card__hours-toggle">
-      <summary>
-        <span class="store-card__today" data-today-hours>Öffnungszeiten</span>
-        <span class="store-card__more">Alle Zeiten</span>
-      </summary>
+    <h3 class="store-card__title"><a href="store-${store.slug}.html">${esc(store.name)}</a></h3>
+    <p class="store-card__address">${addressLine(store)}</p>
+    <details class="store-card__hours-toggle js-today-hours">
+      <summary>Öffnungszeiten</summary>
       ${openingHours(store, "compact")}
     </details>
     <div class="store-card__actions store-card__actions--split">
@@ -163,85 +169,76 @@ const storeCardCompact = (store) =>
 </article>`;
 
 /* ---- Event Card – kompakt (Startseite): Breitbild, Titel, Preis, Button ---- */
-const eventCardCompact = (event) => {
-  return `<article class="event-card event-card--compact">
-  <div class="event-card__media">
-    <img src="${event.image}" alt="${esc(event.imageAlt)}" loading="lazy" width="1024" height="683">
-    <ul class="event-card__tags chip-list"><li class="chip ${event.category === "special" ? "chip--accent" : "chip--sand"}">${esc(event.categoryLabel)}</li></ul>
-  </div>
+const eventCardCompact = (event) =>
+  `<article class="event-card event-card--compact">
+  <figure class="event-card__media"><img src="${event.image}" alt="${esc(event.imageAlt)}" loading="lazy" width="1024" height="683"></figure>
+  ${eventBadge(event)}
   <div class="event-card__body">
-    <h3 class="event-card__title"><a class="event-card__link" href="event-${event.slug}.html">${esc(event.title)}</a></h3>
+    <h3 class="event-card__title"><a href="event-${event.slug}.html">${esc(event.title)}</a></h3>
     <div class="event-card__footer">
-      <span class="event-card__price">${esc(event.price)}</span>
+      <p class="event-card__price">${esc(event.price)}</p>
       ${button({ label: "Buchen", url: `buchen.html?event=${event.slug}`, variant: "primary", size: "sm", className: "card-action", attrs: `aria-label="${esc(event.title)} buchen"` })}
     </div>
   </div>
 </article>`;
-};
 
-/* ---- Bento-Raster: mehrere Einstiege als unterschiedlich große Kacheln ----
-   tiles: [{ size: "large"|"wide"|"small", tone: "image"|"sand"|"blush", eyebrow, title, text, url, linkLabel, image, imageAlt, list[] }] */
-const bento = (tiles) =>
-  `<ul class="bento">
-    ${tiles
-      .map(
-        (t) => `<li class="bento__tile bento__tile--${t.size} bento__tile--${t.tone}">
-      ${t.image ? `<img class="bento__image${t.imageFit === "contain" ? " bento__image--contain" : ""}" src="${t.image}" alt="${esc(t.imageAlt || "")}" loading="lazy">` : ""}
-      <div class="bento__content">
-        ${t.eyebrow ? `<span class="bento__eyebrow">${esc(t.eyebrow)}</span>` : ""}
-        <h3 class="bento__title"><a class="bento__link" href="${t.url}">${esc(t.title)}</a></h3>
-        ${t.text ? `<p class="bento__text">${esc(t.text)}</p>` : ""}
-        ${t.list ? `<ol class="bento__list">${t.list.map((i) => `<li>${esc(i)}</li>`).join("")}</ol>` : ""}
-        <span class="bento__more link-arrow" aria-hidden="true">${esc(t.linkLabel)}</span>
-      </div>
-    </li>`
-      )
-      .join("\n    ")}
-  </ul>`;
-
-/* ---- FAQ Item (Accordion) ---- */
-let faqCounter = 0;
-const faqItem = ({ q, a, stores = ["alle"] }) => {
-  const id = `faq-${++faqCounter}`;
-  return `<li class="faq-item" data-stores="${stores.join(" ")}">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="${id}">
-      <span>${esc(q)}</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="${id}" hidden><p>${a}</p></div>
-</li>`;
-};
-
-/* ---- Galerie-Slider ---- */
-const gallerySlider = (images, id = "gallery") =>
-  `<div class="gallery-slider" data-slider>
-  <ul class="gallery-slider__track" id="${id}-track" tabindex="0" aria-label="Galerie – mit Pfeiltasten blättern">
-    ${images
-      .map((img, i) => `<li class="gallery-slider__slide"><img src="${img.src}" alt="${esc(img.alt)}" loading="lazy" width="800" height="1000"></li>`)
-      .join("\n    ")}
-  </ul>
-</div>`;
-
-const sliderControls = (id = "gallery") =>
-  `<div class="gallery-slider__controls">
-    <button class="gallery-slider__btn" type="button" data-slider-prev="${id}-track" aria-label="Vorherige Bilder">${icon.arrowLeft}</button>
-    <button class="gallery-slider__btn" type="button" data-slider-next="${id}-track" aria-label="Nächste Bilder">${icon.arrowRight}</button>
+/* ---- Kartenraster: Gruppe (Raster-Layout) mit Karten als direkten Kindern ---- */
+const cardGrid = (cards, cols = 3, { swipe = false, cls = "" } = {}) =>
+  `<div class="card-grid card-grid--${cols}${swipe ? " card-grid--swipe" : ""}${cls ? " " + cls : ""}">
+    ${cards.join("\n    ")}
   </div>`;
 
-/* ---- Steps ---- */
-const steps = (items, cols = 4, variant = "") =>
-  `<ol class="steps${variant ? ` steps--${variant}` : ""}" style="--steps:${cols}">
-    ${items
+/* ---- Bento-Raster: mehrere Einstiege als unterschiedlich große Kacheln ----
+   tiles: [{ size: "large"|"wide"|"small", tone: "image"|"sand"|"blush"|"split", eyebrow, title, text, url, linkLabel, image, imageAlt, imageFit, list[] }] */
+const bento = (tiles) =>
+  `<div class="bento">
+    ${tiles
       .map(
-        (s) => `<li class="steps__item">
-      ${s.image ? `<img class="steps__media" src="${s.image}" alt="" loading="lazy">` : ""}
-      <h3 class="steps__title">${esc(s.title)}</h3>
-      <p class="steps__text">${esc(s.text)}</p>
-    </li>`
+        (t) => `<div class="bento__tile bento__tile--${t.size} bento__tile--${t.tone}">
+      ${t.image ? `<figure class="bento__image${t.imageFit === "contain" ? " bento__image--contain" : ""}"><img src="${t.image}" alt="${esc(t.imageAlt || "")}" loading="lazy"></figure>` : ""}
+      <div class="bento__content">
+        ${t.eyebrow ? `<p class="bento__eyebrow">${esc(t.eyebrow)}</p>` : ""}
+        <h3 class="bento__title"><a href="${t.url}">${esc(t.title)}</a></h3>
+        ${t.text ? `<p class="bento__text">${esc(t.text)}</p>` : ""}
+        ${t.list ? `<ol class="bento__list">${t.list.map((i) => `<li>${esc(i)}</li>`).join("")}</ol>` : ""}
+        <p class="bento__more link-arrow" aria-hidden="true">${esc(t.linkLabel)}</p>
+      </div>
+    </div>`
       )
       .join("\n    ")}
-  </ol>`;
+  </div>`;
+
+/* ---- FAQ-Eintrag: Details-Block (aufklappbar ohne Script) ----
+   stores: ["alle"] oder Store-Slugs → Filter-Klassen für den Store-Filter */
+const faqItem = ({ q, a, stores = ["alle"] }) =>
+  `<details class="faq-item js-filter-item ${stores.map((v) => `filter-${v}`).join(" ")}">
+  <summary>${esc(q)}</summary>
+  <p>${a}</p>
+</details>`;
+
+const faqList = (items) => `<div class="faq-list">
+    ${items.map(faqItem).join("\n    ")}
+  </div>`;
+
+/* ---- Steps (Zähler per CSS) ---- */
+const steps = (items, cols = 4, variant = "") =>
+  `<div class="steps steps--cols-${cols}${variant ? ` steps--${variant}` : ""}">
+    ${items
+      .map(
+        (s) => `<div class="steps__item">
+      ${s.image ? `<figure class="steps__media"><img src="${s.image}" alt="" loading="lazy"></figure>` : ""}
+      <h3 class="steps__title">${esc(s.title)}</h3>
+      <p class="steps__text">${esc(s.text)}</p>
+    </div>`
+      )
+      .join("\n    ")}
+  </div>`;
+
+/* ---- Kennzahlen ---- */
+const statList = (items) =>
+  `<div class="stat-list">
+    ${items.map((i) => `<div class="stat-list__item"><p class="stat-list__value">${esc(i.value)}</p><p class="stat-list__label">${esc(i.label)}</p></div>`).join("\n    ")}
+  </div>`;
 
 /* ---- Announcement Bar ---- */
 const announcementBar = (a) =>
@@ -272,8 +269,8 @@ const siteHeader = (site, stores, active) => {
     .map((item) => {
       const current = active === item.key ? ` aria-current="page"` : "";
       if (item.dropdown === "stores") {
-        return `<li class="main-nav__item" data-dropdown>
-        <button class="main-nav__link" type="button" aria-expanded="false" aria-controls="dropdown-stores"${active === "stores" ? ` data-active="true"` : ""}>${esc(item.label)} ${icon.chevron}</button>
+        return `<li class="main-nav__item js-dropdown">
+        <button class="main-nav__link${active === "stores" ? " is-current" : ""}" type="button" aria-expanded="false" aria-controls="dropdown-stores">${esc(item.label)} ${icon.chevron}</button>
         ${storeDropdown}
       </li>`;
       }
@@ -294,7 +291,7 @@ const siteHeader = (site, stores, active) => {
     )
     .join("\n      ");
 
-  return `<header class="site-header" data-header>
+  return `<header class="site-header js-header">
   <div class="container site-header__inner">
     <a class="site-header__logo" href="index.html" aria-label="Hand und Werk – zur Startseite">
       <img src="assets/images/logo.png" alt="" width="56" height="56">
@@ -402,24 +399,24 @@ const detailHero = ({ crumbs = [], media, badge = "", eyebrow = "", title, intro
     <div class="detail-hero__grid">
       <div class="detail-hero__media">
         ${media}
-        ${badge ? `<span class="detail-hero__badge">${badge}</span>` : ""}
+        ${badge}
       </div>
       <div class="detail-hero__content">
-        ${eyebrow ? `<span class="eyebrow">${esc(eyebrow)}</span>` : ""}
+        ${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ""}
         <h1 class="detail-hero__title">${title}</h1>
         ${intro ? `<p class="detail-hero__intro">${intro}</p>` : ""}
-        ${facts.length ? `<div class="detail-hero__facts">${factList(facts)}</div>` : ""}
+        ${facts.length ? factList(facts, "detail-hero__facts") : ""}
         ${actions ? `<div class="btn-group">${actions}</div>` : ""}
       </div>
     </div>
   </div>
 </section>`;
 
-/* ---- Faktenliste: [{ label, value (HTML erlaubt) }] ---- */
-const factList = (items) =>
-  `<dl class="fact-list">
-    ${items.map((f) => `<div class="fact-list__row"><dt>${esc(f.label)}</dt><dd>${f.value}</dd></div>`).join("\n    ")}
-  </dl>`;
+/* ---- Faktenliste: [{ label, value (HTML erlaubt) }] – WordPress: Tabellen-Block mit Klasse "fact-list" ---- */
+const factList = (items, cls = "") =>
+  `<figure class="fact-list${cls ? " " + cls : ""}"><table><tbody>
+    ${items.map((f) => `<tr><td>${esc(f.label)}</td><td>${f.value}</td></tr>`).join("\n    ")}
+  </tbody></table></figure>`;
 
 /* ---- Info-Karte ---- */
 const infoCard = ({ title, iconName = "", content, note = "" }) =>
@@ -445,54 +442,66 @@ const ctaBand = ({ title, text = "", actions }) =>
 /* ---- Hinweisbox ---- */
 const notice = (html, cls = "") => `<p class="notice${cls ? " " + cls : ""}">${html}</p>`;
 
-/* ---- Demo-Hinweis nach "Absenden" (Formulare sind nicht funktional) ---- */
-const demoNote = (text = "Danke! Das ist eine Demo – es wurde nichts gesendet.") =>
-  `<p class="notice notice--success" data-demo-note hidden tabindex="-1" role="status"><strong>Demo:</strong> ${esc(text)}</p>`;
-
-/* ---- Formularfeld ----
-   type: text | email | tel | date | number | select | textarea ; options: [{value,label}] */
+/* ---- Formularfeld (nur noch für Auswahlfelder außerhalb von Contact Form 7, z. B. Buchungsseite) ---- */
 let fieldCounter = 0;
-const field = ({ label, name, type = "text", required = false, options = [], full = false, placeholder = "", help = "", attrs = "" }) => {
+const field = ({ label, name, options = [], cls = "" }) => {
   const id = `f-${name}-${++fieldCounter}`;
-  const req = required ? " required" : "";
-  const ph = placeholder ? ` placeholder="${esc(placeholder)}"` : "";
-  const extra = attrs ? " " + attrs : "";
-  let control;
-  if (type === "select") {
-    control = `<select class="field__input" id="${id}" name="${name}"${req}${extra}>
-      ${options.map((o) => `<option value="${esc(o.value)}"${o.selected ? " selected" : ""}${o.disabled ? " disabled" : ""}>${esc(o.label)}</option>`).join("")}
-    </select>`;
-  } else if (type === "textarea") {
-    control = `<textarea class="field__input" id="${id}" name="${name}"${req}${ph}${extra}></textarea>`;
-  } else {
-    control = `<input class="field__input" id="${id}" name="${name}" type="${type}"${req}${ph}${extra}>`;
-  }
-  return `<div class="field${full ? " field--full" : ""}">
-    <label class="field__label" for="${id}">${esc(label)}${required ? ` <span class="req">(Pflicht)</span>` : ""}</label>
-    ${control}
-    ${help ? `<span class="field__help">${esc(help)}</span>` : ""}
+  return `<div class="field">
+    <label class="field__label" for="${id}">${esc(label)}</label>
+    <select class="field__input${cls ? " " + cls : ""}" id="${id}" name="${name}">
+      ${options.map((o) => `<option value="${esc(o.value)}"${o.selected ? " selected" : ""}>${esc(o.label)}</option>`).join("")}
+    </select>
   </div>`;
 };
 
-const privacyCheckbox = () =>
-  `<label class="checkbox"><input type="checkbox" name="privacy" required> <span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten zur Bearbeitung meiner Anfrage zu.</span></label>`;
+/* ---- Contact Form 7: Markup so, wie CF7 es aus der Formularvorlage erzeugt ----
+   (Vorlage zum Einfügen in CF7: wordpress/cf7-kontakt.txt). Damit ist das Styling vorab getestet. */
+const cf7Wrap = (name, control) => `<span class="wpcf7-form-control-wrap" data-name="${name}">${control}</span>`;
+const cf7Field = ({ label, name, id, type = "text", required = false, full = false, options = [], autocomplete = "" }) => {
+  const req = required ? " wpcf7-validates-as-required" : "";
+  const aria = `aria-required="${required}" aria-invalid="false"`;
+  const ac = autocomplete ? ` autocomplete="${autocomplete}"` : "";
+  let control;
+  if (type === "select") {
+    control = `<select class="wpcf7-form-control wpcf7-select${req} field__input" id="${id}" name="${name}" ${aria}>${options
+      .map((o) => `<option value="${esc(o)}">${esc(o)}</option>`)
+      .join("")}</select>`;
+  } else if (type === "textarea") {
+    control = `<textarea class="wpcf7-form-control wpcf7-textarea${req} field__input" id="${id}" name="${name}" cols="40" rows="10" ${aria}></textarea>`;
+  } else {
+    control = `<input class="wpcf7-form-control wpcf7-${type}${req}${type === "email" ? " wpcf7-validates-as-email" : ""} field__input" id="${id}" type="${type}" name="${name}" value=""${ac} ${aria}>`;
+  }
+  return `<div class="field${full ? " field--full" : ""}">
+      <label class="field__label" for="${id}">${esc(label)}${required ? ` <span class="req">(Pflicht)</span>` : ""}</label>
+      ${cf7Wrap(name, control)}
+    </div>`;
+};
+const cf7Acceptance = (name, html) =>
+  cf7Wrap(
+    name,
+    `<span class="wpcf7-form-control wpcf7-acceptance"><span class="wpcf7-list-item"><label><input type="checkbox" name="${name}" value="1" aria-invalid="false"><span class="wpcf7-list-item-label">${html}</span></label></span></span>`
+  );
+const cf7Submit = (label) =>
+  `<input class="wpcf7-form-control wpcf7-submit has-spinner btn btn--primary btn--lg" type="submit" value="${esc(label)}"><span class="wpcf7-spinner"></span>`;
 
-/* ---- Filterleiste nach Store (FAQ, Events) ---- */
-const storeFilter = (stores, target, label = "Nach Store filtern", key = "stores") =>
-  `<div class="filter" role="group" aria-label="${esc(label)}" data-filter="${target}" data-filter-key="${key}">
-    <button class="filter__btn" type="button" data-filter-value="alle" aria-pressed="true">Alle Stores</button>
-    ${stores.map((s) => `<button class="filter__btn" type="button" data-filter-value="${s.slug}" aria-pressed="false">${esc(s.city)}</button>`).join("\n    ")}
+/* ---- Filterleisten (FAQ nach Store, Events nach Art) ----
+   Filtert die Elemente mit "js-filter-item filter-<wert>" im nächsten ".js-filter-items" desselben Abschnitts.
+   WordPress: die Leiste ist ein kleiner Custom-HTML-Block, die Inhalte bleiben normale Blöcke.
+   ?store=<slug> bzw. ?category=<wert> in der URL wählt den Filter vor. */
+const filterBar = (values, label) =>
+  `<div class="filter js-filter" role="group" aria-label="${esc(label)}">
+    ${values.map((v, i) => `<button class="filter__btn" type="button" value="${v.value}" aria-pressed="${i === 0}">${esc(v.label)}</button>`).join("\n    ")}
   </div>`;
 
-/* ---- Filterleiste mit freien Werten ---- */
-const filterBar = (values, target, label, key) =>
-  `<div class="filter" role="group" aria-label="${esc(label)}" data-filter="${target}" data-filter-key="${key}">
-    ${values.map((v, i) => `<button class="filter__btn" type="button" data-filter-value="${v.value}" aria-pressed="${i === 0}">${esc(v.label)}</button>`).join("\n    ")}
-  </div>`;
+const storeFilter = (stores, label = "Nach Store filtern") =>
+  filterBar([{ value: "alle", label: "Alle Stores" }, ...stores.map((s) => ({ value: s.slug, label: s.city }))], label);
+
+const filterEmpty = (text) => `<p class="empty-state js-filter-empty">${text}</p>`;
 
 module.exports = {
-  detailHero, factList, infoCard, checkList, ctaBand, notice, demoNote, field, privacyCheckbox, storeFilter, filterBar,
+  detailHero, factList, infoCard, checkList, ctaBand, notice, field, cf7Field, cf7Acceptance, cf7Submit, storeFilter, filterBar, filterEmpty,
+  cardGrid, faqList, statList,
   esc, icon, button, section, sectionHeader, pageHero, breadcrumb, placeholderImg, storeImage,
-  openingHours, addressLine, storeCard, storeCardCompact, eventCard, eventCardCompact, bento, faqItem, gallerySlider, sliderControls, steps,
+  openingHours, addressLine, storeCard, storeCardCompact, eventCard, eventCardCompact, bento, faqItem, steps,
   announcementBar, siteHeader, siteFooter, layout
 };

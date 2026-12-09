@@ -77,4 +77,4 @@ Mit `[…]` oder dem Etikett „folgt“ markiert. Offen sind:
 - RequestHub-Formular für den Babyfußabdruck und Keramik bemalen in Menden/Dortmund (gibt es noch nicht; Babyfußabdruck zeigt vorerst einen Kontakt-Link, Menden/Dortmund das allgemeine Formular)
 - Impressum und Datenschutz
 
-Weitere Dokumente: [DESIGN-NOTES.md](DESIGN-NOTES.md) (Designentscheidungen) und [WORDPRESS-NOTES.md](WORDPRESS-NOTES.md) (Umsetzung in WordPress).
+Weitere Dokumente: [DESIGN-NOTES.md](DESIGN-NOTES.md) (Designentscheidungen), [WORDPRESS-NOTES.md](WORDPRESS-NOTES.md) (Umsetzung in WordPress) und [wordpress/cf7-kontakt.txt](wordpress/cf7-kontakt.txt) (Vorlage für das Kontaktformular in Contact Form 7).

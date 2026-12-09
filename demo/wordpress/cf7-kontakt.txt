@@ -1,0 +1,61 @@
+<!--
+  Contact Form 7 – Formularvorlage "Kontakt"
+  In WordPress: Kontakt → Formular hinzufügen → Reiter "Formular" → diesen Inhalt einfügen
+  (ohne diesen Kommentarblock). Das CSS dafür steckt im Theme (components.css, Abschnitt "Contact Form 7").
+
+  Wichtig: Das automatische Einfügen von <p>-Tags durch CF7 ausschalten, sonst verrutscht das Raster.
+  Dazu in die wp-config.php:   define( 'WPCF7_AUTOP', false );
+
+  Store-Vorauswahl: /kontakt/?store=soest wählt "Store Soest" (macht main.js).
+-->
+<div class="form">
+<div class="form__grid">
+
+  <div class="field field--full">
+    <label class="field__label" for="kontakt-store">Store</label>
+    [select store id:kontakt-store class:field__input "Allgemeine Anfrage" "Store Soest" "Store Menden" "Store Dortmund" "Store Bad Sassendorf"]
+  </div>
+
+  <div class="field">
+    <label class="field__label" for="kontakt-name">Name <span class="req">(Pflicht)</span></label>
+    [text* your-name id:kontakt-name class:field__input autocomplete:name]
+  </div>
+
+  <div class="field">
+    <label class="field__label" for="kontakt-email">E-Mail <span class="req">(Pflicht)</span></label>
+    [email* your-email id:kontakt-email class:field__input autocomplete:email]
+  </div>
+
+  <div class="field field--full">
+    <label class="field__label" for="kontakt-subject">Betreff</label>
+    [text your-subject id:kontakt-subject class:field__input]
+  </div>
+
+  <div class="field field--full">
+    <label class="field__label" for="kontakt-message">Nachricht <span class="req">(Pflicht)</span></label>
+    [textarea* your-message id:kontakt-message class:field__input]
+  </div>
+
+</div>
+
+[acceptance privacy] Ich habe die <a href="/datenschutz/">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten zur Bearbeitung meiner Anfrage zu. [/acceptance]
+
+<div class="form__actions">
+  [submit class:btn class:btn--primary class:btn--lg "Nachricht senden"]
+</div>
+</div>
+
+<!--
+  Reiter "E-Mail" (Vorschlag):
+    An:        kontakt@handundwerk-soest.de
+    Betreff:   [your-subject] – Kontaktformular ([store])
+    Antwort an (Reply-To): [your-email]
+    Nachricht:
+      Store: [store]
+      Von: [your-name] <[your-email]>
+
+      [your-message]
+
+  Reiter "Meldungen": deutsche Standardtexte von CF7 passen; Erfolgsmeldung z. B.
+    "Danke für deine Nachricht! Wir melden uns so schnell wie möglich."
+-->

@@ -9,20 +9,15 @@ module.exports = ({ site, stores, events }) => {
   // darunter Text + Buttons. Bilder für den Slider: Querformat, mind. 1600 px breit empfohlen.
   const heroSlides = site.gallery.filter((g) => g.landscape);
   const hero = `<section class="hero" aria-labelledby="hero-title">
-  <div class="hero__stage" data-hero-slider>
-    <ul class="hero__slides">
-      ${heroSlides
-        .map(
-          (g, i) => `<li class="hero__slide${i === 0 ? " is-active" : ""}"><img src="${g.src}" alt="${c.esc(g.alt)}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}></li>`
-        )
-        .join("\n      ")}
-    </ul>
+  <!-- WordPress: Gruppe "hero__stage js-hero-slider" mit Bild-Blöcken (Klasse hero__slide) + Überschrift.
+       Den Pause-Button erzeugt das Script. -->
+  <div class="hero__stage js-hero-slider">
+    ${heroSlides
+      .map((g, i) => `<figure class="hero__slide"><img src="${g.src}" alt="${c.esc(g.alt)}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}></figure>`)
+      .join("\n    ")}
     <div class="container hero__overlay">
       <h1 class="hero__title" id="hero-title">Keramik bemalen, <em>ganz ohne</em> Vorkenntnisse.</h1>
     </div>
-    <button class="hero__pause" type="button" aria-label="Bildwechsel anhalten" data-hero-pause>
-      <span class="hero__pause-icon" aria-hidden="true"></span>
-    </button>
   </div>
   <div class="container hero__intro">
     <p class="hero__text">Such dir ein Keramikstück aus und bemal es selbst – in entspannter Workshop-Atmosphäre. Komm spontan vorbei oder buche kostenlos deinen Platz.</p>
@@ -42,9 +37,7 @@ module.exports = ({ site, stores, events }) => {
       id: "stores-title",
       action: `<a class="link-arrow" href="stores.html">Alle Stores</a>`
     })}
-    <ul class="card-grid card-grid--4 card-grid--swipe" aria-label="Stores">
-      ${stores.map((s) => `<li>${c.storeCardCompact(s)}</li>`).join("\n      ")}
-    </ul>`
+    ${c.cardGrid(stores.map(c.storeCardCompact), 4, { swipe: true })}`
   });
 
   const eventsSection = c.section({
@@ -57,9 +50,7 @@ module.exports = ({ site, stores, events }) => {
       id: "specials-title",
       action: `<a class="link-arrow" href="events.html">Alle Events</a>`
     })}
-    <ul class="card-grid card-grid--3 card-grid--swipe" aria-label="Special Events">
-      ${specials.map((e) => `<li>${c.eventCardCompact(e)}</li>`).join("\n      ")}
-    </ul>`
+    ${c.cardGrid(specials.map(c.eventCardCompact), 3, { swipe: true })}`
   });
 
   // Ablauf als eigene Sektion, mit Link zur FAQ

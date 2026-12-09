@@ -8,10 +8,10 @@
   <meta name="description" content="Eine ganz besondere Erinnerung oder ein persönliches Geschenk: der Fußabdruck eures Babys auf Keramik.">
   <link rel="icon" href="assets/images/logo.png">
   <link rel="preload" href="assets/fonts/karla.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/tokens.css?v=mxgg6ns4">
-  <link rel="stylesheet" href="css/base.css?v=mxgg6ns4">
-  <link rel="stylesheet" href="css/components.css?v=mxgg6ns4">
-  <link rel="stylesheet" href="css/pages.css?v=mxgg6ns4">
+  <link rel="stylesheet" href="css/tokens.css?v=mxgi3ax1">
+  <link rel="stylesheet" href="css/base.css?v=mxgi3ax1">
+  <link rel="stylesheet" href="css/components.css?v=mxgi3ax1">
+  <link rel="stylesheet" href="css/pages.css?v=mxgi3ax1">
 </head>
 <body>
 <!-- Generiert aus build/ – nicht direkt bearbeiten, sondern "node build/build.js" ausführen -->
@@ -22,7 +22,7 @@
     <a class="announcement-bar__link" href="gutscheine.html">Last-Minute-Gutschein →</a>
   </div>
 </div>
-<header class="site-header" data-header>
+<header class="site-header js-header">
   <div class="container site-header__inner">
     <a class="site-header__logo" href="index.html" aria-label="Hand und Werk – zur Startseite">
       <img src="assets/images/logo.png" alt="" width="56" height="56">
@@ -30,7 +30,7 @@
     </a>
     <nav class="main-nav" aria-label="Hauptnavigation">
       <ul class="main-nav__list">
-      <li class="main-nav__item" data-dropdown>
+      <li class="main-nav__item js-dropdown">
         <button class="main-nav__link" type="button" aria-expanded="false" aria-controls="dropdown-stores">Stores <svg class="main-nav__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="dropdown" id="dropdown-stores">
           <ul class="dropdown__list">
@@ -97,20 +97,20 @@
   </ol></nav>
     <div class="detail-hero__grid">
       <div class="detail-hero__media">
-        <img src="assets/images/babyfuss.jpg" alt="Babyhand und -fuß in den Händen der Eltern" width="1024" height="683">
-        <span class="detail-hero__badge"><span class="chip chip--accent">Special</span></span>
+        <figure><img src="assets/images/babyfuss.jpg" alt="Babyhand und -fuß in den Händen der Eltern" width="1024" height="683"></figure>
+        <p class="detail-hero__badge chip chip--accent">Special</p>
       </div>
       <div class="detail-hero__content">
-        <span class="eyebrow">Special</span>
+        <p class="eyebrow">Special</p>
         <h1 class="detail-hero__title">Babyfußabdruck</h1>
         <p class="detail-hero__intro">Eine ganz besondere Erinnerung oder ein persönliches Geschenk: der Fußabdruck eures Babys auf Keramik.</p>
-        <div class="detail-hero__facts"><dl class="fact-list">
-    <div class="fact-list__row"><dt>Preis</dt><dd>15 € Pauschale<br><span class="field__help">zzgl. Keramik nach Wahl</span></dd></div>
-    <div class="fact-list__row"><dt>Dauer</dt><dd>30 Minuten</dd></div>
-    <div class="fact-list__row"><dt>Gruppengröße</dt><dd>1 Familie</dd></div>
-    <div class="fact-list__row"><dt>Termine</dt><dd>Exklusive Termine nach Absprache</dd></div>
-    <div class="fact-list__row"><dt>Stores</dt><dd><a href="store-soest.html">Soest</a>, <a href="store-bad-sassendorf.html">Bad Sassendorf</a></dd></div>
-  </dl></div>
+        <figure class="fact-list detail-hero__facts"><table><tbody>
+    <tr><td>Preis</td><td>15 € Pauschale<br><span class="field__help">zzgl. Keramik nach Wahl</span></td></tr>
+    <tr><td>Dauer</td><td>30 Minuten</td></tr>
+    <tr><td>Gruppengröße</td><td>1 Familie</td></tr>
+    <tr><td>Termine</td><td>Exklusive Termine nach Absprache</td></tr>
+    <tr><td>Stores</td><td><a href="store-soest.html">Soest</a>, <a href="store-bad-sassendorf.html">Bad Sassendorf</a></td></tr>
+  </tbody></table></figure>
         <div class="btn-group"><a class="btn btn--primary" href="buchen.html?event=babyfussabdruck"><svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Buchen</a><a class="btn btn--outline" href="kontakt.html">Frage stellen</a></div>
       </div>
     </div>
@@ -122,7 +122,7 @@
       <div>
         <header class="section-header">
     <div class="section-header__text">
-      <span class="eyebrow">Details</span>
+      <p class="eyebrow">Details</p>
       <h2 class="section-header__title" id="event-about-title">Darum geht’s</h2>
       
     </div>
@@ -155,40 +155,36 @@
   <div class="container">
 <header class="section-header">
     <div class="section-header__text">
-      <span class="eyebrow">Das könnte dir auch gefallen</span>
+      <p class="eyebrow">Das könnte dir auch gefallen</p>
       <h2 class="section-header__title" id="related-title">Weitere Events</h2>
       
     </div>
     <a class="link-arrow" href="events.html">Alle Events</a>
   </header>
-    <ul class="card-grid card-grid--3 card-grid--swipe">
-      <li><article class="event-card event-card--compact">
-  <div class="event-card__media">
-    <img src="assets/images/img_4888.jpeg" alt="Hand gestaltet eine blau grundierte Keramikkugel" loading="lazy" width="1024" height="683">
-    <ul class="event-card__tags chip-list"><li class="chip chip--accent">Workshop</li></ul>
-  </div>
+    <div class="card-grid card-grid--3 card-grid--swipe">
+    <article class="event-card event-card--compact">
+  <figure class="event-card__media"><img src="assets/images/img_4888.jpeg" alt="Hand gestaltet eine blau grundierte Keramikkugel" loading="lazy" width="1024" height="683"></figure>
+  <p class="event-card__badge chip chip--accent">Workshop</p>
   <div class="event-card__body">
-    <h3 class="event-card__title"><a class="event-card__link" href="event-weihnachtskugel-workshop.html">Weihnachtskugel-Workshop</a></h3>
+    <h3 class="event-card__title"><a href="event-weihnachtskugel-workshop.html">Weihnachtskugel-Workshop</a></h3>
     <div class="event-card__footer">
-      <span class="event-card__price">[Preis folgt]</span>
+      <p class="event-card__price">[Preis folgt]</p>
       <a class="btn btn--primary btn--sm card-action" href="buchen.html?event=weihnachtskugel-workshop" aria-label="Weihnachtskugel-Workshop buchen">Buchen</a>
     </div>
   </div>
-</article></li>
-      <li><article class="event-card event-card--compact">
-  <div class="event-card__media">
-    <img src="assets/images/kurgaeste.jpeg" alt="Hand bemalt eine rosa Tasse mit feinem Pinsel" loading="lazy" width="1024" height="683">
-    <ul class="event-card__tags chip-list"><li class="chip chip--accent">Special</li></ul>
-  </div>
+</article>
+    <article class="event-card event-card--compact">
+  <figure class="event-card__media"><img src="assets/images/kurgaeste.jpeg" alt="Hand bemalt eine rosa Tasse mit feinem Pinsel" loading="lazy" width="1024" height="683"></figure>
+  <p class="event-card__badge chip chip--accent">Special</p>
   <div class="event-card__body">
-    <h3 class="event-card__title"><a class="event-card__link" href="event-kurgaeste-special.html">Kurgäste-Special</a></h3>
+    <h3 class="event-card__title"><a href="event-kurgaeste-special.html">Kurgäste-Special</a></h3>
     <div class="event-card__footer">
-      <span class="event-card__price">nur Keramikpreis</span>
+      <p class="event-card__price">nur Keramikpreis</p>
       <a class="btn btn--primary btn--sm card-action" href="buchen.html?event=kurgaeste-special" aria-label="Kurgäste-Special buchen">Buchen</a>
     </div>
   </div>
-</article></li>
-    </ul>
+</article>
+  </div>
   </div>
 </section>
 </main>
@@ -219,6 +215,6 @@
     </div>
   </div>
 </footer>
-<script src="js/main.js?v=mxgg6ns4" defer></script>
+<script src="js/main.js?v=mxgi3ax1" defer></script>
 </body>
 </html>

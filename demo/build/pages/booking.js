@@ -46,22 +46,21 @@ module.exports = ({ site, stores, events }) => {
           content: `<div class="booking">
       <div class="booking__head">
         <div>
-          <span class="eyebrow">Du buchst</span>
-          <h2 class="booking__title" id="booking-title" data-booking-title>Keramik bemalen</h2>
+          <p class="eyebrow">Du buchst</p>
+          <h2 class="booking__title js-booking-title" id="booking-title">Keramik bemalen</h2>
         </div>
         ${c.field({
           label: "Angebot wechseln",
           name: "offer",
-          type: "select",
-          attrs: `data-booking-offer`,
+          cls: "js-booking-offer",
           options: offers.map((o) => ({ value: o.key, label: o.title }))
         })}
       </div>
-      <div class="booking-embed" data-booking-embed>
-        <iframe class="booking-embed__frame" src="${c.esc(b.defaultUrl)}" title="Buchungsformular Hand und Werk" data-booking-frame></iframe>
-        <p class="booking-embed__fallback">Formular wird nicht angezeigt? <a href="${c.esc(b.defaultUrl)}" target="_blank" rel="noopener" data-booking-link>In neuem Tab öffnen</a></p>
+      <div class="booking-embed js-booking-embed">
+        <iframe class="booking-embed__frame js-booking-frame" src="${c.esc(b.defaultUrl)}" title="Buchungsformular Hand und Werk"></iframe>
+        <p class="booking-embed__fallback">Formular wird nicht angezeigt? <a href="${c.esc(b.defaultUrl)}" target="_blank" rel="noopener" class="js-booking-link">In neuem Tab öffnen</a></p>
       </div>
-      <div class="booking-embed booking-embed--missing" data-booking-missing hidden>
+      <div class="booking-embed booking-embed--missing js-booking-missing" hidden>
         <p>Für dieses Angebot wird das Buchungsformular noch angelegt. Bis dahin vereinbaren wir Termine persönlich: <a href="kontakt.html">Kontakt aufnehmen</a></p>
       </div>
     </div>

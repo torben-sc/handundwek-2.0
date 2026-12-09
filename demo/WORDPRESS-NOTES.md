@@ -1,183 +1,223 @@
 # WordPress-Umsetzung – Notizen
 
-Der Prototyp ist so gebaut, dass er sich als **Block-Theme** (Full Site Editing) mit zwei Custom Post Types umsetzen lässt.
+## Ausgangslage
 
-Grundprinzip:
-- `data/*.json` beschreibt die pflegbaren Felder.
-- `build/components.js` beschreibt die Bausteine. Daraus werden Patterns und Template-Parts.
-- `css/tokens.css` liefert die Design-Tokens. Sie kommen in die `theme.json`.
+Die aktuelle Seite handundwerk-soest.de läuft auf IONOS. Dieses Setup bleibt:
 
-Empfohlener Aufbau:
-- eigenes schlankes Block-Theme, z. B. als Child-Theme von Twenty Twenty-Five oder komplett eigen
-- **ACF** (Advanced Custom Fields) für die Felder
-- ein Formular-Plugin, z. B. WPForms, Fluent Forms oder Contact Form 7
-- das bestehende bzw. gewünschte Buchungssystem
+| | |
+|---|---|
+| WordPress | 7.1, Apache, PHP 8.3 |
+| Theme | **Extendable**, ein Block-Theme (alles im Block-Editor, kein Page-Builder) |
+| Inhalte | normale Seiten aus Standardblöcken, auch jedes Event. Keine eigenen Seitentypen, keine Zusatzfelder |
+| Plugins | Complianz (Cookies), Contact Form 7, Jetpack (inkl. Formulare, Boost), Ultimate FAQ, WPFront Notification Bar, WP Super Cache, Akismet |
+
+## Ansatz in einem Satz
+
+**Child-Theme von Extendable** mit den Farben, Schriften, dem CSS und dem Script aus diesem Prototyp. Die Seiten werden aus **Standardblöcken plus CSS-Klassen** gebaut, wiederkehrende Bausteine liegen als **Vorlagen (Block-Patterns)** bereit. Stores und Events bleiben normale Seiten, wie heute.
+
+Bewusst **nicht**: eigene Seitentypen, ACF oder ein Page-Builder. Für 4 Stores und 9 Events lohnt sich das nicht, und das Team pflegt die Seite weiter so wie heute.
+
+Der Prototyp ist dafür vorbereitet:
+- Jeder Baustein besteht nur aus Elementen, die WordPress-Blöcke selbst erzeugen (Gruppe, Überschrift, Absatz, Bild, Liste, Tabelle, Details, Button).
+- Das Script hängt nur an **CSS-Klassen**. Diese setzt man im Editor unter *Block → Erweitert → Zusätzliche CSS-Klasse(n)*.
+- Das Kontaktformular hat schon das Markup von Contact Form 7.
 
 ---
 
-## 1. Design-Tokens → `theme.json`
+## 1. Child-Theme
+
+```
+handundwerk/                 (Child-Theme, Template: extendable)
+├─ style.css                 Theme-Kopf ("Template: extendable")
+├─ functions.php             CSS + JS einbinden, Pattern-Kategorie, Button-Stile registrieren
+├─ theme.json                Farben, Schriften, Größen, Abstände (aus css/tokens.css)
+├─ assets/
+│  ├─ css/                   base.css, components.css, pages.css (aus dem Prototyp)
+│  ├─ js/main.js             unverändert aus dem Prototyp
+│  └─ fonts/                 karla.woff2, noto-serif-display.woff2
+├─ parts/                    header.html, footer.html
+└─ patterns/                 eine PHP-Datei je Baustein (siehe Abschnitt 3)
+```
+
+`functions.php` bindet `tokens.css`, `base.css`, `components.css`, `pages.css` und `main.js` (mit `defer`) ein, im Frontend und im Editor (`add_editor_style`), damit die Vorschau im Editor stimmt.
+
+Das Child-Theme wird als ZIP unter *Design → Themes → Hochladen* installiert. Am IONOS-Hosting ändert sich nichts.
+
+### Farben, Schriften, Größen → `theme.json`
 
 | tokens.css | theme.json |
 |---|---|
 | `--color-*` (bordeaux, blush, sand, cream, orange-strong …) | `settings.color.palette` (slug = Name ohne `--color-`) |
-| `--font-heading`, `--font-body` + `@font-face` (woff2 in `assets/fonts/`) | `settings.typography.fontFamilies` mit `fontFace` (selbst gehostet, kein Google-CDN) |
-| `--fs-xs` … `--fs-3xl` (inkl. `clamp()`) | `settings.typography.fontSizes` (fluid-Werte übernehmen) |
+| `--font-heading`, `--font-body` + `@font-face` | `settings.typography.fontFamilies` mit `fontFace` (selbst gehostet, kein Google-CDN) |
+| `--fs-xs` … `--fs-3xl` (inkl. `clamp()`) | `settings.typography.fontSizes` |
 | `--space-1` … `--space-9`, `--space-section` | `settings.spacing.spacingSizes` |
-| `--container-max` (1280px), `--container-narrow` | `settings.layout.wideSize` / `contentSize` |
-| `--radius-*`, `--shadow-*` | `settings.custom.radius` / `settings.shadow.presets` |
-| Button-Stile (`.btn--primary`, `--outline`, `--accent` …) | `styles.elements.button` + Block-Styles für `core/button` |
-| Breakpoints 600 / 900 / 1100 / 1280 | bleiben im Theme-CSS (theme.json kennt keine Breakpoints) |
+| Containerbreite 1280 px | `settings.layout.wideSize` / `contentSize` |
+| Breakpoints 600 / 900 / 1100 / 1280 | bleiben im CSS (theme.json kennt keine Breakpoints) |
+
+### Buttons
+
+Im Prototyp sitzt die Klasse direkt am Link (`<a class="btn btn--primary">`). Der Button-Block setzt eine Zusatzklasse dagegen an den äußeren Container (`<div class="wp-block-button btn--primary"><a class="wp-block-button__link">`).
+
+Deshalb im Theme die Varianten als **Block-Stile** für `core/button` registrieren und im CSS auf den inneren Link anwenden:
+
+| Prototyp | Block-Stil | CSS-Ziel |
+|---|---|---|
+| `.btn--primary` (Bordeaux) | Standard | `.wp-block-button__link` |
+| `.btn--outline` | `is-style-outline` (gibt es schon) | `.is-style-outline > .wp-block-button__link` |
+| `.btn--accent` (Orange, nur Header „Buchen“) | `is-style-accent` | `.is-style-accent > .wp-block-button__link` |
+| `.btn--sm` / `.btn--lg` | Zusatzklasse `btn--sm` / `btn--lg` am Block | `.btn--sm > .wp-block-button__link` |
+
+`.card-action` (Button liegt über der klickbaren Karte) funktioniert am Container unverändert.
 
 ---
 
-## 2. Template-Parts (global)
+## 2. Header, Footer, Hinweisleiste
 
 | Prototyp | WordPress |
 |---|---|
-| `announcementBar()` | Template-Part `announcement-bar`. Text, Kurztext für Mobil und Link als Theme-Option (ACF Options Page) |
-| `siteHeader()` inkl. Stores-Dropdown und Mobile-Menü | Template-Part `header`. Navigation-Block, Submenü „Stores“, Buttons „Kontakt“ und „Buchen“ als feste Buttons |
-| `siteFooter()` | Template-Part `footer`. Über-uns-Kurztext, E-Mail, Social-Icons-Block, Menü „Rechtliches“ |
+| `siteHeader()` | Template-Part `header`: Logo, **Navigation-Block** (Untermenü „Stores“), Buttons „Kontakt“ und „Buchen“. Menü, Dropdown und Mobilmenü übernimmt der Navigation-Block. Der Header-Teil von `main.js` wird dann nicht gebraucht, nur der Schatten beim Scrollen (Klasse `js-header` an der Header-Gruppe). Das Stores-Dropdown mit Bildern ist im Navigation-Block nicht möglich, dort reicht ein einfaches Untermenü |
+| `siteFooter()` | Template-Part `footer`: Logo, Über-uns-Text, E-Mail, Social-Icons-Block, Links Impressum/Datenschutz |
+| `announcementBar()` | weiter über das vorhandene Plugin **WPFront Notification Bar** (nur Farben anpassen) oder als Gruppe oben im Header-Part |
 
-**Menüs:**
-- **Hauptmenü:** Stores (mit 4 Stores und Übersicht), Events & Specials, Gutscheine, FAQ & Ablauf
-- **Rechtliches:** Impressum, Datenschutz
+**Hauptmenü:** Stores (4 Stores + „Alle Stores“), Events & Specials, Gutscheine, FAQ & Ablauf.
 
 ---
 
-## 3. Custom Post Type „Store“ (`store`)
+## 3. Bausteine → Blöcke und Klassen
 
-Quelle: `data/stores.json`. Archiv: `/stores/` (= `stores.html`). Single-Template: `store-*.html`.
+Spalte „Blöcke“ zeigt, woraus der Baustein im Editor besteht. Die Klassen werden in der Vorlage (Pattern) schon gesetzt. Wer eine Vorlage einfügt, muss nur Texte und Bilder tauschen.
 
-| Feld | Typ (ACF) | Hinweis |
+| Baustein (Klasse) | Blöcke | Klassen / Hinweise |
 |---|---|---|
-| `name` | Titel | „Store Soest“ |
-| `slug` | Slug | wird für `?store=` in Buchung, FAQ und Kontakt genutzt |
-| `city` | Text | Kurzname in Filtern und Kacheln |
-| `shortInfo` | Textarea | Kachel und Kopfbereich |
-| `description` | WYSIWYG | „Gut zu wissen“ |
-| `image`, `imageAlt` | Beitragsbild | Alt-Text in der Mediathek pflegen |
-| `address.street / zip / city` | Gruppe | |
-| `mapsUrl` | URL | „Route planen“. Die Karte selbst nur mit Consent (Google Maps) |
-| `bookingServiceId` | Text | RequestHub-Service „Keramik bemalen“ dieses Stores, für `/buchen/?store=` |
-| `email`, `phone` | E-Mail, Text | |
-| `openingHours` | Repeater: `day`, `dayLong`, `slots` (Repeater Text) | leere `slots` = geschlossen. Das JS markiert „heute“ |
-| `hoursNote` | Text | z. B. Hinweis auf Google Maps |
-| `parking`, `accessibility` | Textarea | Infokarten |
-| `features` | Repeater/Checkbox | Chips |
-| `hasKurgaesteSpecial` | True/False | blendet den Bereich „Kurgäste-Special“ ein (nur Bad Sassendorf) |
-| `isPlaceholder` | True/False | nur Prototyp, entfällt |
+| Startseiten-Hero `.hero` | Gruppe `hero__stage js-hero-slider` mit mehreren **Bild**-Blöcken (`hero__slide`) und Gruppe `container hero__overlay` mit Überschrift `hero__title`; darunter Gruppe `hero__intro` mit Absatz + Buttons | Den Pause-Button erzeugt das Script. Bilder Querformat, mind. 1600 px |
+| Seitenkopf `.page-hero` | Gruppe (Abschnitt) + Überschrift H1 + Absatz | Brotkrumen über Yoast/Rank Math oder weglassen |
+| Abschnitt `.section` + `.section-header` | Gruppe (Tag `section`) → Gruppe `container` → Gruppe `section-header` mit Absatz `eyebrow`, Überschrift, Absatz `section-header__intro` | |
+| Kartenraster `.card-grid` | Gruppe mit Klasse `card-grid card-grid--3` (bzw. `--2`, `--4`, mobil wischbar: `card-grid--swipe`) | Karten sind direkte Kinder |
+| Store-Kachel `.store-card` | Gruppe (Tag `article`) `store-card`: Bild `store-card__media`, Absatz `store-card__badge chip chip--accent` (optional), Gruppe `store-card__body` mit Überschrift `store-card__title` (**Titel verlinkt** → ganze Karte klickbar), Absätze, Öffnungszeiten-Tabelle, Gruppe `store-card__actions` mit Button `card-action` | Kompakt: zusätzlich `store-card--compact`, Öffnungszeiten in einem **Details**-Block `store-card__hours-toggle js-today-hours` |
+| Event-Kachel `.event-card` | wie Store-Kachel: Bild `event-card__media`, Absatz `event-card__badge chip chip--accent`, Gruppe `event-card__body`, Liste `chip-list` (Stores), Gruppe `event-card__footer` mit Absatz `event-card__price` + Button | Auf `events/`: Filterklassen ergänzen, z. B. `js-filter-item filter-soest filter-bad-sassendorf filter-special` |
+| Öffnungszeiten `.hours` | **Tabelle**-Block mit Klasse `hours js-hours` (Store-Seite: zusätzlich `hours--table`); Spalte 1 Tag, Spalte 2 Zeiten | „geschlossen“ als Text eintragen. Der heutige Tag wird automatisch markiert |
+| Faktenliste `.fact-list` | **Tabelle**-Block mit Klasse `fact-list` (Spalte 1 Bezeichnung, Spalte 2 Wert) | Kopf der Store- und Eventseiten |
+| Detailkopf `.detail-hero` | Gruppe `detail-hero` → Spalten/Gruppe `detail-hero__grid`: Gruppe `detail-hero__media` (Bild + Absatz `detail-hero__badge chip`) und Gruppe mit H1, Absatz, Faktenliste, Buttons | |
+| Infokarten `.info-grid` / `.info-card` | Gruppe `info-grid` mit Gruppen `info-card` (Überschrift `info-card__title`, Absätze) | Die kleinen Icons vor dem Titel entfallen im Editor oder kommen als Bild-Block |
+| Bento „Schenken & stöbern“ `.bento` | Gruppe `bento` mit Gruppen `bento__tile bento__tile--large bento__tile--split` usw.; darin Bild `bento__image` + Gruppe `bento__content` (Absatz `bento__eyebrow`, verlinkte Überschrift `bento__title`, Absatz `bento__more link-arrow`) | |
+| Ablauf `.steps` | Gruppe `steps` (bzw. `steps steps--compact`) mit Gruppen `steps__item` (optional Bild `steps__media`, Überschrift, Absatz) | Nummern macht das CSS |
+| Kennzahlen `.stat-list` | Gruppe `stat-list` mit Gruppen `stat-list__item` (Absatz `stat-list__value`, Absatz `stat-list__label`) | |
+| Bild + Text `.teaser` | Gruppe `teaser` (`teaser--reverse` = Bild rechts) mit Bild `teaser__media` (`teaser__media--contain` für freigestellte Motive) und Gruppe mit Text | Alternativ Media-&-Text-Block, dann CSS anpassen |
+| Hervorgehobener Bereich `.highlight` | Gruppe `highlight` mit Bild `highlight__image` und Gruppe mit Text, Faktenliste, Buttons | Kurgäste-Special auf der Bad-Sassendorf-Seite |
+| FAQ `.faq-list` / `.faq-item` | Gruppe `faq-list` mit **Details**-Blöcken `faq-item` (Zusammenfassung = Frage, darin Absatz = Antwort) | FAQ-Seite: zusätzlich `js-filter-item filter-alle` bzw. `filter-soest` … und Gruppe `faq-group js-filter-group` je Kategorie |
+| Filterleiste `.filter` | **Custom-HTML**-Block (siehe `filterBar()` in `build/components.js`) | einziges Stück HTML, die gefilterten Inhalte sind normale Blöcke |
+| Abschluss `.cta-band` | Gruppe `cta-band` mit Überschrift, Absatz, Buttons | |
+| Chips `.chip`, `.chip-list` | Absatz mit Klasse `chip` (+ `chip--accent`/`--sand`) bzw. Liste mit Klasse `chip-list` | |
+| Galerie `.gallery-grid` | **Galerie**-Block mit Klasse `gallery-grid` | |
+| Hinweis `.notice`, Leerzustand `.empty-state` | Absatz mit Klasse | |
 
-Auf der Store-Seite werden automatisch gezogen:
-- **passende Events:** Query auf Events, deren Feld `stores` den Store enthält
-- **FAQ-Teaser:** Fragen mit diesem Store, danach allgemeine Fragen
+**Wiederverwendung:** Store-Kacheln und Event-Kacheln als **synchronisierte Vorlagen** anlegen (eine je Store bzw. Event). Dann ändert man z. B. den Preis eines Events einmal, und er stimmt auf Startseite, Eventübersicht und Store-Seite. Dasselbe geht mit den Öffnungszeiten je Store. Dann zeigen auch die Kacheln alle Tage, inklusive der geschlossenen.
 
 ---
 
-## 4. Custom Post Type „Event“ (`event`)
+## 4. Script-Hooks (`js/main.js`)
 
-Quelle: `data/events.json`. Archiv: `events.html`. Single-Template: `event-*.html`.
+Die Datei wird unverändert übernommen. Alles hängt an Klassen:
 
-| Feld | Typ (ACF) | Hinweis |
+| Funktion | Klassen | Wo |
 |---|---|---|
-| `title`, `slug` | Titel, Slug | |
-| `category` | Taxonomie `event_kategorie` | `special` (Specials & Workshops) / `anlass` (Feiern & Anlässe). Steuert den Filter |
-| `categoryLabel` | Text oder Term-Name | Etikett auf der Kachel (Special, Workshop, Anlass) |
-| `teaser` | Textarea | Kachel + Intro |
-| `description` | WYSIWYG | „Darum geht’s“ |
-| `image`, `imageAlt` | Beitragsbild | |
-| `price`, `priceNote` | Text | „10 € p. P.“ / „zzgl. Keramik …“ |
-| `duration`, `groupSize`, `dates` | Text | Faktenliste |
-| `includes` | Repeater | „Das ist inklusive“ |
-| `stores` | Beziehung → Store (mehrfach) | Store-Links, Store-Auswahl in der Buchung, Events auf Store-Seiten |
-| `bookingType` | Auswahl `direct` / `request` | Button „Buchen“ oder „Anfragen“, Formulartext |
-| `bookingUrl` | URL | RequestHub-Link des Events (`…/buchen?sv=<Service Store A>&sv=<Service Store B>`). Wird auf `/buchen/?event=<slug>` als iframe eingebettet. Die Services sind die Store-Varianten, im Formular wählt man also nur noch den Store. Leer = Hinweis + Kontakt-Link |
-| `featured` | True/False | erscheint auf der Startseite |
+| Header-Schatten | `js-header` | Header-Gruppe |
+| Hero-Slider mit Pause | `js-hero-slider`, Bilder `hero__slide` | Startseite |
+| Filter | Leiste `js-filter` (Custom HTML, Buttons mit `value`), Inhalte in `js-filter-items`, einzelne Elemente `js-filter-item filter-<wert>`, Gruppen `js-filter-group`, Leerhinweis `js-filter-empty` | Events (`special`/`anlass`), FAQ (Store-Slugs, `filter-alle` = immer sichtbar). `?store=soest` bzw. `?category=special` wählt vor |
+| Heute geöffnet | Tabelle `js-hours`; Details-Block `js-today-hours` (Zusammenfassung wird zu „Heute 10:00–18:00“) | Store-Kacheln, Store-Seiten |
+| Store-Vorauswahl | `select[name="store"]` | Kontaktformular, `?store=soest` |
+| Buchungsseite | `js-booking-…` + `<script id="booking-data">` | nur `/buchen/` (Custom HTML) |
+| Demo-Formular | `js-demo-form` | **nur Prototyp**, in WordPress ungenutzt |
+
+Der Teil für Burger-Menü und Dropdown (`.burger`, `.js-dropdown`) gehört zum Demo-Header und bleibt in WordPress einfach wirkungslos.
 
 ---
 
-## 5. Weitere Inhalte
+## 5. Inhalte und Seiten
 
-| Inhalt | Quelle im Prototyp | WordPress |
-|---|---|---|
-| FAQ | `data/faq.json` (Kategorie, Frage, Antwort, Stores) | CPT `faq` mit Taxonomie `faq_kategorie` und Beziehungsfeld `stores` (leer = alle) **oder** ACF-Repeater auf der FAQ-Seite. Ausgabe als Details-Block / Accordion |
-| Ablauf (4 Schritte) | `site.json → process` | Pattern „Ablauf“, genutzt auf Startseite (kompakt) und FAQ (mit Bildern) |
-| Preise | `site.json → priceFacts` | Pattern „Kennzahlen“ |
-| Galerie | `site.json → gallery` | Galerie-Block. `landscape: true` = auch im Startseiten-Slider |
-| Über uns | `site.json → about` | normale Seite mit Pattern „Bild + Text“ |
-| Gutscheine, Stempelkarte | `site.json → vouchers` | normale Seite. Online-Kauf über Shop-Link oder Gutschein-Plugin |
+Alles normale Seiten. Was pro Store bzw. Event gepflegt wird, steht im Prototyp in `data/stores.json` und `data/events.json` und dient als Checkliste:
 
----
+- **Store:** Name, Kurztext, Beschreibung, Foto + Alt-Text, Adresse, Google-Maps-Link, E-Mail, Telefon, Öffnungszeiten, Parken, Barrierefreiheit, Besonderheiten (Chips), RequestHub-Service (siehe Buchung).
+- **Event:** Titel, Art (Special/Anlass), Teaser, Beschreibung, Foto, Preis + Hinweis, Dauer, Gruppengröße, Termine, „Das ist inklusive“, Stores, RequestHub-Link.
+- **FAQ:** Details-Blöcke direkt auf der FAQ-Seite. Damit wird das Plugin Ultimate FAQ überflüssig; vorhandene Fragen einmal übertragen.
 
-## 6. Bausteine → Gutenberg-Patterns / Blöcke
+### Seitenstruktur
 
-| Komponente (CSS-Klasse) | Umsetzung |
+```
+/                         Startseite
+/stores/                  Übersicht, darunter /stores/soest/ … (Unterseiten)
+/events/                  Events & Specials, darunter /events/babyfussabdruck/ …
+/buchen/                  Buchungsseite (RequestHub)
+/gutscheine/              (#stempelkarte)
+/faq/                     Ablauf, Preise, FAQ
+/galerie/  /kontakt/  /ueber-uns/  /impressum/  /datenschutz/
+```
+
+Weiterleitungen von den alten Adressen (z. B. mit dem Plugin „Redirection“ oder über `.htaccess`):
+
+| alt | neu |
 |---|---|
-| `.hero` (Bild-Slider + Intro) | Pattern „Startseiten-Hero“. Slider als kleiner Custom-Block oder Cover-Block + leichtes JS. Pause-Button behalten (WCAG 2.2.2) |
-| `.page-hero` | Pattern „Seitenkopf“ (Breadcrumb über Yoast/Rank Math) |
-| `.detail-hero` + `.fact-list` | Teil der Single-Templates Store/Event, Felder per Block Bindings oder ACF-Blöcke |
-| `.store-card`, `.store-card--compact` | ACF-Block oder Query-Loop-Variante „Store-Kachel“ |
-| `.event-card`, `.event-card--compact` | Query-Loop-Variante „Event-Kachel“ |
-| `.card-grid` (+ `--swipe` mobil) | Query Loop / Grid-Block mit Klasse |
-| `.bento` | Pattern „Mehr entdecken“ (Gruppe aus Cover-Blöcken) |
-| `.steps` | Pattern „Ablauf“ |
-| `.info-card`, `.info-grid` | Gruppe-Block mit Block-Style „Infokarte“ |
-| `.highlight` | Pattern „Hervorgehobener Bereich“ (Kurgäste-Special) |
-| `.faq-item` / `.faq-list` | Core-Details-Block mit Block-Style. Filter nach Store per JS (`data-stores`) |
-| `.filter` | kleines JS + Buttons; filtert `data-stores` bzw. `data-category` |
-| `.teaser` | Media-&-Text-Block mit Block-Style |
-| `.cta-band` | Pattern „Abschluss-CTA“ |
-| `.stat-list` | Pattern „Kennzahlen“ |
-| `.gallery-grid` | Galerie-Block (Masonry per Block-Style) |
-| `.form`, `.field`, `.choice-card` | Styling für das Formular-Plugin. Die Store-Auswahlkarten als Radio-Feld mit eigenem CSS |
-| `.booking`, `.booking-embed` | Buchungsseite: Kopf mit Angebotsauswahl + Rahmen um das RequestHub-iframe (Custom-HTML-Block) |
-| `.notice`, `.chip`, `.btn` | Block-Styles für Absatz / Button |
+| `/reservierung/` | `/buchen/` |
+| `/1644-2/`, `/events-gruppen/`, `/specials-workshops/`, `/workshops/` | `/events/` |
+| `/babyfussabdruecke/` | `/events/babyfussabdruck/` |
+| `/kurgaeste-special/`, `/kindergeburtstag/`, `/weihnachtsfeier/` | `/events/<slug>/` |
+| `/ablauf-preise/` | `/faq/` |
+| `/standorte-anfahrt/`, `/anfahrt/`, `/oeffnungszeiten/` | `/stores/` |
+| `/ueber/` | `/ueber-uns/` |
 
 ---
 
-## 7. Seitenstruktur
+## 6. Buchung (RequestHub)
 
-```
-/                         Startseite (Front Page)
-/stores/                  Archiv CPT store
-/stores/soest/ …          Single store
-/events/                  Archiv CPT event
-/events/babyfussabdruck/  Single event
-/buchen/                  Seite: RequestHub-iframe für alles (?store= / ?event= wählen das Formular)
-/gutscheine/              Seite (#stempelkarte)
-/faq/                     Seite (Ablauf, Preise, FAQ)
-/galerie/                 Seite
-/kontakt/                 Seite (Formular, Stores per Query)
-/ueber-uns/               Seite
-/impressum/, /datenschutz/
-```
-
-Redirects von den alten URLs nicht vergessen, z. B.:
-- `/ablauf-preise/` → `/faq/`
-- `/standorte-anfahrt/` → `/stores/`
-- `/babyfussabdruecke/` → `/events/babyfussabdruck/`
-- `/kurgaeste-special/` → `/events/kurgaeste-special/`
-- `/ueber/` → `/ueber-uns/`
-- `/reservierung/` → `/buchen/`
+- **Eine** Seite `/buchen/` für Keramik bemalen und alle Events & Specials. Alle Buttons dorthin heißen „Buchen“.
+- Inhalt der Seite: ein **Custom-HTML-Block** mit dem Markup aus `buchen.html` (Abschnitt `.booking`) inklusive `<script type="application/json" id="booking-data">`. Darin stehen alle Angebote mit ihrem RequestHub-Link und die Store-Services. Neues Event = eine Zeile in diesem JSON.
+- Links: `/buchen/` (Keramik bemalen), `/buchen/?store=soest`, `/buchen/?event=jga`.
+- Ein Custom-HTML-Block mit Script darf nur von **Administratoren** gespeichert werden.
+- RequestHub-Services „Keramik bemalen“: Soest `s_neuer_service_7676`, Bad Sassendorf `s_demo_group`. Für Menden und Dortmund fehlen sie noch.
+- Für den Babyfußabdruck muss in RequestHub noch ein Service angelegt werden.
+- Gutscheine: Link direkt auf `https://handundwerk.requesthub.de/gutscheine`.
+- Die iframe-Höhe ist fest (980 px, mobil 1100 px). Falls RequestHub eine automatische Höhenanpassung anbietet, diese nutzen.
+- **Complianz:** prüfen, dass das RequestHub-iframe nicht bis zur Cookie-Zustimmung blockiert wird bzw. ein klarer Hinweis erscheint.
 
 ---
 
-## 8. JavaScript (`js/main.js`)
+## 7. Kontaktformular (Contact Form 7)
 
-Alles Vanilla und ohne Abhängigkeiten. Das Script lässt sich als ein Theme-Script übernehmen:
-- Sticky-Header-Schatten, Burger-Menü, Stores-Dropdown (Maus, Tastatur, Touch)
-- Accordion, Galerie-Slider, Hero-Slider mit Pause
-- Filter (`data-filter`, `data-filter-key`), Vorauswahl über `?store=` und `?event=`
-- „Heute geöffnet“ in Store-Kacheln
-- Demo-Formulare: in WordPress entfernen, weil die Formulare dann echt sind
+- Vorlage: [`wordpress/cf7-kontakt.txt`](wordpress/cf7-kontakt.txt). Einfach in ein neues CF7-Formular kopieren und den Shortcode auf `/kontakt/` einfügen.
+- In `wp-config.php`: `define( 'WPCF7_AUTOP', false );`, sonst fügt CF7 zusätzliche Absätze ein.
+- Das Styling (Felder, Fehlermeldungen, Datenschutz-Checkbox, Erfolgsmeldung) steht in `components.css` im Abschnitt „Contact Form 7“ und ist im Prototyp auf `kontakt.html` getestet (Absenden ohne Eingaben zeigt die Fehlermeldungen).
+- Jetpack-Formulare werden dann nicht gebraucht.
 
-## 9. Offene Punkte für die Umsetzung
+---
 
-- **Buchungssystem = RequestHub** (`handundwerk.requesthub.de`). Es läuft schon heute für Reservierung, Events und Gutscheine.
-  - Es gibt **eine** Buchungsseite `/buchen/` für Keramik bemalen und alle Events & Specials. Alle Buttons dorthin heißen „Buchen“.
-  - Die Seite enthält ein RequestHub-iframe (Custom-HTML-Block). Ein kleines Script wählt die Formular-URL: `?event=<slug>` → ACF-Feld `bookingUrl` des Events, `?store=<slug>` → `…/buchen?sv=<bookingServiceId>` des Stores, ohne Parameter → Keramik bemalen in allen Stores (`…/buchen?sv=s_neuer_service_7676&sv=s_demo_group`). Ein Plugin ist nicht nötig.
-  - Store-Feld `bookingServiceId` (RequestHub-Service „Keramik bemalen“ des Stores): Soest `s_neuer_service_7676`, Bad Sassendorf `s_demo_group`, Menden/Dortmund fehlen noch.
-  - Gutscheine laufen über `…/gutscheine`.
-  - Für den Babyfußabdruck muss in RequestHub noch ein Service angelegt werden.
-  - Die iframe-Höhe ist fest (980 px, mobil 1100 px). Falls RequestHub eine automatische Höhenanpassung anbietet, diese nutzen.
-- **Google Maps** nur nach Einwilligung laden (Consent-Tool ist auf der aktuellen Seite vorhanden).
+## 8. Plugins
+
+| Plugin | Empfehlung |
+|---|---|
+| Complianz | behalten (Cookie-Banner, Google Maps erst nach Zustimmung) |
+| Contact Form 7 | behalten (Kontaktformular) |
+| WPFront Notification Bar | behalten oder durch eine Gruppe im Header ersetzen |
+| WP Super Cache, Jetpack Boost, Akismet | behalten |
+| Jetpack Formulare | nicht mehr nötig |
+| Ultimate FAQ | nach Übertragung der Fragen in Details-Blöcke entbehrlich |
+| Redirection (neu, optional) | für die Weiterleitungen |
+
+---
+
+## 9. Vorgehen
+
+1. Kopie der Seite anlegen (Staging, falls im IONOS-Tarif vorhanden, sonst lokal) und dort arbeiten.
+2. Child-Theme anlegen: `theme.json`, CSS, Script, Schriften einbinden.
+3. Header- und Footer-Part bauen, Hauptmenü anlegen.
+4. Vorlagen (Patterns) für die Bausteine aus Abschnitt 3 anlegen; Store- und Event-Kacheln als synchronisierte Vorlagen.
+5. Seiten aufbauen bzw. umbauen, Inhalte aus dem Prototyp übernehmen.
+6. `/buchen/` mit Custom-HTML-Block, Kontaktformular mit CF7.
+7. Weiterleitungen einrichten, Complianz testen, auf Handy und Desktop prüfen.
+8. Live schalten.
+
+## 10. Offene Punkte
+
+- RequestHub-Services für Menden, Dortmund und den Babyfußabdruck.
+- Inhalte Menden und Dortmund (Adresse, Zeiten, Fotos), Telefonnummern aller Stores.
 - **„EventRaum Soest“** (Jakobistraße 20) steht auf der aktuellen Seite unter Standorte. Klären, ob er ein eigener Store, ein Teil von Soest oder nur ein Eventort ist.
+- Impressum und Datenschutz von der aktuellen Seite übernehmen.

@@ -8,10 +8,10 @@
   <meta name="description" content="Specials, Workshops und Feiern bei Hand und Werk: Babyfußabdruck, Kindergeburtstag, JGA, Teamevents und mehr.">
   <link rel="icon" href="assets/images/logo.png">
   <link rel="preload" href="assets/fonts/karla.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/tokens.css?v=mxgg6ns4">
-  <link rel="stylesheet" href="css/base.css?v=mxgg6ns4">
-  <link rel="stylesheet" href="css/components.css?v=mxgg6ns4">
-  <link rel="stylesheet" href="css/pages.css?v=mxgg6ns4">
+  <link rel="stylesheet" href="css/tokens.css?v=mxgi3ax1">
+  <link rel="stylesheet" href="css/base.css?v=mxgi3ax1">
+  <link rel="stylesheet" href="css/components.css?v=mxgi3ax1">
+  <link rel="stylesheet" href="css/pages.css?v=mxgi3ax1">
 </head>
 <body>
 <!-- Generiert aus build/ – nicht direkt bearbeiten, sondern "node build/build.js" ausführen -->
@@ -22,7 +22,7 @@
     <a class="announcement-bar__link" href="gutscheine.html">Last-Minute-Gutschein →</a>
   </div>
 </div>
-<header class="site-header" data-header>
+<header class="site-header js-header">
   <div class="container site-header__inner">
     <a class="site-header__logo" href="index.html" aria-label="Hand und Werk – zur Startseite">
       <img src="assets/images/logo.png" alt="" width="56" height="56">
@@ -30,7 +30,7 @@
     </a>
     <nav class="main-nav" aria-label="Hauptnavigation">
       <ul class="main-nav__list">
-      <li class="main-nav__item" data-dropdown>
+      <li class="main-nav__item js-dropdown">
         <button class="main-nav__link" type="button" aria-expanded="false" aria-controls="dropdown-stores">Stores <svg class="main-nav__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="dropdown" id="dropdown-stores">
           <ul class="dropdown__list">
@@ -103,166 +103,148 @@
 <section class="section" aria-labelledby="events-list-title">
   <div class="container">
 <h2 class="visually-hidden" id="events-list-title">Alle Events</h2>
-    <div class="filter" role="group" aria-label="Nach Art filtern" data-filter="event-list" data-filter-key="category">
-    <button class="filter__btn" type="button" data-filter-value="alle" aria-pressed="true">Alle</button>
-    <button class="filter__btn" type="button" data-filter-value="special" aria-pressed="false">Specials &amp; Workshops</button>
-    <button class="filter__btn" type="button" data-filter-value="anlass" aria-pressed="false">Feiern &amp; Anlässe</button>
+    <div class="filter js-filter" role="group" aria-label="Nach Art filtern">
+    <button class="filter__btn" type="button" value="alle" aria-pressed="true">Alle</button>
+    <button class="filter__btn" type="button" value="special" aria-pressed="false">Specials &amp; Workshops</button>
+    <button class="filter__btn" type="button" value="anlass" aria-pressed="false">Feiern &amp; Anlässe</button>
   </div>
-    <ul class="card-grid card-grid--3" id="event-list">
-      <li><article class="event-card" data-stores="soest bad-sassendorf" data-category="special">
-  <div class="event-card__media">
-    <img src="assets/images/babyfuss.jpg" alt="Babyhand und -fuß in den Händen der Eltern" loading="lazy" width="1024" height="683">
-    <ul class="event-card__tags chip-list"><li class="chip chip--accent">Special</li></ul>
-  </div>
+    <div class="card-grid card-grid--3 js-filter-items">
+    <article class="event-card js-filter-item filter-soest filter-bad-sassendorf filter-special">
+  <figure class="event-card__media"><img src="assets/images/babyfuss.jpg" alt="Babyhand und -fuß in den Händen der Eltern" loading="lazy" width="1024" height="683"></figure>
+  <p class="event-card__badge chip chip--accent">Special</p>
   <div class="event-card__body">
-    <h3 class="event-card__title"><a class="event-card__link" href="event-babyfussabdruck.html">Babyfußabdruck</a></h3>
+    <h3 class="event-card__title"><a href="event-babyfussabdruck.html">Babyfußabdruck</a></h3>
     <p class="event-card__text">Eine ganz besondere Erinnerung oder ein persönliches Geschenk: der Fußabdruck eures Babys auf Keramik.</p>
-    <ul class="chip-list" aria-label="Stores"><li class="chip">Soest</li><li class="chip">Bad Sassendorf</li></ul>
+    <ul class="chip-list" aria-label="Stores"><li>Soest</li><li>Bad Sassendorf</li></ul>
     <div class="event-card__footer">
-      <span class="event-card__price">15 € Pauschale</span>
+      <p class="event-card__price">15 € Pauschale</p>
       <a class="btn btn--primary btn--sm card-action" href="buchen.html?event=babyfussabdruck" aria-label="Babyfußabdruck buchen">Buchen</a>
     </div>
   </div>
-</article></li>
-      <li><article class="event-card" data-stores="soest" data-category="special">
-  <div class="event-card__media">
-    <img src="assets/images/img_4888.jpeg" alt="Hand gestaltet eine blau grundierte Keramikkugel" loading="lazy" width="1024" height="683">
-    <ul class="event-card__tags chip-list"><li class="chip chip--accent">Workshop</li></ul>
-  </div>
+</article>
+    <article class="event-card js-filter-item filter-soest filter-special">
+  <figure class="event-card__media"><img src="assets/images/img_4888.jpeg" alt="Hand gestaltet eine blau grundierte Keramikkugel" loading="lazy" width="1024" height="683"></figure>
+  <p class="event-card__badge chip chip--accent">Workshop</p>
   <div class="event-card__body">
-    <h3 class="event-card__title"><a class="event-card__link" href="event-weihnachtskugel-workshop.html">Weihnachtskugel-Workshop</a></h3>
+    <h3 class="event-card__title"><a href="event-weihnachtskugel-workshop.html">Weihnachtskugel-Workshop</a></h3>
     <p class="event-card__text">Gestaltet drei individuelle Weihnachtskugeln bei Punsch, Leckereien und Weihnachtsstimmung!</p>
-    <ul class="chip-list" aria-label="Stores"><li class="chip">Soest</li></ul>
+    <ul class="chip-list" aria-label="Stores"><li>Soest</li></ul>
     <div class="event-card__footer">
-      <span class="event-card__price">[Preis folgt]</span>
+      <p class="event-card__price">[Preis folgt]</p>
       <a class="btn btn--primary btn--sm card-action" href="buchen.html?event=weihnachtskugel-workshop" aria-label="Weihnachtskugel-Workshop buchen">Buchen</a>
     </div>
   </div>
-</article></li>
-      <li><article class="event-card" data-stores="bad-sassendorf" data-category="special">
-  <div class="event-card__media">
-    <img src="assets/images/kurgaeste.jpeg" alt="Hand bemalt eine rosa Tasse mit feinem Pinsel" loading="lazy" width="1024" height="683">
-    <ul class="event-card__tags chip-list"><li class="chip chip--accent">Special</li></ul>
-  </div>
+</article>
+    <article class="event-card js-filter-item filter-bad-sassendorf filter-special">
+  <figure class="event-card__media"><img src="assets/images/kurgaeste.jpeg" alt="Hand bemalt eine rosa Tasse mit feinem Pinsel" loading="lazy" width="1024" height="683"></figure>
+  <p class="event-card__badge chip chip--accent">Special</p>
   <div class="event-card__body">
-    <h3 class="event-card__title"><a class="event-card__link" href="event-kurgaeste-special.html">Kurgäste-Special</a></h3>
+    <h3 class="event-card__title"><a href="event-kurgaeste-special.html">Kurgäste-Special</a></h3>
     <p class="event-card__text">Jeden Dienstag um 18 Uhr in Bad Sassendorf – mit Schnellbrand, sodass ihr eure Keramik schon am Wochenende abholen könnt.</p>
-    <ul class="chip-list" aria-label="Stores"><li class="chip">Bad Sassendorf</li></ul>
+    <ul class="chip-list" aria-label="Stores"><li>Bad Sassendorf</li></ul>
     <div class="event-card__footer">
-      <span class="event-card__price">nur Keramikpreis</span>
+      <p class="event-card__price">nur Keramikpreis</p>
       <a class="btn btn--primary btn--sm card-action" href="buchen.html?event=kurgaeste-special" aria-label="Kurgäste-Special buchen">Buchen</a>
     </div>
   </div>
-</article></li>
-      <li><article class="event-card" data-stores="soest bad-sassendorf" data-category="anlass">
-  <div class="event-card__media">
-    <img src="assets/images/img_5957.jpg" alt="Kinder suchen sich Farben am Farbregal aus" loading="lazy" width="1024" height="683">
-    <ul class="event-card__tags chip-list"><li class="chip chip--sand">Anlass</li></ul>
-  </div>
+</article>
+    <article class="event-card js-filter-item filter-soest filter-bad-sassendorf filter-anlass">
+  <figure class="event-card__media"><img src="assets/images/img_5957.jpg" alt="Kinder suchen sich Farben am Farbregal aus" loading="lazy" width="1024" height="683"></figure>
+  <p class="event-card__badge chip chip--sand">Anlass</p>
   <div class="event-card__body">
-    <h3 class="event-card__title"><a class="event-card__link" href="event-kindergeburtstag.html">Kindergeburtstag</a></h3>
+    <h3 class="event-card__title"><a href="event-kindergeburtstag.html">Kindergeburtstag</a></h3>
     <p class="event-card__text">Feiert einen kreativen Kindergeburtstag bei uns, bemalt gemeinsam Keramik und gestaltet eure eigenen kleinen Kunstwerke!</p>
-    <ul class="chip-list" aria-label="Stores"><li class="chip">Soest</li><li class="chip">Bad Sassendorf</li></ul>
+    <ul class="chip-list" aria-label="Stores"><li>Soest</li><li>Bad Sassendorf</li></ul>
     <div class="event-card__footer">
-      <span class="event-card__price">10 € pro Kind</span>
+      <p class="event-card__price">10 € pro Kind</p>
       <a class="btn btn--primary btn--sm card-action" href="buchen.html?event=kindergeburtstag" aria-label="Kindergeburtstag buchen">Buchen</a>
     </div>
   </div>
-</article></li>
-      <li><article class="event-card" data-stores="soest bad-sassendorf" data-category="anlass">
-  <div class="event-card__media">
-    <img src="assets/images/img_4618.jpeg" alt="Gast bemalt eine Schale in Rosa" loading="lazy" width="1024" height="683">
-    <ul class="event-card__tags chip-list"><li class="chip chip--sand">Anlass</li></ul>
-  </div>
+</article>
+    <article class="event-card js-filter-item filter-soest filter-bad-sassendorf filter-anlass">
+  <figure class="event-card__media"><img src="assets/images/img_4618.jpeg" alt="Gast bemalt eine Schale in Rosa" loading="lazy" width="1024" height="683"></figure>
+  <p class="event-card__badge chip chip--sand">Anlass</p>
   <div class="event-card__body">
-    <h3 class="event-card__title"><a class="event-card__link" href="event-jga.html">JGA</a></h3>
+    <h3 class="event-card__title"><a href="event-jga.html">JGA</a></h3>
     <p class="event-card__text">Verbringt euren JGA kreativ bei uns, bemalt gemeinsam Keramik und gestaltet eure persönlichen Erinnerungsstücke an einen besonderen Tag.</p>
-    <ul class="chip-list" aria-label="Stores"><li class="chip">Soest</li><li class="chip">Bad Sassendorf</li></ul>
+    <ul class="chip-list" aria-label="Stores"><li>Soest</li><li>Bad Sassendorf</li></ul>
     <div class="event-card__footer">
-      <span class="event-card__price">10 € p. P.</span>
+      <p class="event-card__price">10 € p. P.</p>
       <a class="btn btn--primary btn--sm card-action" href="buchen.html?event=jga" aria-label="JGA buchen">Buchen</a>
     </div>
   </div>
-</article></li>
-      <li><article class="event-card" data-stores="soest bad-sassendorf" data-category="anlass">
-  <div class="event-card__media">
-    <img src="assets/images/studio-soest.jpg" alt="Der Store Soest von außen bei Schnee" loading="lazy" width="1024" height="683">
-    <ul class="event-card__tags chip-list"><li class="chip chip--sand">Anlass</li></ul>
-  </div>
+</article>
+    <article class="event-card js-filter-item filter-soest filter-bad-sassendorf filter-anlass">
+  <figure class="event-card__media"><img src="assets/images/studio-soest.jpg" alt="Der Store Soest von außen bei Schnee" loading="lazy" width="1024" height="683"></figure>
+  <p class="event-card__badge chip chip--sand">Anlass</p>
   <div class="event-card__body">
-    <h3 class="event-card__title"><a class="event-card__link" href="event-weihnachtsfeier.html">Weihnachtsfeier</a></h3>
+    <h3 class="event-card__title"><a href="event-weihnachtsfeier.html">Weihnachtsfeier</a></h3>
     <p class="event-card__text">Bemalt gemeinsam Keramik und verbringt eine gemütliche Weihnachtsfeier bei uns – mit Plätzchen und ganz viel kreativer Zeit.</p>
-    <ul class="chip-list" aria-label="Stores"><li class="chip">Soest</li><li class="chip">Bad Sassendorf</li></ul>
+    <ul class="chip-list" aria-label="Stores"><li>Soest</li><li>Bad Sassendorf</li></ul>
     <div class="event-card__footer">
-      <span class="event-card__price">10 € p. P.</span>
+      <p class="event-card__price">10 € p. P.</p>
       <a class="btn btn--primary btn--sm card-action" href="buchen.html?event=weihnachtsfeier" aria-label="Weihnachtsfeier buchen">Buchen</a>
     </div>
   </div>
-</article></li>
-      <li><article class="event-card" data-stores="soest bad-sassendorf" data-category="anlass">
-  <div class="event-card__media">
-    <img src="assets/images/img_4937.jpeg" alt="Schale mit rosa Punkten wird bemalt" loading="lazy" width="1024" height="683">
-    <ul class="event-card__tags chip-list"><li class="chip chip--sand">Anlass</li></ul>
-  </div>
+</article>
+    <article class="event-card js-filter-item filter-soest filter-bad-sassendorf filter-anlass">
+  <figure class="event-card__media"><img src="assets/images/img_4937.jpeg" alt="Schale mit rosa Punkten wird bemalt" loading="lazy" width="1024" height="683"></figure>
+  <p class="event-card__badge chip chip--sand">Anlass</p>
   <div class="event-card__body">
-    <h3 class="event-card__title"><a class="event-card__link" href="event-babyparty.html">Babyparty</a></h3>
+    <h3 class="event-card__title"><a href="event-babyparty.html">Babyparty</a></h3>
     <p class="event-card__text">Bemalt gemeinsam Keramik und verbringt eine kreative Babyparty bei uns – mit euren Liebsten und ganz besonderen Erinnerungen.</p>
-    <ul class="chip-list" aria-label="Stores"><li class="chip">Soest</li><li class="chip">Bad Sassendorf</li></ul>
+    <ul class="chip-list" aria-label="Stores"><li>Soest</li><li>Bad Sassendorf</li></ul>
     <div class="event-card__footer">
-      <span class="event-card__price">10 € p. P.</span>
+      <p class="event-card__price">10 € p. P.</p>
       <a class="btn btn--primary btn--sm card-action" href="buchen.html?event=babyparty" aria-label="Babyparty buchen">Buchen</a>
     </div>
   </div>
-</article></li>
-      <li><article class="event-card" data-stores="soest bad-sassendorf" data-category="anlass">
-  <div class="event-card__media">
-    <img src="assets/images/img_4907.jpeg" alt="Mehrere Gäste bemalen gemeinsam Keramik" loading="lazy" width="1024" height="683">
-    <ul class="event-card__tags chip-list"><li class="chip chip--sand">Anlass</li></ul>
-  </div>
+</article>
+    <article class="event-card js-filter-item filter-soest filter-bad-sassendorf filter-anlass">
+  <figure class="event-card__media"><img src="assets/images/img_4907.jpeg" alt="Mehrere Gäste bemalen gemeinsam Keramik" loading="lazy" width="1024" height="683"></figure>
+  <p class="event-card__badge chip chip--sand">Anlass</p>
   <div class="event-card__body">
-    <h3 class="event-card__title"><a class="event-card__link" href="event-geburtstag.html">Geburtstag</a></h3>
+    <h3 class="event-card__title"><a href="event-geburtstag.html">Geburtstag</a></h3>
     <p class="event-card__text">Feiert euren Geburtstag kreativ bei uns, bemalt gemeinsam Keramik und verbringt eine besondere Zeit mit euren Liebsten.</p>
-    <ul class="chip-list" aria-label="Stores"><li class="chip">Soest</li><li class="chip">Bad Sassendorf</li></ul>
+    <ul class="chip-list" aria-label="Stores"><li>Soest</li><li>Bad Sassendorf</li></ul>
     <div class="event-card__footer">
-      <span class="event-card__price">10 € p. P.</span>
+      <p class="event-card__price">10 € p. P.</p>
       <a class="btn btn--primary btn--sm card-action" href="buchen.html?event=geburtstag" aria-label="Geburtstag buchen">Buchen</a>
     </div>
   </div>
-</article></li>
-      <li><article class="event-card" data-stores="soest bad-sassendorf" data-category="anlass">
-  <div class="event-card__media">
-    <img src="assets/images/img_4717.jpeg" alt="Hände bemalen einen Becher mit feinen Linien" loading="lazy" width="1024" height="683">
-    <ul class="event-card__tags chip-list"><li class="chip chip--sand">Anlass</li></ul>
-  </div>
+</article>
+    <article class="event-card js-filter-item filter-soest filter-bad-sassendorf filter-anlass">
+  <figure class="event-card__media"><img src="assets/images/img_4717.jpeg" alt="Hände bemalen einen Becher mit feinen Linien" loading="lazy" width="1024" height="683"></figure>
+  <p class="event-card__badge chip chip--sand">Anlass</p>
   <div class="event-card__body">
-    <h3 class="event-card__title"><a class="event-card__link" href="event-gruppen-teams.html">Gruppen &amp; Teams</a></h3>
+    <h3 class="event-card__title"><a href="event-gruppen-teams.html">Gruppen &amp; Teams</a></h3>
     <p class="event-card__text">Ab sieben Personen könnt ihr eure kreative Auszeit als Event bei uns buchen – perfekt für Teams, Vereine und größere Gruppen.</p>
-    <ul class="chip-list" aria-label="Stores"><li class="chip">Soest</li><li class="chip">Bad Sassendorf</li></ul>
+    <ul class="chip-list" aria-label="Stores"><li>Soest</li><li>Bad Sassendorf</li></ul>
     <div class="event-card__footer">
-      <span class="event-card__price">10 € p. P.</span>
+      <p class="event-card__price">10 € p. P.</p>
       <a class="btn btn--primary btn--sm card-action" href="buchen.html?event=gruppen-teams" aria-label="Gruppen &amp; Teams buchen">Buchen</a>
     </div>
   </div>
-</article></li>
-    </ul>
-    <p class="empty-state" id="event-list-empty" hidden>Keine Events in dieser Kategorie.</p>
+</article>
+  </div>
+    <p class="empty-state js-filter-empty">Keine Events in dieser Kategorie.</p>
   </div>
 </section>
 <section class="section" aria-labelledby="groups-title">
   <div class="container">
 <header class="section-header">
     <div class="section-header__text">
-      <span class="eyebrow">Für Gruppen</span>
+      <p class="eyebrow">Für Gruppen</p>
       <h2 class="section-header__title" id="groups-title">Feiern bei Hand und Werk</h2>
       
     </div>
     
   </header>
-    <ul class="stat-list">
-      <li class="stat-list__item"><span class="stat-list__value">bis 30</span><span class="stat-list__label">Personen pro Event, Kindergeburtstage bis 25 Kinder</span></li>
-      <li class="stat-list__item"><span class="stat-list__value">10 € p. P.</span><span class="stat-list__label">zzgl. Keramik, ein Getränk inklusive</span></li>
-      <li class="stat-list__item"><span class="stat-list__value">exklusiv</span><span class="stat-list__label">Store auf Wunsch ganz für euch allein</span></li>
-    </ul>
+    <div class="stat-list">
+    <div class="stat-list__item"><p class="stat-list__value">bis 30</p><p class="stat-list__label">Personen pro Event, Kindergeburtstage bis 25 Kinder</p></div>
+    <div class="stat-list__item"><p class="stat-list__value">10 € p. P.</p><p class="stat-list__label">zzgl. Keramik, ein Getränk inklusive</p></div>
+    <div class="stat-list__item"><p class="stat-list__value">exklusiv</p><p class="stat-list__label">Store auf Wunsch ganz für euch allein</p></div>
+  </div>
   </div>
 </section>
 <section class="section section--flush-top">
@@ -304,6 +286,6 @@
     </div>
   </div>
 </footer>
-<script src="js/main.js?v=mxgg6ns4" defer></script>
+<script src="js/main.js?v=mxgi3ax1" defer></script>
 </body>
 </html>

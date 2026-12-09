@@ -52,3 +52,9 @@
     - Keramik bemalen und alle Events & Specials nutzen dasselbe RequestHub-Formular auf `buchen.html` (ersetzt `reservieren.html` und den Buchungsbereich auf den Eventseiten).
     - Was gebucht wird, steuert die URL (`?event=jga`, `?store=soest`). Oben auf der Seite steht „Du buchst: …“, darunter lässt sich das Angebot wechseln.
     - Alle Buttons, die zum Formular führen, heißen einheitlich „Buchen“ (auch der Header-Button).
+20. **Vorbereitet für WordPress (Block-Editor).**
+    - Alle Bausteine bestehen nur noch aus Elementen, die Standardblöcke erzeugen: Gruppen statt Listen für Raster, Bilder in `figure`, Öffnungszeiten und Fakten als Tabellen, FAQ als aufklappbare Details-Elemente (ohne Script).
+    - Das Script hängt nur noch an CSS-Klassen (`js-…`, `filter-…`) statt an `data-`-Attributen, weil man im Editor Klassen setzen kann, Attribute aber nicht.
+    - Ganze Karten sind über den Link in der Überschrift klickbar; das geht auch mit einer normalen verlinkten Überschrift.
+    - Das Kontaktformular hat das Markup von Contact Form 7, inklusive Fehlermeldungen und Erfolgsmeldung.
+    - Ungenutzte Teile (Galerie-Slider, Auswahlkarten, alte Formularschritte) sind aus CSS und Script entfernt.

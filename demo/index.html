@@ -8,10 +8,10 @@
   <meta name="description" content="Keramik selbst bemalen in Soest, Menden, Dortmund und Bad Sassendorf – ohne Vorkenntnisse, Platz kostenlos buchen.">
   <link rel="icon" href="assets/images/logo.png">
   <link rel="preload" href="assets/fonts/karla.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/tokens.css?v=mxgg6ns4">
-  <link rel="stylesheet" href="css/base.css?v=mxgg6ns4">
-  <link rel="stylesheet" href="css/components.css?v=mxgg6ns4">
-  <link rel="stylesheet" href="css/pages.css?v=mxgg6ns4">
+  <link rel="stylesheet" href="css/tokens.css?v=mxgi3ax1">
+  <link rel="stylesheet" href="css/base.css?v=mxgi3ax1">
+  <link rel="stylesheet" href="css/components.css?v=mxgi3ax1">
+  <link rel="stylesheet" href="css/pages.css?v=mxgi3ax1">
 </head>
 <body>
 <!-- Generiert aus build/ – nicht direkt bearbeiten, sondern "node build/build.js" ausführen -->
@@ -22,7 +22,7 @@
     <a class="announcement-bar__link" href="gutscheine.html">Last-Minute-Gutschein →</a>
   </div>
 </div>
-<header class="site-header" data-header>
+<header class="site-header js-header">
   <div class="container site-header__inner">
     <a class="site-header__logo" href="index.html" aria-label="Hand und Werk – zur Startseite">
       <img src="assets/images/logo.png" alt="" width="56" height="56">
@@ -30,7 +30,7 @@
     </a>
     <nav class="main-nav" aria-label="Hauptnavigation">
       <ul class="main-nav__list">
-      <li class="main-nav__item" data-dropdown>
+      <li class="main-nav__item js-dropdown">
         <button class="main-nav__link" type="button" aria-expanded="false" aria-controls="dropdown-stores">Stores <svg class="main-nav__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="dropdown" id="dropdown-stores">
           <ul class="dropdown__list">
@@ -90,22 +90,19 @@
 </div>
 <main id="main">
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero__stage" data-hero-slider>
-    <ul class="hero__slides">
-      <li class="hero__slide is-active"><img src="assets/images/studio-soest.jpg" alt="Der Store Soest von außen bei Schnee" fetchpriority="high"></li>
-      <li class="hero__slide"><img src="assets/images/img_4815.jpeg" alt="Person hält eine rot-weiß bemalte Schale" loading="lazy"></li>
-      <li class="hero__slide"><img src="assets/images/img_4707.jpeg" alt="Hände bemalen einen kleinen Becher mit feinem Pinsel" loading="lazy"></li>
-      <li class="hero__slide"><img src="assets/images/studio-bad-sassendorf.jpg" alt="Gast wählt Farben am großen Farbregal" loading="lazy"></li>
-      <li class="hero__slide"><img src="assets/images/img_4618.jpeg" alt="Gast bemalt eine Schale in Rosa" loading="lazy"></li>
-      <li class="hero__slide"><img src="assets/images/img_4888.jpeg" alt="Nahaufnahme: feine weiße Linien auf blauer Keramik" loading="lazy"></li>
-      <li class="hero__slide"><img src="assets/images/img_4717.jpeg" alt="Hände bemalen einen Becher mit feinen Linien" loading="lazy"></li>
-    </ul>
+  <!-- WordPress: Gruppe "hero__stage js-hero-slider" mit Bild-Blöcken (Klasse hero__slide) + Überschrift.
+       Den Pause-Button erzeugt das Script. -->
+  <div class="hero__stage js-hero-slider">
+    <figure class="hero__slide"><img src="assets/images/studio-soest.jpg" alt="Der Store Soest von außen bei Schnee" fetchpriority="high"></figure>
+    <figure class="hero__slide"><img src="assets/images/img_4815.jpeg" alt="Person hält eine rot-weiß bemalte Schale" loading="lazy"></figure>
+    <figure class="hero__slide"><img src="assets/images/img_4707.jpeg" alt="Hände bemalen einen kleinen Becher mit feinem Pinsel" loading="lazy"></figure>
+    <figure class="hero__slide"><img src="assets/images/studio-bad-sassendorf.jpg" alt="Gast wählt Farben am großen Farbregal" loading="lazy"></figure>
+    <figure class="hero__slide"><img src="assets/images/img_4618.jpeg" alt="Gast bemalt eine Schale in Rosa" loading="lazy"></figure>
+    <figure class="hero__slide"><img src="assets/images/img_4888.jpeg" alt="Nahaufnahme: feine weiße Linien auf blauer Keramik" loading="lazy"></figure>
+    <figure class="hero__slide"><img src="assets/images/img_4717.jpeg" alt="Hände bemalen einen Becher mit feinen Linien" loading="lazy"></figure>
     <div class="container hero__overlay">
       <h1 class="hero__title" id="hero-title">Keramik bemalen, <em>ganz ohne</em> Vorkenntnisse.</h1>
     </div>
-    <button class="hero__pause" type="button" aria-label="Bildwechsel anhalten" data-hero-pause>
-      <span class="hero__pause-icon" aria-hidden="true"></span>
-    </button>
   </div>
   <div class="container hero__intro">
     <p class="hero__text">Such dir ein Keramikstück aus und bemal es selbst – in entspannter Workshop-Atmosphäre. Komm spontan vorbei oder buche kostenlos deinen Platz.</p>
@@ -119,255 +116,229 @@
   <div class="container">
 <header class="section-header">
     <div class="section-header__text">
-      <span class="eyebrow">Unsere Stores</span>
+      <p class="eyebrow">Unsere Stores</p>
       <h2 class="section-header__title" id="stores-title">Vier Stores, ein Gefühl</h2>
       
     </div>
     <a class="link-arrow" href="stores.html">Alle Stores</a>
   </header>
-    <ul class="card-grid card-grid--4 card-grid--swipe" aria-label="Stores">
-      <li><article class="store-card store-card--compact">
-  <div class="store-card__media">
-    <img src="assets/images/studio-soest.jpg" alt="Der Store Soest in der Salzgasse von außen" loading="lazy" width="1024" height="683">
+    <div class="card-grid card-grid--4 card-grid--swipe">
+    <article class="store-card store-card--compact">
+    <figure class="store-card__media"><img src="assets/images/studio-soest.jpg" alt="Der Store Soest in der Salzgasse von außen" loading="lazy" width="1024" height="683"></figure>
     
     
-  </div>
   <div class="store-card__body">
-    <h3 class="store-card__title"><a class="store-card__link" href="store-soest.html">Store Soest</a></h3>
-    <address class="store-card__address">Salzgasse 3, 59494 Soest</address>
-    <details class="store-card__hours-toggle">
-      <summary>
-        <span class="store-card__today" data-today-hours>Öffnungszeiten</span>
-        <span class="store-card__more">Alle Zeiten</span>
-      </summary>
-      <dl class="hours" data-hours>
-    <dt data-day="Mi">Mi</dt><dd>18:00–20:30</dd>
-    <dt data-day="Do">Do</dt><dd>15:00–17:30, 18:00–20:30</dd>
-    <dt data-day="Fr">Fr</dt><dd>15:00–17:30, 18:00–20:30</dd>
-    <dt data-day="Sa">Sa</dt><dd>13:00–15:30, 16:00–18:30</dd>
-    <dt data-day="So">So</dt><dd>12:00–14:30, 15:00–17:30</dd>
-  </dl>
+    <h3 class="store-card__title"><a href="store-soest.html">Store Soest</a></h3>
+    <p class="store-card__address">Salzgasse 3, 59494 Soest</p>
+    <details class="store-card__hours-toggle js-today-hours">
+      <summary>Öffnungszeiten</summary>
+      <figure class="hours js-hours"><table><tbody>
+    <tr><td>Mi</td><td>18:00–20:30</td></tr>
+    <tr><td>Do</td><td>15:00–17:30, 18:00–20:30</td></tr>
+    <tr><td>Fr</td><td>15:00–17:30, 18:00–20:30</td></tr>
+    <tr><td>Sa</td><td>13:00–15:30, 16:00–18:30</td></tr>
+    <tr><td>So</td><td>12:00–14:30, 15:00–17:30</td></tr>
+  </tbody></table></figure>
     </details>
     <div class="store-card__actions store-card__actions--split">
       <a class="btn btn--outline btn--sm card-action" href="store-soest.html" aria-label="Mehr Infos zu Store Soest">Mehr Infos</a>
       <a class="btn btn--primary btn--sm card-action" href="buchen.html?store=soest" aria-label="Store Soest buchen">Buchen</a>
     </div>
   </div>
-</article></li>
-      <li><article class="store-card store-card--compact">
-  <div class="store-card__media">
-    <div class="placeholder-img" role="img" aria-label="Platzhalterbild: Foto Store Menden folgt">Foto Store Menden folgt</div>
-    <span class="store-card__badge chip chip--placeholder">Inhalte folgen</span>
+</article>
+    <article class="store-card store-card--compact">
+    <div class="store-card__media"><div class="placeholder-img" role="img" aria-label="Platzhalterbild: Foto Store Menden folgt">Foto Store Menden folgt</div></div>
+    <p class="store-card__badge chip chip--placeholder">Inhalte folgen</p>
     
-  </div>
   <div class="store-card__body">
-    <h3 class="store-card__title"><a class="store-card__link" href="store-menden.html">Store Menden</a></h3>
-    <address class="store-card__address">[Straße &amp; Hausnr.], [PLZ] Menden</address>
-    <details class="store-card__hours-toggle">
-      <summary>
-        <span class="store-card__today" data-today-hours>Öffnungszeiten</span>
-        <span class="store-card__more">Alle Zeiten</span>
-      </summary>
-      <dl class="hours" data-hours>
-    <dt data-day="Mi">Mi</dt><dd>[Zeiten folgen]</dd>
-    <dt data-day="Do">Do</dt><dd>[Zeiten folgen]</dd>
-    <dt data-day="Fr">Fr</dt><dd>[Zeiten folgen]</dd>
-    <dt data-day="Sa">Sa</dt><dd>[Zeiten folgen]</dd>
-    <dt data-day="So">So</dt><dd>[Zeiten folgen]</dd>
-  </dl>
+    <h3 class="store-card__title"><a href="store-menden.html">Store Menden</a></h3>
+    <p class="store-card__address">[Straße &amp; Hausnr.], [PLZ] Menden</p>
+    <details class="store-card__hours-toggle js-today-hours">
+      <summary>Öffnungszeiten</summary>
+      <figure class="hours js-hours"><table><tbody>
+    <tr><td>Mi</td><td>[Zeiten folgen]</td></tr>
+    <tr><td>Do</td><td>[Zeiten folgen]</td></tr>
+    <tr><td>Fr</td><td>[Zeiten folgen]</td></tr>
+    <tr><td>Sa</td><td>[Zeiten folgen]</td></tr>
+    <tr><td>So</td><td>[Zeiten folgen]</td></tr>
+  </tbody></table></figure>
     </details>
     <div class="store-card__actions store-card__actions--split">
       <a class="btn btn--outline btn--sm card-action" href="store-menden.html" aria-label="Mehr Infos zu Store Menden">Mehr Infos</a>
       <a class="btn btn--primary btn--sm card-action" href="buchen.html?store=menden" aria-label="Store Menden buchen">Buchen</a>
     </div>
   </div>
-</article></li>
-      <li><article class="store-card store-card--compact">
-  <div class="store-card__media">
-    <div class="placeholder-img" role="img" aria-label="Platzhalterbild: Foto Store Dortmund folgt">Foto Store Dortmund folgt</div>
-    <span class="store-card__badge chip chip--placeholder">Inhalte folgen</span>
+</article>
+    <article class="store-card store-card--compact">
+    <div class="store-card__media"><div class="placeholder-img" role="img" aria-label="Platzhalterbild: Foto Store Dortmund folgt">Foto Store Dortmund folgt</div></div>
+    <p class="store-card__badge chip chip--placeholder">Inhalte folgen</p>
     
-  </div>
   <div class="store-card__body">
-    <h3 class="store-card__title"><a class="store-card__link" href="store-dortmund.html">Store Dortmund</a></h3>
-    <address class="store-card__address">[Straße &amp; Hausnr.], [PLZ] Dortmund</address>
-    <details class="store-card__hours-toggle">
-      <summary>
-        <span class="store-card__today" data-today-hours>Öffnungszeiten</span>
-        <span class="store-card__more">Alle Zeiten</span>
-      </summary>
-      <dl class="hours" data-hours>
-    <dt data-day="Mi">Mi</dt><dd>[Zeiten folgen]</dd>
-    <dt data-day="Do">Do</dt><dd>[Zeiten folgen]</dd>
-    <dt data-day="Fr">Fr</dt><dd>[Zeiten folgen]</dd>
-    <dt data-day="Sa">Sa</dt><dd>[Zeiten folgen]</dd>
-    <dt data-day="So">So</dt><dd>[Zeiten folgen]</dd>
-  </dl>
+    <h3 class="store-card__title"><a href="store-dortmund.html">Store Dortmund</a></h3>
+    <p class="store-card__address">[Straße &amp; Hausnr.], [PLZ] Dortmund</p>
+    <details class="store-card__hours-toggle js-today-hours">
+      <summary>Öffnungszeiten</summary>
+      <figure class="hours js-hours"><table><tbody>
+    <tr><td>Mi</td><td>[Zeiten folgen]</td></tr>
+    <tr><td>Do</td><td>[Zeiten folgen]</td></tr>
+    <tr><td>Fr</td><td>[Zeiten folgen]</td></tr>
+    <tr><td>Sa</td><td>[Zeiten folgen]</td></tr>
+    <tr><td>So</td><td>[Zeiten folgen]</td></tr>
+  </tbody></table></figure>
     </details>
     <div class="store-card__actions store-card__actions--split">
       <a class="btn btn--outline btn--sm card-action" href="store-dortmund.html" aria-label="Mehr Infos zu Store Dortmund">Mehr Infos</a>
       <a class="btn btn--primary btn--sm card-action" href="buchen.html?store=dortmund" aria-label="Store Dortmund buchen">Buchen</a>
     </div>
   </div>
-</article></li>
-      <li><article class="store-card store-card--compact">
-  <div class="store-card__media">
-    <img src="assets/images/studio-bad-sassendorf.jpg" alt="Gast wählt Farben am großen Farbregal im Store Bad Sassendorf" loading="lazy" width="1024" height="683">
+</article>
+    <article class="store-card store-card--compact">
+    <figure class="store-card__media"><img src="assets/images/studio-bad-sassendorf.jpg" alt="Gast wählt Farben am großen Farbregal im Store Bad Sassendorf" loading="lazy" width="1024" height="683"></figure>
     
-    <span class="store-card__badge chip chip--accent">Kurgäste-Special</span>
-  </div>
+    <p class="store-card__badge chip chip--accent">Kurgäste-Special</p>
   <div class="store-card__body">
-    <h3 class="store-card__title"><a class="store-card__link" href="store-bad-sassendorf.html">Store Bad Sassendorf</a></h3>
-    <address class="store-card__address">Kaiserstraße 3a, 59505 Bad Sassendorf</address>
-    <details class="store-card__hours-toggle">
-      <summary>
-        <span class="store-card__today" data-today-hours>Öffnungszeiten</span>
-        <span class="store-card__more">Alle Zeiten</span>
-      </summary>
-      <dl class="hours" data-hours>
-    <dt data-day="Di">Di</dt><dd>18:00 Kurgäste-Special</dd>
-    <dt data-day="Sa">Sa</dt><dd>13:00–15:30, 16:00–18:30</dd>
-    <dt data-day="So">So</dt><dd>12:00–14:30, 15:00–17:30</dd>
-  </dl>
+    <h3 class="store-card__title"><a href="store-bad-sassendorf.html">Store Bad Sassendorf</a></h3>
+    <p class="store-card__address">Kaiserstraße 3a, 59505 Bad Sassendorf</p>
+    <details class="store-card__hours-toggle js-today-hours">
+      <summary>Öffnungszeiten</summary>
+      <figure class="hours js-hours"><table><tbody>
+    <tr><td>Di</td><td>18:00 Kurgäste-Special</td></tr>
+    <tr><td>Sa</td><td>13:00–15:30, 16:00–18:30</td></tr>
+    <tr><td>So</td><td>12:00–14:30, 15:00–17:30</td></tr>
+  </tbody></table></figure>
     </details>
     <div class="store-card__actions store-card__actions--split">
       <a class="btn btn--outline btn--sm card-action" href="store-bad-sassendorf.html" aria-label="Mehr Infos zu Store Bad Sassendorf">Mehr Infos</a>
       <a class="btn btn--primary btn--sm card-action" href="buchen.html?store=bad-sassendorf" aria-label="Store Bad Sassendorf buchen">Buchen</a>
     </div>
   </div>
-</article></li>
-    </ul>
+</article>
+  </div>
   </div>
 </section>
 <section class="section section--alt" id="specials" aria-labelledby="specials-title">
   <div class="container">
 <header class="section-header">
     <div class="section-header__text">
-      <span class="eyebrow">Specials &amp; Workshops</span>
+      <p class="eyebrow">Specials &amp; Workshops</p>
       <h2 class="section-header__title" id="specials-title">Besondere Momente in Keramik</h2>
       
     </div>
     <a class="link-arrow" href="events.html">Alle Events</a>
   </header>
-    <ul class="card-grid card-grid--3 card-grid--swipe" aria-label="Special Events">
-      <li><article class="event-card event-card--compact">
-  <div class="event-card__media">
-    <img src="assets/images/babyfuss.jpg" alt="Babyhand und -fuß in den Händen der Eltern" loading="lazy" width="1024" height="683">
-    <ul class="event-card__tags chip-list"><li class="chip chip--accent">Special</li></ul>
-  </div>
+    <div class="card-grid card-grid--3 card-grid--swipe">
+    <article class="event-card event-card--compact">
+  <figure class="event-card__media"><img src="assets/images/babyfuss.jpg" alt="Babyhand und -fuß in den Händen der Eltern" loading="lazy" width="1024" height="683"></figure>
+  <p class="event-card__badge chip chip--accent">Special</p>
   <div class="event-card__body">
-    <h3 class="event-card__title"><a class="event-card__link" href="event-babyfussabdruck.html">Babyfußabdruck</a></h3>
+    <h3 class="event-card__title"><a href="event-babyfussabdruck.html">Babyfußabdruck</a></h3>
     <div class="event-card__footer">
-      <span class="event-card__price">15 € Pauschale</span>
+      <p class="event-card__price">15 € Pauschale</p>
       <a class="btn btn--primary btn--sm card-action" href="buchen.html?event=babyfussabdruck" aria-label="Babyfußabdruck buchen">Buchen</a>
     </div>
   </div>
-</article></li>
-      <li><article class="event-card event-card--compact">
-  <div class="event-card__media">
-    <img src="assets/images/img_4888.jpeg" alt="Hand gestaltet eine blau grundierte Keramikkugel" loading="lazy" width="1024" height="683">
-    <ul class="event-card__tags chip-list"><li class="chip chip--accent">Workshop</li></ul>
-  </div>
+</article>
+    <article class="event-card event-card--compact">
+  <figure class="event-card__media"><img src="assets/images/img_4888.jpeg" alt="Hand gestaltet eine blau grundierte Keramikkugel" loading="lazy" width="1024" height="683"></figure>
+  <p class="event-card__badge chip chip--accent">Workshop</p>
   <div class="event-card__body">
-    <h3 class="event-card__title"><a class="event-card__link" href="event-weihnachtskugel-workshop.html">Weihnachtskugel-Workshop</a></h3>
+    <h3 class="event-card__title"><a href="event-weihnachtskugel-workshop.html">Weihnachtskugel-Workshop</a></h3>
     <div class="event-card__footer">
-      <span class="event-card__price">[Preis folgt]</span>
+      <p class="event-card__price">[Preis folgt]</p>
       <a class="btn btn--primary btn--sm card-action" href="buchen.html?event=weihnachtskugel-workshop" aria-label="Weihnachtskugel-Workshop buchen">Buchen</a>
     </div>
   </div>
-</article></li>
-      <li><article class="event-card event-card--compact">
-  <div class="event-card__media">
-    <img src="assets/images/kurgaeste.jpeg" alt="Hand bemalt eine rosa Tasse mit feinem Pinsel" loading="lazy" width="1024" height="683">
-    <ul class="event-card__tags chip-list"><li class="chip chip--accent">Special</li></ul>
-  </div>
+</article>
+    <article class="event-card event-card--compact">
+  <figure class="event-card__media"><img src="assets/images/kurgaeste.jpeg" alt="Hand bemalt eine rosa Tasse mit feinem Pinsel" loading="lazy" width="1024" height="683"></figure>
+  <p class="event-card__badge chip chip--accent">Special</p>
   <div class="event-card__body">
-    <h3 class="event-card__title"><a class="event-card__link" href="event-kurgaeste-special.html">Kurgäste-Special</a></h3>
+    <h3 class="event-card__title"><a href="event-kurgaeste-special.html">Kurgäste-Special</a></h3>
     <div class="event-card__footer">
-      <span class="event-card__price">nur Keramikpreis</span>
+      <p class="event-card__price">nur Keramikpreis</p>
       <a class="btn btn--primary btn--sm card-action" href="buchen.html?event=kurgaeste-special" aria-label="Kurgäste-Special buchen">Buchen</a>
     </div>
   </div>
-</article></li>
-    </ul>
+</article>
+  </div>
   </div>
 </section>
 <section class="section" id="ablauf" aria-labelledby="how-title">
   <div class="container">
 <header class="section-header">
     <div class="section-header__text">
-      <span class="eyebrow">So funktioniert’s</span>
+      <p class="eyebrow">So funktioniert’s</p>
       <h2 class="section-header__title" id="how-title">In vier Schritten zu deinem Lieblingsstück</h2>
       
     </div>
     <a class="btn btn--outline" href="faq.html">Zu FAQ &amp; Ablauf</a>
   </header>
-    <ol class="steps steps--compact" style="--steps:4">
-    <li class="steps__item">
+    <div class="steps steps--cols-4 steps--compact">
+    <div class="steps__item">
       
       <h3 class="steps__title">Aussuchen</h3>
       <p class="steps__text">Wähle vor Ort deine Keramik – Tasse, Teller, Schale und mehr. Die Preise liegen zwischen 14 und 95 €.</p>
-    </li>
-    <li class="steps__item">
+    </div>
+    <div class="steps__item">
       
       <h3 class="steps__title">Einweisung</h3>
       <p class="steps__text">Wir erklären dir Farben und Techniken in Ruhe. Vorkenntnisse brauchst du nicht.</p>
-    </li>
-    <li class="steps__item">
+    </div>
+    <div class="steps__item">
       
       <h3 class="steps__title">Bemalen</h3>
       <p class="steps__text">Gestalte dein Stück ganz nach deinen Vorstellungen. Wir helfen jederzeit gerne.</p>
-    </li>
-    <li class="steps__item">
+    </div>
+    <div class="steps__item">
       
       <h3 class="steps__title">Brennen &amp; abholen</h3>
       <p class="steps__text">Wir glasieren und brennen dein Stück. Spätestens nach 14 Tagen ist es abholbereit – wir sagen dir Bescheid.</p>
-    </li>
-  </ol>
+    </div>
+  </div>
   </div>
 </section>
 <section class="section section--flush-top" id="entdecken" aria-labelledby="discover-title">
   <div class="container">
 <header class="section-header">
     <div class="section-header__text">
-      <span class="eyebrow">Mehr entdecken</span>
+      <p class="eyebrow">Mehr entdecken</p>
       <h2 class="section-header__title" id="discover-title">Schenken & stöbern</h2>
       
     </div>
     
   </header>
-    <ul class="bento">
-    <li class="bento__tile bento__tile--large bento__tile--split">
-      <img class="bento__image" src="assets/images/gutschein.png" alt="Hand und Werk Geschenkgutschein" loading="lazy">
+    <div class="bento">
+    <div class="bento__tile bento__tile--large bento__tile--split">
+      <figure class="bento__image"><img src="assets/images/gutschein.png" alt="Hand und Werk Geschenkgutschein" loading="lazy"></figure>
       <div class="bento__content">
-        <span class="bento__eyebrow">Gutscheine</span>
-        <h3 class="bento__title"><a class="bento__link" href="gutscheine.html">Verschenke kreative Zeit!</a></h3>
+        <p class="bento__eyebrow">Gutscheine</p>
+        <h3 class="bento__title"><a href="gutscheine.html">Verschenke kreative Zeit!</a></h3>
         <p class="bento__text">Online kaufen oder vor Ort – in allen Stores einlösbar.</p>
         
-        <span class="bento__more link-arrow" aria-hidden="true">Gutschein kaufen</span>
+        <p class="bento__more link-arrow" aria-hidden="true">Gutschein kaufen</p>
       </div>
-    </li>
-    <li class="bento__tile bento__tile--wide bento__tile--image">
-      <img class="bento__image" src="assets/images/img_4815.jpeg" alt="Person hält eine rot-weiß bemalte Schale" loading="lazy">
+    </div>
+    <div class="bento__tile bento__tile--wide bento__tile--image">
+      <figure class="bento__image"><img src="assets/images/img_4815.jpeg" alt="Person hält eine rot-weiß bemalte Schale" loading="lazy"></figure>
       <div class="bento__content">
-        <span class="bento__eyebrow">Galerie</span>
-        <h3 class="bento__title"><a class="bento__link" href="galerie.html">Einfach kreativ werden.</a></h3>
+        <p class="bento__eyebrow">Galerie</p>
+        <h3 class="bento__title"><a href="galerie.html">Einfach kreativ werden.</a></h3>
         <p class="bento__text">12 Eindrücke aus unseren Stores</p>
         
-        <span class="bento__more link-arrow" aria-hidden="true">Zur Galerie</span>
+        <p class="bento__more link-arrow" aria-hidden="true">Zur Galerie</p>
       </div>
-    </li>
-    <li class="bento__tile bento__tile--wide bento__tile--blush">
+    </div>
+    <div class="bento__tile bento__tile--wide bento__tile--blush">
       
       <div class="bento__content">
-        <span class="bento__eyebrow">Stempelkarte</span>
-        <h3 class="bento__title"><a class="bento__link" href="gutscheine.html#stempelkarte">10 Stempel = 1 Teil gratis</a></h3>
+        <p class="bento__eyebrow">Stempelkarte</p>
+        <h3 class="bento__title"><a href="gutscheine.html#stempelkarte">10 Stempel = 1 Teil gratis</a></h3>
         <p class="bento__text">Für jedes Teil gibt es einen Stempel. Mit zehn Stempeln suchst du dir ein Teil bis 10 € kostenlos aus.</p>
         
-        <span class="bento__more link-arrow" aria-hidden="true">Mehr erfahren</span>
+        <p class="bento__more link-arrow" aria-hidden="true">Mehr erfahren</p>
       </div>
-    </li>
-  </ul>
+    </div>
+  </div>
   </div>
 </section>
 </main>
@@ -398,6 +369,6 @@
     </div>
   </div>
 </footer>
-<script src="js/main.js?v=mxgg6ns4" defer></script>
+<script src="js/main.js?v=mxgi3ax1" defer></script>
 </body>
 </html>

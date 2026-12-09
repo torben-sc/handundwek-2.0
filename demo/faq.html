@@ -8,10 +8,10 @@
   <meta name="description" content="So funktioniert Keramikbemalen bei Hand und Werk – Ablauf, Preise und Antworten auf häufige Fragen, nach Store filterbar.">
   <link rel="icon" href="assets/images/logo.png">
   <link rel="preload" href="assets/fonts/karla.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/tokens.css?v=mxgg6ns4">
-  <link rel="stylesheet" href="css/base.css?v=mxgg6ns4">
-  <link rel="stylesheet" href="css/components.css?v=mxgg6ns4">
-  <link rel="stylesheet" href="css/pages.css?v=mxgg6ns4">
+  <link rel="stylesheet" href="css/tokens.css?v=mxgi3ax1">
+  <link rel="stylesheet" href="css/base.css?v=mxgi3ax1">
+  <link rel="stylesheet" href="css/components.css?v=mxgi3ax1">
+  <link rel="stylesheet" href="css/pages.css?v=mxgi3ax1">
 </head>
 <body>
 <!-- Generiert aus build/ – nicht direkt bearbeiten, sondern "node build/build.js" ausführen -->
@@ -22,7 +22,7 @@
     <a class="announcement-bar__link" href="gutscheine.html">Last-Minute-Gutschein →</a>
   </div>
 </div>
-<header class="site-header" data-header>
+<header class="site-header js-header">
   <div class="container site-header__inner">
     <a class="site-header__logo" href="index.html" aria-label="Hand und Werk – zur Startseite">
       <img src="assets/images/logo.png" alt="" width="56" height="56">
@@ -30,7 +30,7 @@
     </a>
     <nav class="main-nav" aria-label="Hauptnavigation">
       <ul class="main-nav__list">
-      <li class="main-nav__item" data-dropdown>
+      <li class="main-nav__item js-dropdown">
         <button class="main-nav__link" type="button" aria-expanded="false" aria-controls="dropdown-stores">Stores <svg class="main-nav__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="dropdown" id="dropdown-stores">
           <ul class="dropdown__list">
@@ -104,401 +104,257 @@
   <div class="container">
 <header class="section-header">
     <div class="section-header__text">
-      <span class="eyebrow">So funktioniert’s</span>
+      <p class="eyebrow">So funktioniert’s</p>
       <h2 class="section-header__title" id="process-title">In vier Schritten zu deinem Lieblingsstück</h2>
       
     </div>
     <a class="btn btn--primary" href="buchen.html"><svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Buchen</a>
   </header>
-    <ol class="steps" style="--steps:4">
-    <li class="steps__item">
-      <img class="steps__media" src="assets/images/img_4870.jpg" alt="" loading="lazy">
+    <div class="steps steps--cols-4">
+    <div class="steps__item">
+      <figure class="steps__media"><img src="assets/images/img_4870.jpg" alt="" loading="lazy"></figure>
       <h3 class="steps__title">Aussuchen</h3>
       <p class="steps__text">Wähle vor Ort deine Keramik – Tasse, Teller, Schale und mehr. Die Preise liegen zwischen 14 und 95 €.</p>
-    </li>
-    <li class="steps__item">
-      <img class="steps__media" src="assets/images/img_4912.jpg" alt="" loading="lazy">
+    </div>
+    <div class="steps__item">
+      <figure class="steps__media"><img src="assets/images/img_4912.jpg" alt="" loading="lazy"></figure>
       <h3 class="steps__title">Einweisung</h3>
       <p class="steps__text">Wir erklären dir Farben und Techniken in Ruhe. Vorkenntnisse brauchst du nicht.</p>
-    </li>
-    <li class="steps__item">
-      <img class="steps__media" src="assets/images/img_4707.jpeg" alt="" loading="lazy">
+    </div>
+    <div class="steps__item">
+      <figure class="steps__media"><img src="assets/images/img_4707.jpeg" alt="" loading="lazy"></figure>
       <h3 class="steps__title">Bemalen</h3>
       <p class="steps__text">Gestalte dein Stück ganz nach deinen Vorstellungen. Wir helfen jederzeit gerne.</p>
-    </li>
-    <li class="steps__item">
-      <img class="steps__media" src="assets/images/brennen.jpg" alt="" loading="lazy">
+    </div>
+    <div class="steps__item">
+      <figure class="steps__media"><img src="assets/images/brennen.jpg" alt="" loading="lazy"></figure>
       <h3 class="steps__title">Brennen &amp; abholen</h3>
       <p class="steps__text">Wir glasieren und brennen dein Stück. Spätestens nach 14 Tagen ist es abholbereit – wir sagen dir Bescheid.</p>
-    </li>
-  </ol>
+    </div>
+  </div>
   </div>
 </section>
 <section class="section" id="preise" aria-labelledby="prices-title">
   <div class="container">
 <header class="section-header">
     <div class="section-header__text">
-      <span class="eyebrow">Preise</span>
+      <p class="eyebrow">Preise</p>
       <h2 class="section-header__title" id="prices-title">Alles inklusive – du zahlst nur die Keramik</h2>
       
     </div>
     
   </header>
-    <ul class="stat-list">
-      <li class="stat-list__item"><span class="stat-list__value">14–95 €</span><span class="stat-list__label">pro Keramikstück, je nach Größe</span></li>
-      <li class="stat-list__item"><span class="stat-list__value">0 €</span><span class="stat-list__label">Kursgebühr – Farben, Glasur und Brennen inklusive</span></li>
-      <li class="stat-list__item"><span class="stat-list__value">10 € p. P.</span><span class="stat-list__label">für Events und Gruppen, zzgl. Keramik, ein Getränk inklusive</span></li>
-    </ul>
+    <div class="stat-list">
+    <div class="stat-list__item"><p class="stat-list__value">14–95 €</p><p class="stat-list__label">pro Keramikstück, je nach Größe</p></div>
+    <div class="stat-list__item"><p class="stat-list__value">0 €</p><p class="stat-list__label">Kursgebühr – Farben, Glasur und Brennen inklusive</p></div>
+    <div class="stat-list__item"><p class="stat-list__value">10 € p. P.</p><p class="stat-list__label">für Events und Gruppen, zzgl. Keramik, ein Getränk inklusive</p></div>
+  </div>
   </div>
 </section>
 <section class="section" id="fragen" aria-labelledby="faq-title">
   <div class="container">
 <header class="section-header">
     <div class="section-header__text">
-      <span class="eyebrow">FAQ</span>
+      <p class="eyebrow">FAQ</p>
       <h2 class="section-header__title" id="faq-title">Häufige Fragen</h2>
       
     </div>
     
   </header>
-    <div class="filter" role="group" aria-label="Fragen nach Store filtern" data-filter="faq-groups" data-filter-key="stores">
-    <button class="filter__btn" type="button" data-filter-value="alle" aria-pressed="true">Alle Stores</button>
-    <button class="filter__btn" type="button" data-filter-value="soest" aria-pressed="false">Soest</button>
-    <button class="filter__btn" type="button" data-filter-value="menden" aria-pressed="false">Menden</button>
-    <button class="filter__btn" type="button" data-filter-value="dortmund" aria-pressed="false">Dortmund</button>
-    <button class="filter__btn" type="button" data-filter-value="bad-sassendorf" aria-pressed="false">Bad Sassendorf</button>
+    <div class="filter js-filter" role="group" aria-label="Fragen nach Store filtern">
+    <button class="filter__btn" type="button" value="alle" aria-pressed="true">Alle Stores</button>
+    <button class="filter__btn" type="button" value="soest" aria-pressed="false">Soest</button>
+    <button class="filter__btn" type="button" value="menden" aria-pressed="false">Menden</button>
+    <button class="filter__btn" type="button" value="dortmund" aria-pressed="false">Dortmund</button>
+    <button class="filter__btn" type="button" value="bad-sassendorf" aria-pressed="false">Bad Sassendorf</button>
   </div>
-    <div id="faq-groups">
-      <div class="faq-group" data-filter-group>
+    <div class="js-filter-items">
+      <div class="faq-group js-filter-group">
         <h3 class="faq-group__title">Ablauf &amp; Buchung</h3>
-        <ul class="faq-list">
-          <li class="faq-item" data-stores="alle">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-1">
-      <span>Ab welchem Alter ist das Bemalen geeignet?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-1" hidden><p>Für Jung und Alt! Wenn Eltern merken, dass ihr Kind Spaß am Malen hat und eine Weile stillsitzen kann, ist es herzlich willkommen.</p></div>
-</li>
-          <li class="faq-item" data-stores="alle">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-2">
-      <span>Muss ich vorher reservieren?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-2" hidden><p>Wir empfehlen eine Reservierung, aber du kannst es gerne als Walk-in versuchen – je nach Verfügbarkeit freuen wir uns über spontane Besuche!</p></div>
-</li>
-          <li class="faq-item" data-stores="alle">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-3">
-      <span>Was passiert, wenn ich zu spät komme?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-3" hidden><p>Bitte versuche, pünktlich zu deinem Startslot zu erscheinen – danach sind die Tische leider bereits weitervergeben und wir können keine volle Zeit mehr garantieren.</p></div>
-</li>
-          <li class="faq-item" data-stores="alle">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-4">
-      <span>Bekomme ich Hilfe bei der Gestaltung?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-4" hidden><p>Auf jeden Fall! Wir geben eine ausführliche Farbeinweisung und helfen jederzeit gerne bei Fragen oder mit Techniken – ganz wie ein kreativer Workshop.</p></div>
-</li>
-          <li class="faq-item" data-stores="alle">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-5">
-      <span>Gibt es bei euch Alkohol?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-5" hidden><p>Wir verkaufen keinen Alkohol und auch unsere Events sind alkoholfrei – wir haben keine Schankgenehmigung. Für besondere Anlässe gibt es jedoch alkoholfreien Sekt. Wir bitten auch aus Rücksicht auf andere Gäste darum, keinen eigenen Alkohol mitzubringen.</p></div>
-</li>
-          <li class="faq-item" data-stores="alle">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-6">
-      <span>Kann ich eigene Getränke mitbringen?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-6" hidden><p>Bitte keine eigenen Getränke mitbringen – wir verkaufen Getränke direkt vor Ort.</p></div>
-</li>
-          <li class="faq-item" data-stores="alle">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-7">
-      <span>Kann ich eigene Snacks oder Essen mitbringen?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-7" hidden><p>Wir bitten darum, kein Essen mitzubringen – mit fettigen Fingern haftet die Farbe auf der Keramik leider nicht richtig.</p></div>
-</li>
-        </ul>
+        <div class="faq-list">
+    <details class="faq-item js-filter-item filter-alle">
+  <summary>Ab welchem Alter ist das Bemalen geeignet?</summary>
+  <p>Für Jung und Alt! Wenn Eltern merken, dass ihr Kind Spaß am Malen hat und eine Weile stillsitzen kann, ist es herzlich willkommen.</p>
+</details>
+    <details class="faq-item js-filter-item filter-alle">
+  <summary>Muss ich vorher reservieren?</summary>
+  <p>Wir empfehlen eine Reservierung, aber du kannst es gerne als Walk-in versuchen – je nach Verfügbarkeit freuen wir uns über spontane Besuche!</p>
+</details>
+    <details class="faq-item js-filter-item filter-alle">
+  <summary>Was passiert, wenn ich zu spät komme?</summary>
+  <p>Bitte versuche, pünktlich zu deinem Startslot zu erscheinen – danach sind die Tische leider bereits weitervergeben und wir können keine volle Zeit mehr garantieren.</p>
+</details>
+    <details class="faq-item js-filter-item filter-alle">
+  <summary>Bekomme ich Hilfe bei der Gestaltung?</summary>
+  <p>Auf jeden Fall! Wir geben eine ausführliche Farbeinweisung und helfen jederzeit gerne bei Fragen oder mit Techniken – ganz wie ein kreativer Workshop.</p>
+</details>
+    <details class="faq-item js-filter-item filter-alle">
+  <summary>Gibt es bei euch Alkohol?</summary>
+  <p>Wir verkaufen keinen Alkohol und auch unsere Events sind alkoholfrei – wir haben keine Schankgenehmigung. Für besondere Anlässe gibt es jedoch alkoholfreien Sekt. Wir bitten auch aus Rücksicht auf andere Gäste darum, keinen eigenen Alkohol mitzubringen.</p>
+</details>
+    <details class="faq-item js-filter-item filter-alle">
+  <summary>Kann ich eigene Getränke mitbringen?</summary>
+  <p>Bitte keine eigenen Getränke mitbringen – wir verkaufen Getränke direkt vor Ort.</p>
+</details>
+    <details class="faq-item js-filter-item filter-alle">
+  <summary>Kann ich eigene Snacks oder Essen mitbringen?</summary>
+  <p>Wir bitten darum, kein Essen mitzubringen – mit fettigen Fingern haftet die Farbe auf der Keramik leider nicht richtig.</p>
+</details>
+  </div>
       </div>
-      <div class="faq-group" data-filter-group>
+      <div class="faq-group js-filter-group">
         <h3 class="faq-group__title">Anfahrt &amp; Parken</h3>
-        <ul class="faq-list">
-          <li class="faq-item" data-stores="soest">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-8">
-      <span>Wo kann ich in Soest parken?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-8" hidden><p>Am C&amp;A-Parkplatz oder im Kress-Parkhaus, beides nur ca. 2 Gehminuten entfernt (kostenpflichtig).</p></div>
-</li>
-          <li class="faq-item" data-stores="bad-sassendorf">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-9">
-      <span>Wo kann ich in Bad Sassendorf parken?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-9" hidden><p>Auf dem großen Parkplatz direkt vor unserem Store.</p></div>
-</li>
-          <li class="faq-item" data-stores="menden">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-10">
-      <span>Wo kann ich in Menden parken?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-10" hidden><p>[Platzhalter] Hinweise zum Parken in Menden folgen.</p></div>
-</li>
-          <li class="faq-item" data-stores="dortmund">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-11">
-      <span>Wo kann ich in Dortmund parken?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-11" hidden><p>[Platzhalter] Hinweise zum Parken in Dortmund folgen.</p></div>
-</li>
-        </ul>
+        <div class="faq-list">
+    <details class="faq-item js-filter-item filter-soest">
+  <summary>Wo kann ich in Soest parken?</summary>
+  <p>Am C&amp;A-Parkplatz oder im Kress-Parkhaus, beides nur ca. 2 Gehminuten entfernt (kostenpflichtig).</p>
+</details>
+    <details class="faq-item js-filter-item filter-bad-sassendorf">
+  <summary>Wo kann ich in Bad Sassendorf parken?</summary>
+  <p>Auf dem großen Parkplatz direkt vor unserem Store.</p>
+</details>
+    <details class="faq-item js-filter-item filter-menden">
+  <summary>Wo kann ich in Menden parken?</summary>
+  <p>[Platzhalter] Hinweise zum Parken in Menden folgen.</p>
+</details>
+    <details class="faq-item js-filter-item filter-dortmund">
+  <summary>Wo kann ich in Dortmund parken?</summary>
+  <p>[Platzhalter] Hinweise zum Parken in Dortmund folgen.</p>
+</details>
+  </div>
       </div>
-      <div class="faq-group" data-filter-group>
+      <div class="faq-group js-filter-group">
         <h3 class="faq-group__title">Barrierefreiheit</h3>
-        <ul class="faq-list">
-          <li class="faq-item" data-stores="bad-sassendorf">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-12">
-      <span>Ist der Store in Bad Sassendorf rollstuhlgerecht?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-12" hidden><p>Ja – wir haben eine Rampe, die wir auf Anfrage rauslegen, und barrierefreie Toiletten. Für Rollstuhlfahrer:innen empfehlen wir diesen Store.</p></div>
-</li>
-          <li class="faq-item" data-stores="soest">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-13">
-      <span>Ist der Store in Soest rollstuhlgerecht?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-13" hidden><p>Leider ist nur der Erdgeschossbereich zugänglich, da Farben, Rohkeramik und Toilette im ersten Stock liegen. Wir helfen aber gerne und machen die Farbeinweisung unten. Am besten schreibt ihr uns vorher.</p></div>
-</li>
-          <li class="faq-item" data-stores="menden dortmund">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-14">
-      <span>Sind die Stores in Menden und Dortmund barrierefrei?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-14" hidden><p>[Platzhalter] Informationen zur Barrierefreiheit folgen.</p></div>
-</li>
-          <li class="faq-item" data-stores="alle">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-15">
-      <span>Ich habe eine besondere Einschränkung – kann ich trotzdem teilnehmen?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-15" hidden><p>Wir helfen immer gerne! Schreibt uns einfach vorher eine Mail und wir schauen gemeinsam, wie wir euch am besten unterstützen können.</p></div>
-</li>
-        </ul>
+        <div class="faq-list">
+    <details class="faq-item js-filter-item filter-bad-sassendorf">
+  <summary>Ist der Store in Bad Sassendorf rollstuhlgerecht?</summary>
+  <p>Ja – wir haben eine Rampe, die wir auf Anfrage rauslegen, und barrierefreie Toiletten. Für Rollstuhlfahrer:innen empfehlen wir diesen Store.</p>
+</details>
+    <details class="faq-item js-filter-item filter-soest">
+  <summary>Ist der Store in Soest rollstuhlgerecht?</summary>
+  <p>Leider ist nur der Erdgeschossbereich zugänglich, da Farben, Rohkeramik und Toilette im ersten Stock liegen. Wir helfen aber gerne und machen die Farbeinweisung unten. Am besten schreibt ihr uns vorher.</p>
+</details>
+    <details class="faq-item js-filter-item filter-menden filter-dortmund">
+  <summary>Sind die Stores in Menden und Dortmund barrierefrei?</summary>
+  <p>[Platzhalter] Informationen zur Barrierefreiheit folgen.</p>
+</details>
+    <details class="faq-item js-filter-item filter-alle">
+  <summary>Ich habe eine besondere Einschränkung – kann ich trotzdem teilnehmen?</summary>
+  <p>Wir helfen immer gerne! Schreibt uns einfach vorher eine Mail und wir schauen gemeinsam, wie wir euch am besten unterstützen können.</p>
+</details>
+  </div>
       </div>
-      <div class="faq-group" data-filter-group>
+      <div class="faq-group js-filter-group">
         <h3 class="faq-group__title">Das fertige Stück</h3>
-        <ul class="faq-list">
-          <li class="faq-item" data-stores="alle">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-16">
-      <span>Wann kann ich mein Stück abholen?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-16" hidden><p>Dein fertig gebranntes Stück kannst du spätestens nach 14 Tagen bei uns abholen. Wir benachrichtigen dich, sobald es fertig ist.</p></div>
-</li>
-          <li class="faq-item" data-stores="alle">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-17">
-      <span>Wie lange bewahrt ihr fertige Keramik auf?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-17" hidden><p>Bitte hole deine Keramik möglichst zeitnah ab. Wir bewahren sie maximal drei Monate nach der ersten Abholbenachrichtigung auf und erinnern dich in dieser Zeit mehrfach daran.</p></div>
-</li>
-          <li class="faq-item" data-stores="alle">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-18">
-      <span>Kann ich mein Stück auch zuschicken lassen?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-18" hidden><p>Leider bieten wir momentan keinen Versand an – wir möchten sichergehen, dass dein Stück heil bei dir ankommt.</p></div>
-</li>
-          <li class="faq-item" data-stores="alle">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-19">
-      <span>Ist das Geschirr spülmaschinenfest?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-19" hidden><p>Wir empfehlen, das bemalte Geschirr nur per Hand zu waschen. Bitte keine Mikrowelle oder Backofen verwenden.</p></div>
-</li>
-        </ul>
+        <div class="faq-list">
+    <details class="faq-item js-filter-item filter-alle">
+  <summary>Wann kann ich mein Stück abholen?</summary>
+  <p>Dein fertig gebranntes Stück kannst du spätestens nach 14 Tagen bei uns abholen. Wir benachrichtigen dich, sobald es fertig ist.</p>
+</details>
+    <details class="faq-item js-filter-item filter-alle">
+  <summary>Wie lange bewahrt ihr fertige Keramik auf?</summary>
+  <p>Bitte hole deine Keramik möglichst zeitnah ab. Wir bewahren sie maximal drei Monate nach der ersten Abholbenachrichtigung auf und erinnern dich in dieser Zeit mehrfach daran.</p>
+</details>
+    <details class="faq-item js-filter-item filter-alle">
+  <summary>Kann ich mein Stück auch zuschicken lassen?</summary>
+  <p>Leider bieten wir momentan keinen Versand an – wir möchten sichergehen, dass dein Stück heil bei dir ankommt.</p>
+</details>
+    <details class="faq-item js-filter-item filter-alle">
+  <summary>Ist das Geschirr spülmaschinenfest?</summary>
+  <p>Wir empfehlen, das bemalte Geschirr nur per Hand zu waschen. Bitte keine Mikrowelle oder Backofen verwenden.</p>
+</details>
+  </div>
       </div>
-      <div class="faq-group" data-filter-group>
+      <div class="faq-group js-filter-group">
         <h3 class="faq-group__title">Gruppen &amp; Events</h3>
-        <ul class="faq-list">
-          <li class="faq-item" data-stores="alle">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-20">
-      <span>Kann ich bei euch einen Geburtstag oder ein Event feiern?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-20" hidden><p>Ja! Wir können Gruppen bis zu 30 Personen empfangen. Ob Geburtstag, JGA, Babyparty oder Teambuilding – alle Events kosten 10 € pro Person zzgl. Keramik, ein Getränk ist inklusive. Einfach bei uns <a href="events.html">anfragen</a>!</p></div>
-</li>
-          <li class="faq-item" data-stores="alle">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-21">
-      <span>Kann man den Store exklusiv mieten?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-21" hidden><p>Ja, das ist möglich – schreib uns einfach an und wir besprechen alles gemeinsam.</p></div>
-</li>
-          <li class="faq-item" data-stores="bad-sassendorf">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-22">
-      <span>Gibt es ein Angebot für Kurgäste?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-22" hidden><p>Ja – jeden Dienstag um 18 Uhr in Bad Sassendorf. Mit Schnellbrand, sodass ihr eure Keramik schon am Wochenende abholen könnt. <a href="event-kurgaeste-special.html">Zum Kurgäste-Special</a></p></div>
-</li>
-        </ul>
+        <div class="faq-list">
+    <details class="faq-item js-filter-item filter-alle">
+  <summary>Kann ich bei euch einen Geburtstag oder ein Event feiern?</summary>
+  <p>Ja! Wir können Gruppen bis zu 30 Personen empfangen. Ob Geburtstag, JGA, Babyparty oder Teambuilding – alle Events kosten 10 € pro Person zzgl. Keramik, ein Getränk ist inklusive. Einfach bei uns <a href="events.html">anfragen</a>!</p>
+</details>
+    <details class="faq-item js-filter-item filter-alle">
+  <summary>Kann man den Store exklusiv mieten?</summary>
+  <p>Ja, das ist möglich – schreib uns einfach an und wir besprechen alles gemeinsam.</p>
+</details>
+    <details class="faq-item js-filter-item filter-bad-sassendorf">
+  <summary>Gibt es ein Angebot für Kurgäste?</summary>
+  <p>Ja – jeden Dienstag um 18 Uhr in Bad Sassendorf. Mit Schnellbrand, sodass ihr eure Keramik schon am Wochenende abholen könnt. <a href="event-kurgaeste-special.html">Zum Kurgäste-Special</a></p>
+</details>
+  </div>
       </div>
-      <div class="faq-group" data-filter-group>
+      <div class="faq-group js-filter-group">
         <h3 class="faq-group__title">Kindergeburtstage</h3>
-        <ul class="faq-list">
-          <li class="faq-item" data-stores="alle">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-23">
-      <span>Ab welchem Alter können Kinder bei euch feiern?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-23" hidden><p>Wir empfehlen unsere Kindergeburtstage ab 8 Jahren.</p></div>
-</li>
-          <li class="faq-item" data-stores="alle">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-24">
-      <span>Wie viele Kinder können teilnehmen?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-24" hidden><p>Bis zu 25 Kinder sind herzlich willkommen! Die maximale Teilnehmerzahl hängt vom Store ab.</p></div>
-</li>
-          <li class="faq-item" data-stores="alle">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-25">
-      <span>Wie lange dauert ein Kindergeburtstag?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-25" hidden><p>Bis zu 2,5 Stunden – je nach Tempo und Alter der Kinder.</p></div>
-</li>
-          <li class="faq-item" data-stores="alle">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-26">
-      <span>Können wir Kuchen oder Snacks mitbringen?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-26" hidden><p>Lieber nicht – mit fettigen Fingern haftet die Farbe auf der Keramik nicht richtig. Wir empfehlen, den Kuchen gemütlich zuhause zu essen.</p></div>
-</li>
-          <li class="faq-item" data-stores="alle">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-27">
-      <span>Welche Getränke gibt es?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-27" hidden><p>Im Eventpreis von 10 € pro Kind ist bereits ein Getränk enthalten. Weitere Getränke verkaufen wir vor Ort – eigene müssen also nicht mitgebracht werden.</p></div>
-</li>
-          <li class="faq-item" data-stores="alle">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-28">
-      <span>Muss eine erwachsene Begleitperson dabei bleiben?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-28" hidden><p>Ja, mindestens eine erwachsene Begleitperson sollte während des Geburtstags anwesend sein.</p></div>
-</li>
-          <li class="faq-item" data-stores="alle">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-29">
-      <span>Kann die Gruppengröße nachträglich reduziert werden?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-29" hidden><p>Bei einer nachträglichen Reduzierung nach verbindlicher Buchung wird der bereits gezahlte Paketpreis für die entfallenden Kinder nicht erstattet.</p></div>
-</li>
-        </ul>
+        <div class="faq-list">
+    <details class="faq-item js-filter-item filter-alle">
+  <summary>Ab welchem Alter können Kinder bei euch feiern?</summary>
+  <p>Wir empfehlen unsere Kindergeburtstage ab 8 Jahren.</p>
+</details>
+    <details class="faq-item js-filter-item filter-alle">
+  <summary>Wie viele Kinder können teilnehmen?</summary>
+  <p>Bis zu 25 Kinder sind herzlich willkommen! Die maximale Teilnehmerzahl hängt vom Store ab.</p>
+</details>
+    <details class="faq-item js-filter-item filter-alle">
+  <summary>Wie lange dauert ein Kindergeburtstag?</summary>
+  <p>Bis zu 2,5 Stunden – je nach Tempo und Alter der Kinder.</p>
+</details>
+    <details class="faq-item js-filter-item filter-alle">
+  <summary>Können wir Kuchen oder Snacks mitbringen?</summary>
+  <p>Lieber nicht – mit fettigen Fingern haftet die Farbe auf der Keramik nicht richtig. Wir empfehlen, den Kuchen gemütlich zuhause zu essen.</p>
+</details>
+    <details class="faq-item js-filter-item filter-alle">
+  <summary>Welche Getränke gibt es?</summary>
+  <p>Im Eventpreis von 10 € pro Kind ist bereits ein Getränk enthalten. Weitere Getränke verkaufen wir vor Ort – eigene müssen also nicht mitgebracht werden.</p>
+</details>
+    <details class="faq-item js-filter-item filter-alle">
+  <summary>Muss eine erwachsene Begleitperson dabei bleiben?</summary>
+  <p>Ja, mindestens eine erwachsene Begleitperson sollte während des Geburtstags anwesend sein.</p>
+</details>
+    <details class="faq-item js-filter-item filter-alle">
+  <summary>Kann die Gruppengröße nachträglich reduziert werden?</summary>
+  <p>Bei einer nachträglichen Reduzierung nach verbindlicher Buchung wird der bereits gezahlte Paketpreis für die entfallenden Kinder nicht erstattet.</p>
+</details>
+  </div>
       </div>
-      <div class="faq-group" data-filter-group>
+      <div class="faq-group js-filter-group">
         <h3 class="faq-group__title">Material &amp; Farben</h3>
-        <ul class="faq-list">
-          <li class="faq-item" data-stores="alle">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-30">
-      <span>Sind die Farben ungiftig?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-30" hidden><p>Ja, wir arbeiten ausschließlich mit lebensmittelechten Farben – also auch für die Kleinsten unbedenklich.</p></div>
-</li>
-          <li class="faq-item" data-stores="alle">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-31">
-      <span>Kann ich eigene Motive oder Vorlagen mitbringen?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-31" hidden><p>Ja, sehr gerne!</p></div>
-</li>
-          <li class="faq-item" data-stores="alle">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-32">
-      <span>Was soll ich anziehen?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-32" hidden><p>Farbe geht meistens aus der Kleidung raus – kommt aber aufs Waschen und Material an. Wir haben immer Schürzen für dich bereit!</p></div>
-</li>
-        </ul>
+        <div class="faq-list">
+    <details class="faq-item js-filter-item filter-alle">
+  <summary>Sind die Farben ungiftig?</summary>
+  <p>Ja, wir arbeiten ausschließlich mit lebensmittelechten Farben – also auch für die Kleinsten unbedenklich.</p>
+</details>
+    <details class="faq-item js-filter-item filter-alle">
+  <summary>Kann ich eigene Motive oder Vorlagen mitbringen?</summary>
+  <p>Ja, sehr gerne!</p>
+</details>
+    <details class="faq-item js-filter-item filter-alle">
+  <summary>Was soll ich anziehen?</summary>
+  <p>Farbe geht meistens aus der Kleidung raus – kommt aber aufs Waschen und Material an. Wir haben immer Schürzen für dich bereit!</p>
+</details>
+  </div>
       </div>
-      <div class="faq-group" data-filter-group>
+      <div class="faq-group js-filter-group">
         <h3 class="faq-group__title">Preise &amp; Bezahlung</h3>
-        <ul class="faq-list">
-          <li class="faq-item" data-stores="alle">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-33">
-      <span>Was ist im Preis enthalten?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-33" hidden><p>Bei uns ist alles inklusive – keine extra Kursgebühr, keine Farbgebühr. Du bezahlst nur das Keramikstück, das du dir aussuchst.</p></div>
-</li>
-          <li class="faq-item" data-stores="alle">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-34">
-      <span>Was kosten die Keramikstücke?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-34" hidden><p>Die Preise liegen zwischen 14 und 95 € – je nach Größe des Stücks ist für jeden etwas dabei.</p></div>
-</li>
-          <li class="faq-item" data-stores="alle">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-35">
-      <span>Welche Zahlungsmittel akzeptiert ihr?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-35" hidden><p>Wir akzeptieren sowohl Kartenzahlung als auch Bargeld.</p></div>
-</li>
-          <li class="faq-item" data-stores="alle">
-  <h3 class="faq-item__question">
-    <button class="faq-item__toggle" type="button" aria-expanded="false" aria-controls="faq-36">
-      <span>Gibt es Gutscheine?</span><span class="faq-item__icon" aria-hidden="true"></span>
-    </button>
-  </h3>
-  <div class="faq-item__answer" id="faq-36" hidden><p>Ja! Gutscheine gibt es online und bei uns im Laden. Sie sind in allen Stores einlösbar. <a href="gutscheine.html">Zu den Gutscheinen</a></p></div>
-</li>
-        </ul>
+        <div class="faq-list">
+    <details class="faq-item js-filter-item filter-alle">
+  <summary>Was ist im Preis enthalten?</summary>
+  <p>Bei uns ist alles inklusive – keine extra Kursgebühr, keine Farbgebühr. Du bezahlst nur das Keramikstück, das du dir aussuchst.</p>
+</details>
+    <details class="faq-item js-filter-item filter-alle">
+  <summary>Was kosten die Keramikstücke?</summary>
+  <p>Die Preise liegen zwischen 14 und 95 € – je nach Größe des Stücks ist für jeden etwas dabei.</p>
+</details>
+    <details class="faq-item js-filter-item filter-alle">
+  <summary>Welche Zahlungsmittel akzeptiert ihr?</summary>
+  <p>Wir akzeptieren sowohl Kartenzahlung als auch Bargeld.</p>
+</details>
+    <details class="faq-item js-filter-item filter-alle">
+  <summary>Gibt es Gutscheine?</summary>
+  <p>Ja! Gutscheine gibt es online und bei uns im Laden. Sie sind in allen Stores einlösbar. <a href="gutscheine.html">Zu den Gutscheinen</a></p>
+</details>
+  </div>
       </div>
     </div>
-    <p class="empty-state" id="faq-groups-empty" hidden>Für diesen Store gibt es noch keine Fragen.</p>
+    <p class="empty-state js-filter-empty">Für diesen Store gibt es noch keine Fragen.</p>
   </div>
 </section>
 <section class="section section--flush-top">
@@ -540,6 +396,6 @@
     </div>
   </div>
 </footer>
-<script src="js/main.js?v=mxgg6ns4" defer></script>
+<script src="js/main.js?v=mxgi3ax1" defer></script>
 </body>
 </html>

@@ -31,28 +31,24 @@ module.exports = ({ site, stores, faq }) => {
         id: "preise",
         label: "prices-title",
         content: `${c.sectionHeader({ eyebrow: "Preise", title: "Alles inklusive – du zahlst nur die Keramik", id: "prices-title" })}
-    <ul class="stat-list">
-      ${site.priceFacts.map((p) => `<li class="stat-list__item"><span class="stat-list__value">${c.esc(p.value)}</span><span class="stat-list__label">${c.esc(p.label)}</span></li>`).join("\n      ")}
-    </ul>`
+    ${c.statList(site.priceFacts)}`
       }),
       c.section({
         id: "fragen",
         label: "faq-title",
         content: `${c.sectionHeader({ eyebrow: "FAQ", title: "Häufige Fragen", id: "faq-title" })}
-    ${c.storeFilter(stores, "faq-groups", "Fragen nach Store filtern")}
-    <div id="faq-groups">
+    ${c.storeFilter(stores, "Fragen nach Store filtern")}
+    <div class="js-filter-items">
       ${faq
         .map(
-          (g) => `<div class="faq-group" data-filter-group>
+          (g) => `<div class="faq-group js-filter-group">
         <h3 class="faq-group__title">${c.esc(g.category)}</h3>
-        <ul class="faq-list">
-          ${g.items.map(c.faqItem).join("\n          ")}
-        </ul>
+        ${c.faqList(g.items)}
       </div>`
         )
         .join("\n      ")}
     </div>
-    <p class="empty-state" id="faq-groups-empty" hidden>Für diesen Store gibt es noch keine Fragen.</p>`
+    ${c.filterEmpty("Für diesen Store gibt es noch keine Fragen.")}`
       }),
       c.section({
         modifier: "flush-top",
@@ -80,9 +76,9 @@ module.exports = ({ site, stores, faq }) => {
       c.section({
         label: "voucher-title",
         content: `<div class="teaser">
-      <div class="teaser__media"><img class="teaser__image teaser__image--contain" src="assets/images/gutschein.png" alt="Hand und Werk Geschenkgutschein in zwei Händen" width="1024" height="512"></div>
+      <figure class="teaser__media teaser__media--contain"><img src="assets/images/gutschein.png" alt="Hand und Werk Geschenkgutschein in zwei Händen" width="1024" height="512"></figure>
       <div>
-        <span class="eyebrow">Geschenkidee</span>
+        <p class="eyebrow">Geschenkidee</p>
         <h2 class="teaser__title" id="voucher-title">Verschenke kreative Zeit!</h2>
         <p class="teaser__text">${c.esc(v.intro)}</p>
         <div class="btn-group">
@@ -94,24 +90,24 @@ module.exports = ({ site, stores, faq }) => {
       c.section({
         label: "voucher-options-title",
         content: `${c.sectionHeader({ eyebrow: "Zwei Wege", title: "Online oder auf Papier", id: "voucher-options-title" })}
-    <ul class="info-grid">
+    <div class="info-grid">
       ${v.options
         .map(
-          (o) => `<li>${c.infoCard({
+          (o) => `${c.infoCard({
             title: o.title,
             content: `<p>${c.esc(o.text)}</p>`
-          })}</li>`
+          })}`
         )
         .join("\n      ")}
-    </ul>`
+    </div>`
       }),
       c.section({
         id: "stempelkarte",
         label: "stamp-title",
         content: `<div class="teaser teaser--reverse">
-      <div class="teaser__media"><img class="teaser__image teaser__image--contain" src="assets/images/stempelkarte.png" alt="Hand und Werk Stempelkarte mit zehn Feldern" loading="lazy"></div>
+      <figure class="teaser__media teaser__media--contain"><img src="assets/images/stempelkarte.png" alt="Hand und Werk Stempelkarte mit zehn Feldern" loading="lazy"></figure>
       <div>
-        <span class="eyebrow">Stempelkarte</span>
+        <p class="eyebrow">Stempelkarte</p>
         <h2 class="teaser__title" id="stamp-title">10 Stempel = 1 Teil gratis</h2>
         <p class="teaser__text">${c.esc(v.stampCard)}</p>
       </div>
@@ -120,9 +116,7 @@ module.exports = ({ site, stores, faq }) => {
       c.section({
         label: "voucher-faq-title",
         content: `${c.sectionHeader({ eyebrow: "FAQ", title: "Fragen zu Gutscheinen", id: "voucher-faq-title", action: `<a class="link-arrow" href="faq.html">Alle Fragen</a>` })}
-    <ul class="faq-list">
-      ${v.faq.map(c.faqItem).join("\n      ")}
-    </ul>`
+    ${c.faqList(v.faq)}`
       })
     ].join("\n")
   });
@@ -142,9 +136,10 @@ module.exports = ({ site, stores, faq }) => {
       c.section({
         label: "gallery-title",
         content: `<h2 class="visually-hidden" id="gallery-title">Bilder</h2>
-    <ul class="gallery-grid">
-      ${site.gallery.map((g) => `<li class="gallery-grid__item"><img src="${g.src}" alt="${c.esc(g.alt)}" loading="lazy"></li>`).join("\n      ")}
-    </ul>`
+    <!-- WordPress: Galerie-Block mit Klasse "gallery-grid" -->
+    <div class="gallery-grid">
+      ${site.gallery.map((g) => `<figure class="gallery-grid__item"><img src="${g.src}" alt="${c.esc(g.alt)}" loading="lazy"></figure>`).join("\n      ")}
+    </div>`
       }),
       c.section({
         modifier: "flush-top",
@@ -175,42 +170,39 @@ module.exports = ({ site, stores, faq }) => {
       c.section({
         label: "contact-form-title",
         content: `<div class="layout-aside">
-      <form class="form" data-demo novalidate>
+      <!-- WordPress: Contact Form 7, Vorlage in wordpress/cf7-kontakt.txt. Markup hier = CF7-Ausgabe. -->
+      <div class="wpcf7">
+      <form class="wpcf7-form form js-demo-form" novalidate>
         <h2 class="visually-hidden" id="contact-form-title">Kontaktformular</h2>
         <div class="form__grid">
-          ${c.field({
-            label: "Store",
-            name: "store",
-            type: "select",
-            full: true,
-            options: [{ value: "", label: "Allgemeine Anfrage" }, ...stores.map((s) => ({ value: s.slug, label: s.name }))]
-          })}
-          ${c.field({ label: "Name", name: "name", required: true, attrs: `autocomplete="name"` })}
-          ${c.field({ label: "E-Mail", name: "email", type: "email", required: true, attrs: `autocomplete="email"` })}
-          ${c.field({ label: "Betreff", name: "subject", full: true })}
-          ${c.field({ label: "Nachricht", name: "message", type: "textarea", full: true, required: true })}
+          ${c.cf7Field({ label: "Store", name: "store", id: "kontakt-store", type: "select", full: true, options: ["Allgemeine Anfrage", ...stores.map((s) => s.name)] })}
+          ${c.cf7Field({ label: "Name", name: "your-name", id: "kontakt-name", required: true, autocomplete: "name" })}
+          ${c.cf7Field({ label: "E-Mail", name: "your-email", id: "kontakt-email", type: "email", required: true, autocomplete: "email" })}
+          ${c.cf7Field({ label: "Betreff", name: "your-subject", id: "kontakt-subject", full: true })}
+          ${c.cf7Field({ label: "Nachricht", name: "your-message", id: "kontakt-message", type: "textarea", full: true, required: true })}
         </div>
-        ${c.privacyCheckbox()}
+        ${c.cf7Acceptance("privacy", `Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten zur Bearbeitung meiner Anfrage zu.`)}
         <div class="form__actions">
-          <button class="btn btn--primary btn--lg" type="submit">Nachricht senden</button>
+          ${c.cf7Submit("Nachricht senden")}
         </div>
-        ${c.demoNote("Danke für deine Nachricht! Das ist eine Demo – es wurde nichts gesendet.")}
+        <div class="wpcf7-response-output" aria-hidden="true"></div>
       </form>
+      </div>
 
       <aside class="layout-aside__side" aria-label="Kontaktdaten der Stores">
-        <ul class="contact-list">
+        <div class="contact-list">
           ${stores
             .map(
-              (s) => `<li class="contact-list__item">
+              (s) => `<div class="contact-list__item">
             <h3 class="contact-list__title">${c.esc(s.name)}</h3>
-            <address>${c.addressLine(s)}</address>
+            <p class="contact-list__address">${c.addressLine(s)}</p>
             ${contactLine("mail", s.email.startsWith("[") ? `<span class="chip chip--placeholder">E-Mail folgt</span>` : `<a href="mailto:${s.email}">${c.esc(s.email)}</a>`)}
             ${contactLine("phone", s.phone ? c.esc(s.phone) : `<span class="chip chip--placeholder">Telefonnummer folgt</span>`)}
-            <a class="link-arrow" href="store-${s.slug}.html">Zum Store</a>
-          </li>`
+            <p><a class="link-arrow" href="store-${s.slug}.html">Zum Store</a></p>
+          </div>`
             )
             .join("\n          ")}
-        </ul>
+        </div>
       </aside>
     </div>`
       })
@@ -228,7 +220,7 @@ module.exports = ({ site, stores, faq }) => {
       c.section({
         label: "letter-title",
         content: `<div class="teaser">
-      <div class="teaser__media"><img class="teaser__image" src="${a.image}" alt="${c.esc(a.imageAlt)}" width="1400" height="933"></div>
+      <figure class="teaser__media"><img src="${a.image}" alt="${c.esc(a.imageAlt)}" width="1400" height="933"></figure>
       <div class="letter">
         <h2 class="teaser__title" id="letter-title">${c.esc(a.title)}</h2>
         ${a.paragraphs.map((p) => `<p>${c.esc(p)}</p>`).join("\n        ")}
@@ -239,9 +231,9 @@ module.exports = ({ site, stores, faq }) => {
       c.section({
         label: "values-title",
         content: `${c.sectionHeader({ eyebrow: "Wofür wir stehen", title: "Ein kreatives Wohnzimmer", id: "values-title" })}
-    <ul class="info-grid">
-      ${a.values.map((val) => `<li>${c.infoCard({ title: val.title, content: `<p>${c.esc(val.text)}</p>` })}</li>`).join("\n      ")}
-    </ul>`
+    <div class="info-grid">
+      ${a.values.map((val) => c.infoCard({ title: val.title, content: `<p>${c.esc(val.text)}</p>` })).join("\n      ")}
+    </div>`
       }),
       c.section({
         modifier: "flush-top",

@@ -8,10 +8,10 @@
   <meta name="description" content="Kontakt zu Hand und Werk – Formular und Kontaktdaten aller Stores.">
   <link rel="icon" href="assets/images/logo.png">
   <link rel="preload" href="assets/fonts/karla.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/tokens.css?v=mxgg6ns4">
-  <link rel="stylesheet" href="css/base.css?v=mxgg6ns4">
-  <link rel="stylesheet" href="css/components.css?v=mxgg6ns4">
-  <link rel="stylesheet" href="css/pages.css?v=mxgg6ns4">
+  <link rel="stylesheet" href="css/tokens.css?v=mxgi3ax1">
+  <link rel="stylesheet" href="css/base.css?v=mxgi3ax1">
+  <link rel="stylesheet" href="css/components.css?v=mxgi3ax1">
+  <link rel="stylesheet" href="css/pages.css?v=mxgi3ax1">
 </head>
 <body>
 <!-- Generiert aus build/ – nicht direkt bearbeiten, sondern "node build/build.js" ausführen -->
@@ -22,7 +22,7 @@
     <a class="announcement-bar__link" href="gutscheine.html">Last-Minute-Gutschein →</a>
   </div>
 </div>
-<header class="site-header" data-header>
+<header class="site-header js-header">
   <div class="container site-header__inner">
     <a class="site-header__logo" href="index.html" aria-label="Hand und Werk – zur Startseite">
       <img src="assets/images/logo.png" alt="" width="56" height="56">
@@ -30,7 +30,7 @@
     </a>
     <nav class="main-nav" aria-label="Hauptnavigation">
       <ul class="main-nav__list">
-      <li class="main-nav__item" data-dropdown>
+      <li class="main-nav__item js-dropdown">
         <button class="main-nav__link" type="button" aria-expanded="false" aria-controls="dropdown-stores">Stores <svg class="main-nav__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="dropdown" id="dropdown-stores">
           <ul class="dropdown__list">
@@ -103,75 +103,71 @@
 <section class="section" aria-labelledby="contact-form-title">
   <div class="container">
 <div class="layout-aside">
-      <form class="form" data-demo novalidate>
+      <!-- WordPress: Contact Form 7, Vorlage in wordpress/cf7-kontakt.txt. Markup hier = CF7-Ausgabe. -->
+      <div class="wpcf7">
+      <form class="wpcf7-form form js-demo-form" novalidate>
         <h2 class="visually-hidden" id="contact-form-title">Kontaktformular</h2>
         <div class="form__grid">
           <div class="field field--full">
-    <label class="field__label" for="f-store-2">Store</label>
-    <select class="field__input" id="f-store-2" name="store">
-      <option value="">Allgemeine Anfrage</option><option value="soest">Store Soest</option><option value="menden">Store Menden</option><option value="dortmund">Store Dortmund</option><option value="bad-sassendorf">Store Bad Sassendorf</option>
-    </select>
-    
-  </div>
+      <label class="field__label" for="kontakt-store">Store</label>
+      <span class="wpcf7-form-control-wrap" data-name="store"><select class="wpcf7-form-control wpcf7-select field__input" id="kontakt-store" name="store" aria-required="false" aria-invalid="false"><option value="Allgemeine Anfrage">Allgemeine Anfrage</option><option value="Store Soest">Store Soest</option><option value="Store Menden">Store Menden</option><option value="Store Dortmund">Store Dortmund</option><option value="Store Bad Sassendorf">Store Bad Sassendorf</option></select></span>
+    </div>
           <div class="field">
-    <label class="field__label" for="f-name-3">Name <span class="req">(Pflicht)</span></label>
-    <input class="field__input" id="f-name-3" name="name" type="text" required autocomplete="name">
-    
-  </div>
+      <label class="field__label" for="kontakt-name">Name <span class="req">(Pflicht)</span></label>
+      <span class="wpcf7-form-control-wrap" data-name="your-name"><input class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required field__input" id="kontakt-name" type="text" name="your-name" value="" autocomplete="name" aria-required="true" aria-invalid="false"></span>
+    </div>
           <div class="field">
-    <label class="field__label" for="f-email-4">E-Mail <span class="req">(Pflicht)</span></label>
-    <input class="field__input" id="f-email-4" name="email" type="email" required autocomplete="email">
-    
-  </div>
+      <label class="field__label" for="kontakt-email">E-Mail <span class="req">(Pflicht)</span></label>
+      <span class="wpcf7-form-control-wrap" data-name="your-email"><input class="wpcf7-form-control wpcf7-email wpcf7-validates-as-required wpcf7-validates-as-email field__input" id="kontakt-email" type="email" name="your-email" value="" autocomplete="email" aria-required="true" aria-invalid="false"></span>
+    </div>
           <div class="field field--full">
-    <label class="field__label" for="f-subject-5">Betreff</label>
-    <input class="field__input" id="f-subject-5" name="subject" type="text">
-    
-  </div>
+      <label class="field__label" for="kontakt-subject">Betreff</label>
+      <span class="wpcf7-form-control-wrap" data-name="your-subject"><input class="wpcf7-form-control wpcf7-text field__input" id="kontakt-subject" type="text" name="your-subject" value="" aria-required="false" aria-invalid="false"></span>
+    </div>
           <div class="field field--full">
-    <label class="field__label" for="f-message-6">Nachricht <span class="req">(Pflicht)</span></label>
-    <textarea class="field__input" id="f-message-6" name="message" required></textarea>
-    
-  </div>
+      <label class="field__label" for="kontakt-message">Nachricht <span class="req">(Pflicht)</span></label>
+      <span class="wpcf7-form-control-wrap" data-name="your-message"><textarea class="wpcf7-form-control wpcf7-textarea wpcf7-validates-as-required field__input" id="kontakt-message" name="your-message" cols="40" rows="10" aria-required="true" aria-invalid="false"></textarea></span>
+    </div>
         </div>
-        <label class="checkbox"><input type="checkbox" name="privacy" required> <span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten zur Bearbeitung meiner Anfrage zu.</span></label>
+        <span class="wpcf7-form-control-wrap" data-name="privacy"><span class="wpcf7-form-control wpcf7-acceptance"><span class="wpcf7-list-item"><label><input type="checkbox" name="privacy" value="1" aria-invalid="false"><span class="wpcf7-list-item-label">Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten zur Bearbeitung meiner Anfrage zu.</span></label></span></span></span>
         <div class="form__actions">
-          <button class="btn btn--primary btn--lg" type="submit">Nachricht senden</button>
+          <input class="wpcf7-form-control wpcf7-submit has-spinner btn btn--primary btn--lg" type="submit" value="Nachricht senden"><span class="wpcf7-spinner"></span>
         </div>
-        <p class="notice notice--success" data-demo-note hidden tabindex="-1" role="status"><strong>Demo:</strong> Danke für deine Nachricht! Das ist eine Demo – es wurde nichts gesendet.</p>
+        <div class="wpcf7-response-output" aria-hidden="true"></div>
       </form>
+      </div>
 
       <aside class="layout-aside__side" aria-label="Kontaktdaten der Stores">
-        <ul class="contact-list">
-          <li class="contact-list__item">
+        <div class="contact-list">
+          <div class="contact-list__item">
             <h3 class="contact-list__title">Store Soest</h3>
-            <address>Salzgasse 3, 59494 Soest</address>
+            <p class="contact-list__address">Salzgasse 3, 59494 Soest</p>
             <p class="contact-list__line"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span><a href="mailto:kontakt@handundwerk-soest.de">kontakt@handundwerk-soest.de</a></span></p>
             <p class="contact-list__line"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span><span class="chip chip--placeholder">Telefonnummer folgt</span></span></p>
-            <a class="link-arrow" href="store-soest.html">Zum Store</a>
-          </li>
-          <li class="contact-list__item">
+            <p><a class="link-arrow" href="store-soest.html">Zum Store</a></p>
+          </div>
+          <div class="contact-list__item">
             <h3 class="contact-list__title">Store Menden</h3>
-            <address>[Straße &amp; Hausnr.], [PLZ] Menden</address>
+            <p class="contact-list__address">[Straße &amp; Hausnr.], [PLZ] Menden</p>
             <p class="contact-list__line"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span><span class="chip chip--placeholder">E-Mail folgt</span></span></p>
             <p class="contact-list__line"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span><span class="chip chip--placeholder">Telefonnummer folgt</span></span></p>
-            <a class="link-arrow" href="store-menden.html">Zum Store</a>
-          </li>
-          <li class="contact-list__item">
+            <p><a class="link-arrow" href="store-menden.html">Zum Store</a></p>
+          </div>
+          <div class="contact-list__item">
             <h3 class="contact-list__title">Store Dortmund</h3>
-            <address>[Straße &amp; Hausnr.], [PLZ] Dortmund</address>
+            <p class="contact-list__address">[Straße &amp; Hausnr.], [PLZ] Dortmund</p>
             <p class="contact-list__line"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span><span class="chip chip--placeholder">E-Mail folgt</span></span></p>
             <p class="contact-list__line"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span><span class="chip chip--placeholder">Telefonnummer folgt</span></span></p>
-            <a class="link-arrow" href="store-dortmund.html">Zum Store</a>
-          </li>
-          <li class="contact-list__item">
+            <p><a class="link-arrow" href="store-dortmund.html">Zum Store</a></p>
+          </div>
+          <div class="contact-list__item">
             <h3 class="contact-list__title">Store Bad Sassendorf</h3>
-            <address>Kaiserstraße 3a, 59505 Bad Sassendorf</address>
+            <p class="contact-list__address">Kaiserstraße 3a, 59505 Bad Sassendorf</p>
             <p class="contact-list__line"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span><a href="mailto:kontakt@handundwerk-soest.de">kontakt@handundwerk-soest.de</a></span></p>
             <p class="contact-list__line"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span><span class="chip chip--placeholder">Telefonnummer folgt</span></span></p>
-            <a class="link-arrow" href="store-bad-sassendorf.html">Zum Store</a>
-          </li>
-        </ul>
+            <p><a class="link-arrow" href="store-bad-sassendorf.html">Zum Store</a></p>
+          </div>
+        </div>
       </aside>
     </div>
   </div>
@@ -204,6 +200,6 @@
     </div>
   </div>
 </footer>
-<script src="js/main.js?v=mxgg6ns4" defer></script>
+<script src="js/main.js?v=mxgi3ax1" defer></script>
 </body>
 </html>
