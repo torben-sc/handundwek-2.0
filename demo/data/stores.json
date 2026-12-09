@@ -1,13 +1,13 @@
 [
   {
     "slug": "soest",
-    "name": "Studio Soest",
+    "name": "Store Soest",
     "city": "Soest",
     "isPlaceholder": false,
-    "shortInfo": "Unser Stammstudio mitten in der Soester Altstadt – gemütlich, offen und nur zwei Gehminuten von den Parkplätzen entfernt.",
-    "description": "Bei uns suchst du dir ein Keramikstück aus und bemalst es selbst – ganz ohne Vorkenntnisse. Unser Studio funktioniert wie ein offener, kreativer Workshop mit entspannter Atmosphäre. Du kannst spontan vorbeikommen oder kostenlos einen Tisch reservieren.",
+    "shortInfo": "Unser erster Store mitten in der Soester Altstadt – gemütlich, offen und nur zwei Gehminuten von den Parkplätzen entfernt.",
+    "description": "Bei uns suchst du dir ein Keramikstück aus und bemalst es selbst – ganz ohne Vorkenntnisse. Unser Store funktioniert wie ein offener, kreativer Workshop mit entspannter Atmosphäre. Du kannst spontan vorbeikommen oder kostenlos einen Tisch reservieren.",
     "image": "assets/images/studio-soest.jpg",
-    "imageAlt": "Das Studio Soest in der Salzgasse von außen",
+    "imageAlt": "Der Store Soest in der Salzgasse von außen",
     "address": {
       "street": "Salzgasse 3",
       "zip": "59494",
@@ -79,11 +79,11 @@
   },
   {
     "slug": "menden",
-    "name": "Studio Menden",
+    "name": "Store Menden",
     "city": "Menden",
     "isPlaceholder": true,
-    "shortInfo": "[Platzhalter] Kurzbeschreibung des Studios in Menden – Lage, Atmosphäre, Besonderheiten.",
-    "description": "[Platzhalter] Hier steht eine Beschreibung des Studios in Menden. Inhalte folgen vom Kunden.",
+    "shortInfo": "[Platzhalter] Kurzbeschreibung des Stores in Menden – Lage, Atmosphäre, Besonderheiten.",
+    "description": "[Platzhalter] Hier steht eine Beschreibung des Stores in Menden. Inhalte folgen vom Kunden.",
     "image": "",
     "imageAlt": "",
     "address": {
@@ -151,11 +151,11 @@
   },
   {
     "slug": "dortmund",
-    "name": "Studio Dortmund",
+    "name": "Store Dortmund",
     "city": "Dortmund",
     "isPlaceholder": true,
-    "shortInfo": "[Platzhalter] Kurzbeschreibung des Studios in Dortmund – Lage, Atmosphäre, Besonderheiten.",
-    "description": "[Platzhalter] Hier steht eine Beschreibung des Studios in Dortmund. Inhalte folgen vom Kunden.",
+    "shortInfo": "[Platzhalter] Kurzbeschreibung des Stores in Dortmund – Lage, Atmosphäre, Besonderheiten.",
+    "description": "[Platzhalter] Hier steht eine Beschreibung des Stores in Dortmund. Inhalte folgen vom Kunden.",
     "image": "",
     "imageAlt": "",
     "address": {
@@ -223,13 +223,13 @@
   },
   {
     "slug": "bad-sassendorf",
-    "name": "Studio Bad Sassendorf",
+    "name": "Store Bad Sassendorf",
     "city": "Bad Sassendorf",
     "isPlaceholder": false,
     "shortInfo": "Hell, barrierefrei und mit großem Parkplatz direkt vor der Tür – plus Kurgäste-Special jeden Dienstag.",
-    "description": "Bei uns suchst du dir ein Keramikstück aus und bemalst es selbst – ganz ohne Vorkenntnisse. Unser Studio in Bad Sassendorf ist barrierefrei zugänglich und ideal für Rollstuhlfahrer:innen. Am Wochenende haben wir regulär geöffnet, dienstags gibt es zusätzlich unser Kurgäste-Special.",
+    "description": "Bei uns suchst du dir ein Keramikstück aus und bemalst es selbst – ganz ohne Vorkenntnisse. Unser Store in Bad Sassendorf ist barrierefrei zugänglich und ideal für Rollstuhlfahrer:innen. Am Wochenende haben wir regulär geöffnet, dienstags gibt es zusätzlich unser Kurgäste-Special.",
     "image": "assets/images/studio-bad-sassendorf.jpg",
-    "imageAlt": "Gast wählt Farben am großen Farbregal im Studio Bad Sassendorf",
+    "imageAlt": "Gast wählt Farben am großen Farbregal im Store Bad Sassendorf",
     "address": {
       "street": "Kaiserstraße 3a",
       "zip": "59505",
@@ -284,7 +284,7 @@
       }
     ],
     "hoursNote": "Aktuelle Zeiten, auch an Feiertagen, findet ihr immer auf Google Maps.",
-    "parking": "Großer Parkplatz direkt vor unserem Studio.",
+    "parking": "Großer Parkplatz direkt vor unserem Store.",
     "accessibility": "Rollstuhlgerecht: Wir haben eine Rampe, die wir auf Anfrage rauslegen, und barrierefreie Toiletten.",
     "features": [
       "Barrierefrei",

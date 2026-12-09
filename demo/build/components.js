@@ -76,7 +76,7 @@ const storeImage = (store, cls = "", loading = "lazy") =>
     : placeholderImg(`Foto ${store.name} folgt`);
 
 /* ---- Öffnungszeiten ---- */
-// compact: zusammengefasst für Kacheln (nur geöffnete Tage); table: alle Tage für Standortseite
+// compact: zusammengefasst für Kacheln (nur geöffnete Tage); table: alle Tage für Store-Seite
 const openingHours = (store, variant = "compact") => {
   const days = variant === "compact" ? store.openingHours.filter((d) => d.slots.length) : store.openingHours;
   return `<dl class="hours${variant === "table" ? " hours--table" : ""}" data-hours>
@@ -110,7 +110,7 @@ const storeCard = (store) =>
       ${openingHours(store, "compact")}
     </div>
     <div class="store-card__actions">
-      <span class="store-card__cta link-arrow" aria-hidden="true">Zum Studio</span>
+      <span class="store-card__cta link-arrow" aria-hidden="true">Zum Store</span>
       ${button({ label: "Reservieren", url: `reservieren.html?store=${store.slug}`, variant: "primary", size: "sm", className: "card-action", attrs: `aria-label="${esc(store.name)} reservieren"` })}
     </div>
   </div>
@@ -127,7 +127,7 @@ const eventCard = (event, stores = []) => {
   <div class="event-card__body">
     <h3 class="event-card__title"><a class="event-card__link" href="event-${event.slug}.html">${esc(event.title)}</a></h3>
     <p class="event-card__text">${esc(event.teaser)}</p>
-    <ul class="chip-list" aria-label="Standorte">${storeNames.map((n) => `<li class="chip">${esc(n)}</li>`).join("")}</ul>
+    <ul class="chip-list" aria-label="Stores">${storeNames.map((n) => `<li class="chip">${esc(n)}</li>`).join("")}</ul>
     <div class="event-card__footer">
       <span class="event-card__price">${esc(event.price)}</span>
       ${button({ label: event.bookingType === "request" ? "Anfragen" : "Buchen", url: `buchung-event.html?event=${event.slug}`, variant: "primary", size: "sm", className: "card-action", attrs: `aria-label="${esc(event.title)} ${event.bookingType === "request" ? "anfragen" : "buchen"}"` })}
@@ -137,7 +137,7 @@ const eventCard = (event, stores = []) => {
 };
 
 /* ---- Store Card – kompakt (Startseite) ----
-   Bild, Name, Adresse, "Heute …" (per JS aus der Liste ermittelt), aufklappbare Zeiten, Reservieren */
+   Bild, Name, Adresse, "Heute …" (per JS aus der Liste ermittelt), aufklappbare Zeiten, Mehr Infos + Reservieren */
 const storeCardCompact = (store) =>
   `<article class="store-card store-card--compact">
   <div class="store-card__media">
@@ -155,8 +155,9 @@ const storeCardCompact = (store) =>
       </summary>
       ${openingHours(store, "compact")}
     </details>
-    <div class="store-card__actions">
-      ${button({ label: "Reservieren", url: `reservieren.html?store=${store.slug}`, variant: "primary", size: "sm", className: "card-action btn--block", attrs: `aria-label="${esc(store.name)} reservieren"` })}
+    <div class="store-card__actions store-card__actions--split">
+      ${button({ label: "Mehr Infos", url: `store-${store.slug}.html`, variant: "outline", size: "sm", className: "card-action", attrs: `aria-label="Mehr Infos zu ${esc(store.name)}"` })}
+      ${button({ label: "Reservieren", url: `reservieren.html?store=${store.slug}`, variant: "primary", size: "sm", className: "card-action", attrs: `aria-label="${esc(store.name)} reservieren"` })}
     </div>
   </div>
 </article>`;
@@ -230,8 +231,8 @@ const sliderControls = (id = "gallery") =>
   </div>`;
 
 /* ---- Steps ---- */
-const steps = (items, cols = 4) =>
-  `<ol class="steps" style="--steps:${cols}">
+const steps = (items, cols = 4, variant = "") =>
+  `<ol class="steps${variant ? ` steps--${variant}` : ""}" style="--steps:${cols}">
     ${items
       .map(
         (s) => `<li class="steps__item">
@@ -265,7 +266,7 @@ const siteHeader = (site, stores, active) => {
               )
               .join("\n            ")}
           </ul>
-          <div class="dropdown__footer"><a class="link-arrow" href="stores.html">Alle Standorte im Überblick</a></div>
+          <div class="dropdown__footer"><a class="link-arrow" href="stores.html">Alle Stores im Überblick</a></div>
         </div>`;
 
   const navItems = site.mainNav
@@ -340,7 +341,7 @@ const siteFooter = (site, stores) =>
         <h2 class="site-footer__title">Stores</h2>
         <ul class="site-footer__list">
           ${stores.map((s) => `<li><a href="store-${s.slug}.html">${esc(s.city)}</a></li>`).join("\n          ")}
-          <li><a href="stores.html">Alle Standorte</a></li>
+          <li><a href="stores.html">Alle Stores</a></li>
         </ul>
       </div>
       <div>

@@ -440,6 +440,8 @@ body.menu-open { overflow: hidden; }
 .store-card__hours-toggle[open] .store-card__more::after { transform: rotate(180deg); }
 .store-card__hours-toggle .hours { padding: var(--space-3) 0; }
 .store-card--compact .store-card__actions { flex-wrap: wrap; margin-top: auto; padding-top: var(--space-3); }
+.store-card__actions--split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+.store-card__actions--split .btn { padding-inline: var(--space-3); }
 /* Aufgeklappte Zeiten sollen nicht alle Karten der Reihe mitstrecken */
 .card-grid:has(details[open]) { align-items: start; }
 
@@ -589,8 +591,16 @@ body.menu-open { overflow: hidden; }
 .steps__title { margin-bottom: var(--space-2); font-size: var(--fs-lg); }
 .steps__text { margin: 0; font-size: var(--fs-sm); color: var(--color-text-muted); }
 .steps__media { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-sm); margin-bottom: var(--space-4); }
+/* Kompakt: ohne Bilder, kleinere Karten, auf dem Handy 2-spaltig */
+.steps--compact .steps__item { padding: var(--space-5); }
+.steps--compact .steps__item::before { width: 36px; height: 36px; margin-bottom: var(--space-3); font-size: var(--fs-md); }
 @media (max-width: 1099px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 599px) { .steps { grid-template-columns: 1fr; } }
+@media (max-width: 599px) {
+  .steps { grid-template-columns: 1fr; }
+  .steps--compact { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+  .steps--compact .steps__item { padding: var(--space-4); }
+  .steps--compact .steps__title { font-size: var(--fs-base); }
+}
 
 /* --------------------------------------------------------------------------
    Filter Chips  (.filter) – Tabs/Filter nach Standort

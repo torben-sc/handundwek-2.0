@@ -129,7 +129,7 @@
   const storeLabel = $("[data-selected-store]");
   const syncStore = () => {
     const checked = $(`input[name="store"]:checked`);
-    if (storeLabel) storeLabel.textContent = checked ? checked.dataset.label : "noch kein Studio gewählt";
+    if (storeLabel) storeLabel.textContent = checked ? checked.dataset.label : "noch kein Store gewählt";
   };
   $$(`input[name="store"]`).forEach((r) => r.addEventListener("change", syncStore));
   syncStore();
