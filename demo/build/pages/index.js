@@ -1,29 +1,34 @@
 /* Startseite – index.html
-   Sektionen: Hero → Stores (kompakt) → Special Events (kompakt) → So funktioniert’s (+ FAQ-Link) → Bento (Galerie, Gutscheine, Stempelkarte) */
+   Sektionen: Hero → Stores (kompakt) → Special Events (kompakt) → So funktioniert’s (+ FAQ-Link) → Bento (Gutscheine groß, Galerie, Stempelkarte) */
 const c = require("../components");
 
 module.exports = ({ site, stores, events }) => {
   const specials = events.filter((e) => e.category === "special" && e.featured);
 
+  // Hero: vollbreiter Bild-Slider (Galerie-Querformate) mit nur der Überschrift,
+  // darunter Text + Buttons. Bilder für den Slider: Querformat, mind. 1600 px breit empfohlen.
+  const heroSlides = site.gallery.filter((g) => g.landscape);
   const hero = `<section class="hero" aria-labelledby="hero-title">
-  <div class="hero__media">
-    <img class="hero__image" src="assets/images/hero.jpg" alt="Hände bemalen eine rosa Keramiktasse mit feinem Pinsel" width="2048" height="1365" fetchpriority="high">
-  </div>
-  <img class="hero__stamp" src="assets/images/logo.png" alt="" width="128" height="128">
-  <div class="container hero__inner">
-    <div class="hero__content">
-      <span class="eyebrow">Willkommen bei Hand und Werk</span>
+  <div class="hero__stage" data-hero-slider>
+    <ul class="hero__slides">
+      ${heroSlides
+        .map(
+          (g, i) => `<li class="hero__slide${i === 0 ? " is-active" : ""}"><img src="${g.src}" alt="${c.esc(g.alt)}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}></li>`
+        )
+        .join("\n      ")}
+    </ul>
+    <div class="container hero__overlay">
       <h1 class="hero__title" id="hero-title">Keramik bemalen, <em>ganz ohne</em> Vorkenntnisse.</h1>
-      <p class="hero__text">Such dir ein Keramikstück aus und bemal es selbst – in entspannter Workshop-Atmosphäre. Komm spontan vorbei oder reserviere kostenlos deinen Tisch.</p>
-      <div class="hero__actions btn-group">
-        ${c.button({ label: "Tisch reservieren", url: "reservieren.html", variant: "primary", size: "lg", iconLeft: c.icon.calendar })}
-        ${c.button({ label: "Stores ansehen", url: "#stores", variant: "outline-light", size: "lg" })}
-      </div>
-      <ul class="hero__usps">
-        <li>Reservierung kostenlos</li>
-        <li>Farben, Glasur &amp; Brennen inklusive</li>
-        <li>Für Jung und Alt</li>
-      </ul>
+    </div>
+    <button class="hero__pause" type="button" aria-label="Bildwechsel anhalten" data-hero-pause>
+      <span class="hero__pause-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+  <div class="container hero__intro">
+    <p class="hero__text">Such dir ein Keramikstück aus und bemal es selbst – in entspannter Workshop-Atmosphäre. Komm spontan vorbei oder reserviere kostenlos deinen Tisch.</p>
+    <div class="hero__actions btn-group">
+      ${c.button({ label: "Tisch reservieren", url: "reservieren.html", variant: "primary", iconLeft: c.icon.calendar })}
+      ${c.button({ label: "Stores ansehen", url: "#stores", variant: "outline" })}
     </div>
   </div>
 </section>`;
@@ -75,15 +80,15 @@ module.exports = ({ site, stores, events }) => {
     ], 4, "compact")}`
   });
 
-  // Galerie, Gutscheine, Stempelkarte gebündelt in einem Bento-Raster
+  // Gutscheine (groß), Galerie, Stempelkarte gebündelt in einem Bento-Raster
   const discoverSection = c.section({
     id: "entdecken",
     modifier: "flush-top",
     label: "discover-title",
     content: `${c.sectionHeader({ eyebrow: "Mehr entdecken", title: "Schenken & stöbern", id: "discover-title" })}
     ${c.bento([
-      { size: "large", tone: "image", image: "assets/images/img_4815.jpeg", imageAlt: "Person hält eine rot-weiß bemalte Schale", eyebrow: "Galerie", title: "Einfach kreativ werden.", text: `${site.gallery.length} Eindrücke aus unseren Stores`, url: "galerie.html", linkLabel: "Zur Galerie" },
-      { size: "wide", tone: "split", image: "assets/images/gutschein.png", imageAlt: "Hand und Werk Geschenkgutschein", eyebrow: "Gutscheine", title: "Verschenke kreative Zeit!", text: "Online kaufen oder vor Ort – in allen Stores einlösbar.", url: "gutscheine.html", linkLabel: "Gutschein kaufen" },
+      { size: "large", tone: "split", image: "assets/images/gutschein.png", imageAlt: "Hand und Werk Geschenkgutschein", eyebrow: "Gutscheine", title: "Verschenke kreative Zeit!", text: "Online kaufen oder vor Ort – in allen Stores einlösbar.", url: "gutscheine.html", linkLabel: "Gutschein kaufen" },
+      { size: "wide", tone: "image", image: "assets/images/img_4815.jpeg", imageAlt: "Person hält eine rot-weiß bemalte Schale", eyebrow: "Galerie", title: "Einfach kreativ werden.", text: `${site.gallery.length} Eindrücke aus unseren Stores`, url: "galerie.html", linkLabel: "Zur Galerie" },
       { size: "wide", tone: "blush", eyebrow: "Stempelkarte", title: "10 Stempel = 1 Teil gratis", text: "Für jedes Teil gibt es einen Stempel. Mit zehn Stempeln suchst du dir ein Teil bis 10 € kostenlos aus.", url: "gutscheine.html#stempelkarte", linkLabel: "Mehr erfahren" }
     ])}`
   });

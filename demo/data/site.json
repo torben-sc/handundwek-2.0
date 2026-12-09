@@ -69,51 +69,63 @@
   "gallery": [
     {
       "src": "assets/images/studio-soest.jpg",
-      "alt": "Der Store Soest von außen bei Schnee"
+      "alt": "Der Store Soest von außen bei Schnee",
+      "landscape": true
     },
     {
       "src": "assets/images/img_7826.jpeg",
-      "alt": "Bunte Fliesenwand mit gelbem Waschbecken im Store"
+      "alt": "Bunte Fliesenwand mit gelbem Waschbecken im Store",
+      "landscape": false
     },
     {
       "src": "assets/images/img_4815.jpeg",
-      "alt": "Person hält eine rot-weiß bemalte Schale"
+      "alt": "Person hält eine rot-weiß bemalte Schale",
+      "landscape": true
     },
     {
       "src": "assets/images/img_4707.jpeg",
-      "alt": "Hände bemalen einen kleinen Becher mit feinem Pinsel"
+      "alt": "Hände bemalen einen kleinen Becher mit feinem Pinsel",
+      "landscape": true
     },
     {
       "src": "assets/images/studio-bad-sassendorf.jpg",
-      "alt": "Gast wählt Farben am großen Farbregal"
+      "alt": "Gast wählt Farben am großen Farbregal",
+      "landscape": true
     },
     {
       "src": "assets/images/img_7829.jpeg",
-      "alt": "Tisch mit Rohkeramik am Fenster"
+      "alt": "Tisch mit Rohkeramik am Fenster",
+      "landscape": false
     },
     {
       "src": "assets/images/img_4797.jpeg",
-      "alt": "Hand bemalt eine blaue Keramikkugel mit Blattranken"
+      "alt": "Hand bemalt eine blaue Keramikkugel mit Blattranken",
+      "landscape": false
     },
     {
       "src": "assets/images/img_4730.jpeg",
-      "alt": "Ein Dackel steht auf einem Tisch im Store"
+      "alt": "Ein Dackel steht auf einem Tisch im Store",
+      "landscape": false
     },
     {
       "src": "assets/images/img_4618.jpeg",
-      "alt": "Gast bemalt eine Schale in Rosa"
+      "alt": "Gast bemalt eine Schale in Rosa",
+      "landscape": true
     },
     {
       "src": "assets/images/img_4888.jpeg",
-      "alt": "Nahaufnahme: feine weiße Linien auf blauer Keramik"
+      "alt": "Nahaufnahme: feine weiße Linien auf blauer Keramik",
+      "landscape": true
     },
     {
       "src": "assets/images/img_4930.jpeg",
-      "alt": "Pinsel setzt grüne Blätter in eine kleine Schale"
+      "alt": "Pinsel setzt grüne Blätter in eine kleine Schale",
+      "landscape": false
     },
     {
       "src": "assets/images/img_4717.jpeg",
-      "alt": "Hände bemalen einen Becher mit feinen Linien"
+      "alt": "Hände bemalen einen Becher mit feinen Linien",
+      "landscape": true
     }
   ]
 }

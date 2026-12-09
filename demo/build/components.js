@@ -307,7 +307,7 @@ const siteHeader = (site, stores, active) => {
       </ul>
     </nav>
     <div class="site-header__actions">
-      ${button({ label: "Kontakt", url: "kontakt.html", variant: "outline", size: "sm", attrs: active === "kontakt" ? `aria-current="page"` : "" })}
+      ${button({ label: "Kontakt", url: "kontakt.html", variant: "outline-light", size: "sm", attrs: active === "kontakt" ? `aria-current="page"` : "" })}
       ${button({ label: "Reservieren", url: "reservieren.html", variant: "primary", size: "sm", attrs: active === "reservieren" ? `aria-current="page"` : "" })}
       <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü öffnen"><span class="burger__bars"></span></button>
     </div>
@@ -330,34 +330,17 @@ const siteHeader = (site, stores, active) => {
 const siteFooter = (site, stores) =>
   `<footer class="site-footer">
   <div class="container">
+    <!-- Bewusst schlank: nur was weder im Header noch auf der Startseite steht -->
     <div class="site-footer__grid">
       <div class="site-footer__brand">
-        <img src="assets/images/logo.png" alt="Hand und Werk" width="88" height="88" loading="lazy">
+        <img src="assets/images/logo.png" alt="Hand und Werk" width="72" height="72" loading="lazy">
         <h2 class="site-footer__title">Über uns</h2>
         <p class="site-footer__about">${esc(site.aboutShort)}</p>
         <a class="link-arrow" href="ueber-uns.html">Mehr über uns</a>
       </div>
-      <div>
-        <h2 class="site-footer__title">Stores</h2>
-        <ul class="site-footer__list">
-          ${stores.map((s) => `<li><a href="store-${s.slug}.html">${esc(s.city)}</a></li>`).join("\n          ")}
-          <li><a href="stores.html">Alle Stores</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2 class="site-footer__title">Navigation</h2>
-        <ul class="site-footer__list">
-          ${site.footerNav.map((n) => `<li><a href="${n.url}">${esc(n.label)}</a></li>`).join("\n          ")}
-        </ul>
-      </div>
-      <div>
-        <h2 class="site-footer__title">Kontakt</h2>
-        <ul class="site-footer__list">
-          <li><a href="mailto:${site.email}">${esc(site.email)}</a></li>
-          <li><a href="kontakt.html">Kontaktformular</a></li>
-        </ul>
-        <h2 class="site-footer__title site-footer__title--spaced">Folgt uns</h2>
-        <ul class="social">
+      <div class="site-footer__contact">
+        <a href="mailto:${site.email}">${esc(site.email)}</a>
+        <ul class="social" aria-label="Social Media">
           ${site.social
             .map((s) => `<li><a class="social__link" href="${s.url}" aria-label="${esc(s.label)}" rel="noopener" target="_blank">${icon[s.network]}</a></li>`)
             .join("\n          ")}
