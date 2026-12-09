@@ -358,6 +358,8 @@ const siteFooter = (site, stores) =>
 </footer>`;
 
 /* ---- Layout (Seitengerüst) ---- */
+// Versionsnummer pro Build, damit Browser keine veraltete CSS/JS-Datei aus dem Cache nehmen
+const BUILD = Date.now().toString(36);
 const layout = ({ site, stores, title, description = "", active = "", body, bodyClass = "" }) =>
   `<!DOCTYPE html>
 <html lang="de">
@@ -369,10 +371,10 @@ const layout = ({ site, stores, title, description = "", active = "", body, body
   <meta name="description" content="${esc(description || site.tagline)}">
   <link rel="icon" href="assets/images/logo.png">
   <link rel="preload" href="assets/fonts/karla.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/tokens.css?v=${BUILD}">
+  <link rel="stylesheet" href="css/base.css?v=${BUILD}">
+  <link rel="stylesheet" href="css/components.css?v=${BUILD}">
+  <link rel="stylesheet" href="css/pages.css?v=${BUILD}">
 </head>
 <body${bodyClass ? ` class="${bodyClass}"` : ""}>
 <!-- Generiert aus build/ – nicht direkt bearbeiten, sondern "node build/build.js" ausführen -->
@@ -383,7 +385,7 @@ ${siteHeader(site, stores, active)}
 ${body}
 </main>
 ${siteFooter(site, stores)}
-<script src="js/main.js" defer></script>
+<script src="js/main.js?v=${BUILD}" defer></script>
 </body>
 </html>
 `;

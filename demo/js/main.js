@@ -172,17 +172,17 @@
   const pause = stage.querySelector("[data-hero-pause]");
   if (slides.length < 2) { if (pause) pause.hidden = true; return; }
   let i = 0, timer = null;
+  // alle Bilder vorab laden, damit beim Wechsel nichts nachlädt
+  slides.forEach((s) => { const img = s.querySelector("img"); if (img) img.loading = "eager"; });
   const show = (n) => {
+    slides.forEach((s) => s.classList.remove("is-prev"));
+    slides[i].classList.add("is-prev");
     slides[i].classList.remove("is-active");
     i = (n + slides.length) % slides.length;
-    const img = slides[i].querySelector("img");
-    if (img) img.loading = "eager";
     slides[i].classList.add("is-active");
   };
   const start = () => { timer = setInterval(() => show(i + 1), 5000); pause.setAttribute("aria-pressed", "false"); pause.setAttribute("aria-label", "Bildwechsel anhalten"); };
   const stop = () => { clearInterval(timer); timer = null; pause.setAttribute("aria-pressed", "true"); pause.setAttribute("aria-label", "Bildwechsel fortsetzen"); };
-  // nächstes Bild vorladen
-  slides[1].querySelector("img").loading = "eager";
   pause.addEventListener("click", () => (timer ? stop() : start()));
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) stop(); else start();
 })();
