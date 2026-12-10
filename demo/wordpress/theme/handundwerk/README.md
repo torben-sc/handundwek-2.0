@@ -9,7 +9,7 @@ Child-Theme von **Extendable** für handundwerk-soest.de. Gehört zu Phase 2–4
 | Datei / Ordner | Inhalt | Bearbeiten? |
 |---|---|---|
 | `style.css` | Theme-Kopf (`Template: extendable`) | selten |
-| `functions.php` | bindet CSS + Script ein (auch im Editor), Button-Stile „Akzent“ und „Kontur hell“, Vorlagen-Kategorie | ja |
+| `functions.php` | bindet CSS + Script ein (auch im Editor), Vorlagen-Kategorie (Buttons: nur Standard und Kontur aus WordPress) | ja |
 | `theme.json` | Farben, Schriften, Schriftgrößen, Abstände, Grundstile aus `demo/css/tokens.css` | ja |
 | `assets/css/tokens.css`, `base.css`, `components.css`, `pages.css` | **Kopie** aus `demo/css/` | **nein** – in der Demo ändern |
 | `assets/js/main.js` | **Kopie** aus `demo/js/` | **nein** – in der Demo ändern |

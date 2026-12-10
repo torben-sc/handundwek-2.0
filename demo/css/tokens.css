@@ -89,7 +89,8 @@
   /* ---- Layout ---- */
   --container-max: 1280px;
   --container-narrow: 820px;
-  --header-height: 76px;
+  --header-height: 88px;            /* Balken + Abstand oben/unten */
+  --header-bar-height: 64px;
   --announcement-height: 40px;
 
   /* ---- Radien ---- */

@@ -9,7 +9,7 @@
 
 /* --------------------------------------------------------------------------
    Buttons: Klasse sitzt am Container .wp-block-button, gestylt wird der Link.
-   Standard = Bordeaux (theme.json). Stile: Kontur, Akzent, Kontur hell.
+   Standard = Bordeaux (theme.json). Einziger weiterer Stil: Kontur.
    Größen: Zusatzklasse btn--sm / btn--lg am Button-Block.
    -------------------------------------------------------------------------- */
 .wp-block-button__link {
@@ -24,10 +24,6 @@
   background: transparent; border: 1px solid rgba(88, 42, 47, 0.35); color: var(--color-bordeaux);
 }
 .wp-block-button.is-style-outline > .wp-block-button__link:hover { background: var(--color-blush); border-color: var(--color-bordeaux); }
-.wp-block-button.is-style-accent > .wp-block-button__link { background: var(--color-orange-strong); color: var(--color-white); }
-.wp-block-button.is-style-accent > .wp-block-button__link:hover { background: var(--color-orange-hover); }
-.wp-block-button.is-style-outline-light > .wp-block-button__link { background: transparent; border-color: rgba(255, 250, 245, 0.45); color: var(--color-white); }
-.wp-block-button.is-style-outline-light > .wp-block-button__link:hover { background: rgba(255, 250, 245, 0.12); border-color: var(--color-white); }
 .wp-block-button.btn--sm > .wp-block-button__link { min-height: 36px; padding: 6px var(--space-4); font-size: var(--fs-sm); }
 .wp-block-button.btn--lg > .wp-block-button__link { min-height: 48px; padding: var(--space-3) var(--space-6); }
 /* Button über klickbarer Karte */
@@ -67,15 +63,31 @@
 :is(.card-grid, .info-grid, .stat-list, .steps, .bento, .faq-list, .gallery-grid) > * { margin-block-start: 0; }
 
 /* --------------------------------------------------------------------------
-   Header: Navigation-Block auf Bordeaux
+   Header: schwebender Balken (.site-header__bar), Navigation-Block auf Creme
    -------------------------------------------------------------------------- */
-.site-header .wp-block-navigation { color: var(--color-on-dark); font-weight: var(--fw-medium); }
+.site-header > .container { margin-block: 0; }
+.site-header .wp-block-navigation { color: var(--color-bordeaux); font-weight: var(--fw-medium); }
 .site-header .wp-block-navigation-item__content { padding: var(--space-2) var(--space-3); border-radius: var(--radius-pill); }
 .site-header .wp-block-navigation-item__content:hover,
-.site-header .current-menu-item > .wp-block-navigation-item__content { background: rgba(255, 250, 245, 0.14); }
+.site-header .current-menu-item > .wp-block-navigation-item__content { background: var(--color-blush); }
 .site-header .wp-block-navigation__submenu-container { color: var(--color-bordeaux); background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
 .site-header .wp-block-navigation__responsive-container.is-menu-open { background: var(--color-cream); color: var(--color-bordeaux); }
-.site-header .wp-block-site-logo img { width: 56px; height: 56px; }
+.site-header .wp-block-site-logo img { width: 44px; height: 44px; }
+.site-header .wp-block-navigation__responsive-container.is-menu-open { pointer-events: auto; }
+
+/* Header liegt direkt auf dem Seitenanfang (Bild bzw. Seitenkopf).
+   WordPress legt den Header-Part in einen eigenen Wrapper (header.wp-block-template-part).
+   "sticky" wirkt nur innerhalb des Elternelements, deshalb klebt hier der Wrapper,
+   und die negative Außenkante sitzt an ihm statt an .site-header.
+   UNGETESTET: in WordPress Studio prüfen, ob Extendable den Part so ausgibt. */
+.wp-site-blocks > .wp-block-template-part:has(> .site-header) {
+  position: sticky; top: var(--wp-admin--admin-bar--height, 0px); z-index: 100;
+  margin-bottom: calc(-1 * var(--header-height));
+  pointer-events: none;
+}
+.wp-block-template-part > .site-header { position: static; margin-bottom: 0; }
+/* Kein Blockabstand zwischen Header-Part und Inhalt */
+.wp-site-blocks > * { margin-block-start: 0; }
 
 /* Navigation-Block: Desktop-Menü erst ab 1100 px, darunter Menü-Button (WordPress schaltet sonst erst bei 600 px um) */
 .site-header .wp-block-navigation.main-nav { display: flex; }   /* demo-CSS blendet .main-nav mobil aus */
@@ -84,7 +96,7 @@
   .site-header .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) { display: none; }
 }
 @media (max-width: 1099px) {
-  .site-header__actions .is-style-outline-light { display: none; }
+  .site-header__actions .is-style-outline { display: none; }
 }
 
 /* Footer: Logo (Website-Logo-Block) */

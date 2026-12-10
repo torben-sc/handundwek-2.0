@@ -19,12 +19,13 @@ Antworten und Texte auf **Deutsch** (du-Form, warm, ohne Werbesprech).
 - Nur Elemente, die Standardblöcke erzeugen: Gruppe (`div`/`section`/`article`/`header`/`footer`), Überschrift, Absatz `p`, Bild `figure > img`, Liste (`li` **ohne** Klassen), Tabelle `figure > table`, Details `details > summary`, Button.
 - Script-Hooks nur über **Klassen** (`js-*`, `filter-*`), keine `data-`-Attribute. Ausnahme: Buchungsformular (Custom HTML) und Contact Form 7.
 - Klickbare Kacheln: Link im Titel, `::after` streckt ihn über die Kachel; Buttons darin mit `card-action`.
-- In WordPress sitzt eine Button-Klasse am Container `.wp-block-button`, nicht am Link. Varianten = Block-Stile (`is-style-outline`, `is-style-accent`, `is-style-outline-light`), Größen = `btn--sm`/`btn--lg`.
+- In WordPress sitzt eine Button-Klasse am Container `.wp-block-button`, nicht am Link. Nur zwei Varianten: Standard (Bordeaux) und Block-Stil `is-style-outline`. Größen = `btn--sm`/`btn--lg`.
 - CSS: BEM, nur Tokens aus `tokens.css` (Bordeaux `#582A2F`, Blush, Sand, Creme, Orange `#C23B0C`). Keine neuen Farben.
 
 ## Inhalte und Begriffe
 
-- Navigation: Stores ▾ · Events · Specials · Gutscheine · FAQ & Ablauf · Buttons „Kontakt“ und „Buchen“ (Akzent).
+- Navigation: Stores ▾ · Events · Specials · Gutscheine · FAQ & Ablauf · Buttons „Kontakt“ (Kontur) und „Buchen“ (Bordeaux).
+- Design schlicht halten: geringe Farbunterschiede. Header = schwebender, abgerundeter Balken (hell, feiner Rand), der ohne eigenen Platz direkt auf dem Seitenanfang liegt (jede Seite beginnt mit `hero`, `page-hero` oder `detail-hero`), Footer hell mit feiner Linie, keine orangen Flächen.
 - Buchung: `/buchen/` ist die Übersicht aller Angebote. **Jedes Angebot** (Keramik bemalen und jedes Event) hat eine eigene Buchungsseite (`buchen-<slug>.html`, WordPress `/buchen/<slug>/`), mit dem RequestHub-Formular für genau dieses Angebot (`…/buchen?sv=<ID Soest>&sv=<ID Bad Sassendorf>`). Den Store wählt man im Formular, keine eigene Store-Auswahl auf der Seite. Buttons dorthin heißen immer **„Buchen“**. Service-IDs je Store: `demo/data/stores.json` (`bookingServiceId`, Keramik bemalen) und `demo/data/events.json` (`bookingServices`).
 - Events vs. Specials: **Events** (`data/events.json`, Kategorien `angebot`/`anlass`) sind dauerhaft und haben eine eigene Seite plus Buchungsseite. **Specials** (`data/specials.json`) sind kurzfristige Aktionen: nur eine Kachel mit Button „Buchen“ direkt zu RequestHub, keine eigene Seite. In WordPress = Beiträge der Kategorie „Specials“, ausgegeben per Abfrage-Loop. Startseite: Specials-Sektion (entfällt, wenn keins läuft) und Events-Sektion getrennt.
 - Gutscheine: nur der Link „Gutschein online kaufen“ → `https://handundwerk.requesthub.de/gutscheine`.

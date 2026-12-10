@@ -84,10 +84,10 @@ Technische Details zu jedem Baustein stehen in [WORDPRESS-NOTES.md](WORDPRESS-NO
 
 ## Phase 3 – Header, Footer, Navigation
 
-- [ ] Template-Part **Header**: Logo, Navigation-Block mit Hauptmenü (Stores ▾, Events, Specials, Gutscheine, FAQ & Ablauf), Buttons „Kontakt“ und „Buchen“
+- [ ] Template-Part **Header** als schwebender Balken direkt auf dem Seitenanfang (`site-header` → `container` → `site-header__bar`, siehe WORDPRESS-NOTES Abschnitt 2; prüfen, dass er beim Scrollen klebt und den Seitenkopf nicht verdeckt): Logo, Navigation-Block mit Hauptmenü (Stores ▾, Events, Specials, Gutscheine, FAQ & Ablauf), Buttons „Kontakt“ und „Buchen“
 - [ ] Mobilmenü des Navigation-Blocks prüfen und gestalten
-- [ ] Template-Part **Footer**: Über-uns-Text, E-Mail, Social-Icons, Impressum/Datenschutz
-- [ ] Hinweisleiste: WPFront Notification Bar in Sand/Bordeaux umfärben oder als Gruppe in den Header
+- [ ] Template-Part **Footer** (hell, feine Linie oben): Über-uns-Text, E-Mail, Social-Icons, Impressum/Datenschutz
+- [ ] Hinweisleiste: WPFront Notification Bar in Blush/Bordeaux umfärben oder als Gruppe in den Header
 - [ ] Vergleich mit der Demo in 1440, 1280, 768 und 390 px
 
 ---

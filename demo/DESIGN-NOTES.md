@@ -16,7 +16,7 @@
 2. **Typografie-Hierarchie:** Noto Serif Display für H1–H3 in einer fluiden Skala (clamp), Karla 400/500 für Fließtext mit 17–18 px. Eyebrow-Labels in Karla, Versalien, gesperrt.
 3. **Raster:** Container mit max. 1280 px. Storekacheln 4-spaltig, Eventkacheln 3-spaltig ab 1024 px, 2-spaltig auf dem Tablet, 1-spaltig auf dem Handy. Bilder in fester Ratio (4:3 bzw. 3:2) mit `object-fit: cover`.
 4. **Karten:** 16 px Radius, kein Rahmen, sanfter Schatten. Beim Hover hebt sich die Karte um 4 px und das Bild zoomt leicht (1.04). Meta-Chips für Ort, Dauer und Preis.
-5. **Buttons:** einheitliche Pill-Buttons in drei Varianten (Primär = Akzent/Reservieren, Sekundär = Bordeaux, Outline) und zwei Größen.
+5. **Buttons:** einheitliche Pill-Buttons in zwei Varianten (Bordeaux, Kontur) und zwei Größen (seit Punkt 23 ohne Orange-Akzent).
 6. **Navigation:** auf 4 Hauptpunkte reduziert (Stores ▾, Events, Gutscheine, FAQ & Ablauf). „Kontakt“ und „Reservieren“ stehen fest rechts. Der Header ist sticky, darüber sitzt eine schlanke Announcementbar.
 7. **Filter:** Pill-Chips (wie bei Makery) für FAQ und Events nach Standort.
 8. **Öffnungszeiten** nur in Storekacheln (kompakt) und auf den Standortseiten (Tabelle).
@@ -70,3 +70,10 @@
     - **Specials** sind kurzfristige Aktionen (z. B. Weihnachtskugel-Workshop) und bestehen nur aus einer Kachel: Bild, Label, Titel, Zeitraum + Store, Kurztext, Preis, Button „Buchen“ direkt zu RequestHub. Keine eigene Seite, keine Buchungsseite. Grund: Sie wechseln oft, so ist nur eine Stelle zu pflegen und es entstehen keine toten Links.
     - Startseite: eigene Sektion „Specials – Nur für kurze Zeit“ (entfällt, wenn keins läuft) und darunter „Events – Besondere Momente in Keramik“.
     - `buchen.html` zeigt unter den Angeboten zusätzlich die aktuellen Specials.
+23. **Schlichter, weniger Kontrast.**
+    - Header: kein vollbreiter Bordeaux-Streifen mehr, sondern ein **schwebender, abgerundeter Balken** in Containerbreite (Creme, leicht durchscheinend, feiner Rand, kleiner Schatten, beim Scrollen etwas stärker). Logo 44 px.
+    - Buttons im Header: „Kontakt“ als Kontur, „Buchen“ in Bordeaux. Kein Orange-Button mehr, die Varianten „Akzent“ und „Kontur hell“ sind entfernt.
+    - Footer: hell wie die Seite statt Bordeaux, nur durch eine feine Linie getrennt.
+    - Hinweisleiste: Blush statt Sand. Badges „Angebot“/„Special“: Blush statt Orange. Zeitraum auf Special-Kacheln in gedämpftem Text statt Orange.
+    - Orange bleibt nur noch für Textlinks und das Logo.
+24. **Header liegt direkt auf der Seite.** Kein eigener Streifen mehr zwischen Hinweisleiste und Seitenanfang: Der Balken schwebt auf dem Hero-Bild bzw. über dem Seitenkopf. Seitenköpfe bekommen oben die Header-Höhe als Abstand, damit nichts verdeckt wird. Die Hinweisleiste bleibt ganz oben. Mobil (unter 600 px) ist der Balken flacher: 52 statt 64 px, Logo 36 px, kleinere Buttons.

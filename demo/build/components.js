@@ -327,9 +327,10 @@ const siteHeader = (site, stores, active) => {
     .join("\n      ");
 
   return `<header class="site-header js-header">
-  <div class="container site-header__inner">
+  <div class="container">
+  <div class="site-header__bar">
     <a class="site-header__logo" href="index.html" aria-label="Hand und Werk – zur Startseite">
-      <img src="assets/images/logo.png" alt="" width="56" height="56">
+      <img src="assets/images/logo.png" alt="" width="44" height="44">
       <span class="site-header__logo-text">Hand und Werk</span>
     </a>
     <nav class="main-nav" aria-label="Hauptnavigation">
@@ -338,10 +339,11 @@ const siteHeader = (site, stores, active) => {
       </ul>
     </nav>
     <div class="site-header__actions">
-      ${button({ label: "Kontakt", url: "kontakt.html", variant: "outline-light", size: "sm", attrs: active === "kontakt" ? `aria-current="page"` : "" })}
-      ${button({ label: "Buchen", url: "buchen.html", variant: "accent", size: "sm", attrs: active === "buchen" ? `aria-current="page"` : "" })}
+      ${button({ label: "Kontakt", url: "kontakt.html", variant: "outline", size: "sm", attrs: active === "kontakt" ? `aria-current="page"` : "" })}
+      ${button({ label: "Buchen", url: "buchen.html", variant: "primary", size: "sm", attrs: active === "buchen" ? `aria-current="page"` : "" })}
       <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü öffnen"><span class="burger__bars"></span></button>
     </div>
+  </div>
   </div>
 </header>
 <div class="mobile-menu" id="mobile-menu" hidden>

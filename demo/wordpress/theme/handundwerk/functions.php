@@ -70,26 +70,9 @@ function huw_editor_styles() {
 add_action( 'after_setup_theme', 'huw_editor_styles' );
 
 /**
- * Button-Stile (zusätzlich zu "Kontur" / is-style-outline aus WordPress).
- * Standard-Button = Bordeaux. "Akzent" = Orange, nur für "Buchen" im Header.
+ * Button-Stile: nur "Standard" (Bordeaux) und "Kontur" (is-style-outline) aus WordPress.
+ * Bewusst keine weiteren Farbvarianten, damit die Seite ruhig bleibt.
  */
-function huw_block_styles() {
-	register_block_style(
-		'core/button',
-		array(
-			'name'  => 'accent',
-			'label' => __( 'Akzent (Orange)', 'handundwerk' ),
-		)
-	);
-	register_block_style(
-		'core/button',
-		array(
-			'name'  => 'outline-light',
-			'label' => __( 'Kontur hell (auf Bordeaux)', 'handundwerk' ),
-		)
-	);
-}
-add_action( 'init', 'huw_block_styles' );
 
 /**
  * Eigene Kategorie für die Vorlagen in /patterns.
