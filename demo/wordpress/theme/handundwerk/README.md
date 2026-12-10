@@ -16,7 +16,7 @@ Child-Theme von **Extendable** für handundwerk-soest.de. Gehört zu Phase 2–4
 | `assets/fonts/`, `assets/images/` | **Kopie** (Schriften, Logo, Beispielbild) | nein |
 | `assets/css/wp-blocks.css` | Anpassungen an die WordPress-Blöcke (Buttons, Tabellen, Navigation …) | **ja**, nur hier |
 | `parts/header.html`, `parts/footer.html` | Header und Footer aus Blöcken | ja |
-| `patterns/*.php` | Vorlagen: Event-Kachel, Öffnungszeiten, FAQ-Liste, Abschluss-Band, Buchungsformular (RequestHub) | ja, weitere ergänzen |
+| `patterns/*.php` | Vorlagen: Event-Kachel, Specials-Liste (Abfrage-Loop), Special-Beitragsinhalt, Öffnungszeiten, FAQ-Liste, Abschluss-Band, Buchungsformular (RequestHub) | ja, weitere ergänzen |
 
 Kopien aktualisieren (läuft auch automatisch bei `node build/build.js`):
 
@@ -35,7 +35,8 @@ Dann in WordPress unter *Design → Themes* „Hand und Werk“ aktivieren. Exte
 ## Nach dem Aktivieren
 
 - [ ] Website-Logo setzen (*Design → Editor → Header* oder *Einstellungen → Allgemein → Website-Icon/Logo*)
-- [ ] Hauptmenü im Navigation-Block anlegen: Stores (Untermenü: 4 Stores + Alle Stores), Events & Specials, Gutscheine, FAQ & Ablauf
+- [ ] Hauptmenü im Navigation-Block anlegen: Stores (Untermenü: 4 Stores + Alle Stores), Events, Specials, Gutscheine, FAQ & Ablauf
+- [ ] Beitragskategorie „Specials“ anlegen (*Beiträge → Kategorien*) und in der Vorlage „Specials-Liste“ als Filter wählen
 - [ ] Social-Links im Footer: echte Instagram- und Facebook-Adressen eintragen (in der Demo noch Platzhalter)
 - [ ] Prüfen, ob Extendable eigene Header/Footer-Parts unter anderem Namen nutzt. Falls ja, in den Templates auf `header`/`footer` umstellen
 - [ ] Vorlagen einfügen (*Block hinzufügen → Vorlagen → Hand und Werk*) und mit der Demo vergleichen; Abweichungen in `wp-blocks.css` beheben

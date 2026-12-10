@@ -27,7 +27,7 @@ const icon = {
 };
 
 /* ---- Buchungsseite je Angebot ----
-   Jedes buchbare Angebot (Keramik bemalen, jedes Event/Special) hat eine eigene Seite,
+   Jedes buchbare Angebot (Keramik bemalen, jedes Event) hat eine eigene Seite,
    dort wird nur noch der Store gewählt. WordPress: Unterseiten von /buchen/, z. B. /buchen/jga/ */
 const KERAMIK = "keramik-bemalen";
 const bookingPage = (slug) => `buchen-${slug}.html`;
@@ -132,7 +132,7 @@ const storeCard = (store) =>
 /* ---- Event Card ----
    Filter-Klassen: js-filter-item + filter-<store> + filter-<kategorie> (WordPress: "Zusätzliche CSS-Klasse") */
 const eventBadge = (event) =>
-  `<p class="event-card__badge chip ${event.category === "special" ? "chip--accent" : "chip--sand"}">${esc(event.categoryLabel)}</p>`;
+  `<p class="event-card__badge chip ${event.category === "angebot" ? "chip--accent" : "chip--sand"}">${esc(event.categoryLabel)}</p>`;
 
 const eventCard = (event, stores = []) => {
   const storeNames = event.stores.map((slug) => stores.find((s) => s.slug === slug)?.city).filter(Boolean);
@@ -187,6 +187,35 @@ const eventCardCompact = (event, { href = `event-${event.slug}.html` } = {}) =>
     </div>
   </div>
 </article>`;
+
+/* ---- Special Card: kurzfristige Aktion, nur Kachel (keine Detailseite) ----
+   Bild, Label, Titel, Zeitraum + Store, Kurztext, Preis, Button "Buchen" direkt zu RequestHub.
+   WordPress: Beitrag in Kategorie "Specials", ausgegeben über einen Abfrage-Loop (siehe WORDPRESS-NOTES). */
+const specialCard = (special, stores = []) => {
+  const cities = special.stores.map((slug) => stores.find((s) => s.slug === slug)?.city).filter(Boolean).join(", ");
+  const cta = special.bookingUrl
+    ? button({ label: "Buchen", url: special.bookingUrl, variant: "primary", size: "sm", attrs: `aria-label="${esc(special.title)} buchen" target="_blank" rel="noopener"` })
+    : button({ label: "Anfragen", url: "kontakt.html", variant: "outline", size: "sm", attrs: `aria-label="${esc(special.title)} anfragen"` });
+  return `<article class="event-card special-card">
+  <figure class="event-card__media"><img src="${special.image}" alt="${esc(special.imageAlt)}" loading="lazy" width="1024" height="683"></figure>
+  ${special.label ? `<p class="event-card__badge chip chip--accent">${esc(special.label)}</p>` : ""}
+  <div class="event-card__body">
+    <h3 class="event-card__title">${esc(special.title)}</h3>
+    <p class="special-card__meta">${esc(special.period)}${cities ? ` · ${esc(cities)}` : ""}</p>
+    <p class="event-card__text">${esc(special.teaser)}</p>
+    <div class="event-card__footer">
+      <p class="event-card__price">${esc(special.price)}</p>
+      ${cta}
+    </div>
+  </div>
+</article>`;
+};
+
+/* ---- Specials-Raster mit Leerhinweis ---- */
+const specialGrid = (specials, stores, opts = {}) =>
+  specials.length
+    ? cardGrid(specials.map((sp) => specialCard(sp, stores)), 3, opts)
+    : `<p class="empty-state">Gerade laufen keine Specials. Schau bald wieder vorbei oder folg uns auf Instagram, dann verpasst du keins.</p>`;
 
 /* ---- Kartenraster: Gruppe (Raster-Layout) mit Karten als direkten Kindern ---- */
 const cardGrid = (cards, cols = 3, { swipe = false, cls = "" } = {}) =>
@@ -510,6 +539,6 @@ module.exports = {
   detailHero, factList, infoCard, checkList, ctaBand, notice, field, cf7Field, cf7Acceptance, cf7Submit, storeFilter, filterBar, filterEmpty,
   cardGrid, faqList, statList,
   esc, icon, button, section, sectionHeader, pageHero, breadcrumb, placeholderImg, storeImage,
-  openingHours, addressLine, storeCard, storeCardCompact, eventCard, eventCardCompact, bento, faqItem, steps,
+  openingHours, addressLine, storeCard, storeCardCompact, eventCard, eventCardCompact, specialCard, specialGrid, bento, faqItem, steps,
   announcementBar, siteHeader, siteFooter, layout
 };

@@ -91,3 +91,16 @@
 .site-footer__brand > .wp-block-site-logo { grid-row: span 3; margin: 0; }
 .site-footer__brand > .wp-block-site-logo img { width: 72px; height: 72px; }
 .site-footer .wp-block-social-links { gap: var(--space-2); }
+
+/* --------------------------------------------------------------------------
+   Specials: Abfrage-Loop (Vorlage "Specials-Liste")
+   Der Beitragsvorlagen-Block erzeugt ul > li, die Kachel sitzt im li.
+   Der Beitragsinhalt (Zeitraum, Text, Preis, Button) steht in .wp-block-post-content.
+   -------------------------------------------------------------------------- */
+.wp-block-post-template.card-grid { list-style: none; margin: 0; padding: 0; }
+.wp-block-post-template.card-grid > li { display: flex; margin: 0; }
+.wp-block-post-template.card-grid > li > .special-card { flex: 1; }
+.special-card .wp-block-post-featured-image { margin: 0; }
+.special-card .wp-block-post-featured-image img { width: 100%; height: 100%; object-fit: cover; }
+.special-card .wp-block-post-content { display: flex; flex-direction: column; flex: 1; gap: var(--space-3); }
+.special-card .wp-block-post-content > * { margin: 0; }

@@ -469,6 +469,8 @@ p.chip { display: flex; width: fit-content; margin: 0; }
 .event-card--compact .event-card__media { aspect-ratio: 16 / 9; }
 .event-card--compact .event-card__body { gap: var(--space-2); padding: var(--space-4) var(--space-5) var(--space-5); }
 .event-card--compact .event-card__footer { border-top: 0; padding-top: var(--space-2); }
+/* Special Card: kurzfristige Aktion ohne Detailseite (Zeitraum + Store unter dem Titel) */
+.special-card__meta { margin: 0; font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-orange-strong); }
 
 /* --------------------------------------------------------------------------
    Bento  (.bento) – mehrere Einstiege in einem Raster

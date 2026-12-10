@@ -15,9 +15,14 @@
       "dropdown": "stores"
     },
     {
-      "label": "Events & Specials",
+      "label": "Events",
       "url": "events.html",
       "key": "events"
+    },
+    {
+      "label": "Specials",
+      "url": "specials.html",
+      "key": "specials"
     },
     {
       "label": "Gutscheine",
@@ -38,6 +43,10 @@
     {
       "label": "Events",
       "url": "events.html"
+    },
+    {
+      "label": "Specials",
+      "url": "specials.html"
     },
     {
       "label": "Gutscheine",

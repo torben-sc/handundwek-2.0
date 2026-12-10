@@ -1,7 +1,9 @@
 /* Buchung – eine Übersicht plus EINE Seite je buchbarem Angebot.
      buchen.html                  → Übersicht: alle Angebote als Kacheln
      buchen-keramik-bemalen.html  → Keramik bemalen
-     buchen-<event>.html          → Event/Special
+     buchen-<event>.html          → Event
+   Specials (kurzfristig) haben keine eigene Buchungsseite: ihre Kacheln stehen unten
+   auf der Übersicht und führen direkt zum RequestHub-Formular.
    Auf der Angebotsseite steht direkt das RequestHub-Formular mit den Services dieses
    Angebots aus allen Stores (…/buchen?sv=<ID Soest>&sv=<ID Bad Sassendorf>).
    Den Store wählt man im Formular selbst.
@@ -10,7 +12,7 @@
    Formular = Custom-HTML-Block (Vorlage "Buchungsformular") mit dem iframe. */
 const c = require("../components");
 
-module.exports = ({ site, stores, events }) => {
+module.exports = ({ site, stores, events, specials }) => {
   const base = site.booking.baseUrl;
   const storeBySlug = Object.fromEntries(stores.map((s) => [s.slug, s]));
   const soest = storeBySlug.soest;
@@ -53,8 +55,16 @@ module.exports = ({ site, stores, events }) => {
           label: "booking-offers",
           content: `${c.sectionHeader({ title: "Unsere Angebote", id: "booking-offers" })}
     ${c.cardGrid(offers.map((o) => c.eventCardCompact(o, { href: c.bookingPage(o.slug) })), 3)}`
-        })
-      ].join("\n")
+        }),
+        specials.length
+          ? c.section({
+              modifier: "alt",
+              label: "booking-specials",
+              content: `${c.sectionHeader({ eyebrow: "Nur für kurze Zeit", title: "Aktuelle Specials", id: "booking-specials", action: `<a class="link-arrow" href="specials.html">Alle Specials</a>` })}
+    ${c.specialGrid(specials, stores)}`
+            })
+          : ""
+      ].filter(Boolean).join("\n")
     })
   };
 

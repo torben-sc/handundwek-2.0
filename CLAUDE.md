@@ -7,7 +7,7 @@ Antworten und Texte auf **Deutsch** (du-Form, warm, ohne Werbesprech).
 
 - `demo/` – statischer Prototyp, **die einzige Quelle** für Design, Texte, CSS und JS.
   - Daten: `demo/data/*.json` · Bausteine: `demo/build/components.js` · Seiten: `demo/build/pages/*.js`
-  - Bauen: `cd demo && node build/build.js` (erzeugt 34 HTML-Seiten und kopiert CSS/JS/Schriften ins Theme)
+  - Bauen: `cd demo && node build/build.js` (erzeugt 33 HTML-Seiten und kopiert CSS/JS/Schriften ins Theme)
   - Erzeugte `*.html` nie von Hand ändern, immer Daten/Bausteine ändern und neu bauen.
 - `demo/wordpress/theme/handundwerk/` – Child-Theme von **Extendable** für die Live-Seite (WordPress bei IONOS).
   - `assets/css/{tokens,base,components,pages}.css` und `assets/js/main.js` sind **Kopien** (`node build/sync-theme.js`) → nie im Theme ändern.
@@ -24,8 +24,9 @@ Antworten und Texte auf **Deutsch** (du-Form, warm, ohne Werbesprech).
 
 ## Inhalte und Begriffe
 
-- Navigation: Stores ▾ · Events & Specials · Gutscheine · FAQ & Ablauf · Buttons „Kontakt“ und „Buchen“ (Akzent).
-- Buchung: `/buchen/` ist die Übersicht aller Angebote. **Jedes Angebot** (Keramik bemalen und jedes Event/Special) hat eine eigene Buchungsseite (`buchen-<slug>.html`, WordPress `/buchen/<slug>/`), mit dem RequestHub-Formular für genau dieses Angebot (`…/buchen?sv=<ID Soest>&sv=<ID Bad Sassendorf>`). Den Store wählt man im Formular, keine eigene Store-Auswahl auf der Seite. Buttons dorthin heißen immer **„Buchen“**. Service-IDs je Store: `demo/data/stores.json` (`bookingServiceId`, Keramik bemalen) und `demo/data/events.json` (`bookingServices`).
+- Navigation: Stores ▾ · Events · Specials · Gutscheine · FAQ & Ablauf · Buttons „Kontakt“ und „Buchen“ (Akzent).
+- Buchung: `/buchen/` ist die Übersicht aller Angebote. **Jedes Angebot** (Keramik bemalen und jedes Event) hat eine eigene Buchungsseite (`buchen-<slug>.html`, WordPress `/buchen/<slug>/`), mit dem RequestHub-Formular für genau dieses Angebot (`…/buchen?sv=<ID Soest>&sv=<ID Bad Sassendorf>`). Den Store wählt man im Formular, keine eigene Store-Auswahl auf der Seite. Buttons dorthin heißen immer **„Buchen“**. Service-IDs je Store: `demo/data/stores.json` (`bookingServiceId`, Keramik bemalen) und `demo/data/events.json` (`bookingServices`).
+- Events vs. Specials: **Events** (`data/events.json`, Kategorien `angebot`/`anlass`) sind dauerhaft und haben eine eigene Seite plus Buchungsseite. **Specials** (`data/specials.json`) sind kurzfristige Aktionen: nur eine Kachel mit Button „Buchen“ direkt zu RequestHub, keine eigene Seite. In WordPress = Beiträge der Kategorie „Specials“, ausgegeben per Abfrage-Loop. Startseite: Specials-Sektion (entfällt, wenn keins läuft) und Events-Sektion getrennt.
 - Gutscheine: nur der Link „Gutschein online kaufen“ → `https://handundwerk.requesthub.de/gutscheine`.
 - Kontaktformular = Contact Form 7, Vorlage `demo/wordpress/cf7-kontakt.txt`.
 - Fehlende Inhalte (Menden/Dortmund, Telefonnummern, Workshop-Preis …) nie erfinden, sondern als Platzhalter kennzeichnen.

@@ -28,8 +28,9 @@ Dann http://localhost:8080 öffnen.
 | `index.html` | Startseite |
 | `stores.html` | Übersicht der 4 Stores |
 | `store-soest.html`, `store-menden.html`, `store-dortmund.html`, `store-bad-sassendorf.html` | Store-Seiten (ein Template, Kurgäste-Special nur Bad Sassendorf) |
-| `events.html` | Events & Specials mit Filter |
-| `event-*.html` | 9 Eventseiten, z. B. `event-babyfussabdruck.html`, `event-kurgaeste-special.html` |
+| `events.html` | Events (dauerhafte Angebote und Anlässe) mit Filter |
+| `specials.html` | Specials: kurzfristige Aktionen, nur Kacheln mit direktem Buchungslink (Daten: `data/specials.json`) |
+| `event-*.html` | 8 Eventseiten, z. B. `event-babyfussabdruck.html`, `event-kurgaeste-special.html` |
 | `buchen.html` | Übersicht: alle buchbaren Angebote |
 | `buchen-keramik-bemalen.html`, `buchen-<event>.html` | Eine Buchungsseite je Angebot (10 Stück) mit dem RequestHub-Formular dieses Angebots, Store-Wahl im Formular |
 | `gutscheine.html` | Gutscheine + Stempelkarte (`#stempelkarte`) |
@@ -74,7 +75,7 @@ Mit `[…]` oder dem Etikett „folgt“ markiert. Offen sind:
 
 - Adresse, Öffnungszeiten, Fotos und Texte der Stores **Menden** und **Dortmund**
 - Telefonnummern aller Stores
-- Preis, Dauer und Termine des Weihnachtskugel-Workshops sowie die Dauer der Anlass-Events
+- Preis und Zeitraum des Weihnachtskugel-Workshops (Special) sowie die Dauer der Anlass-Events
 - RequestHub-Formular für den Babyfußabdruck und Keramik bemalen in Menden/Dortmund (gibt es noch nicht; Babyfußabdruck zeigt vorerst einen Kontakt-Link, Menden/Dortmund das allgemeine Formular)
 - Impressum und Datenschutz
 

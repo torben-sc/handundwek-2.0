@@ -1,9 +1,9 @@
 /* Startseite – index.html
-   Sektionen: Hero → Stores (kompakt) → Special Events (kompakt) → So funktioniert’s (+ FAQ-Link) → Bento (Gutscheine groß, Galerie, Stempelkarte) */
+   Sektionen: Hero → Stores (kompakt) → Specials (nur wenn welche laufen) → Events (kompakt) → So funktioniert’s (+ FAQ-Link) → Bento (Gutscheine groß, Galerie, Stempelkarte) */
 const c = require("../components");
 
-module.exports = ({ site, stores, events }) => {
-  const specials = events.filter((e) => e.category === "special" && e.featured);
+module.exports = ({ site, stores, events, specials }) => {
+  const featuredEvents = events.filter((e) => e.featured);
 
   // Hero: vollbreiter Bild-Slider (Galerie-Querformate) mit nur der Überschrift,
   // darunter Text + Buttons. Bilder für den Slider: Querformat, mind. 1600 px breit empfohlen.
@@ -40,17 +40,32 @@ module.exports = ({ site, stores, events }) => {
     ${c.cardGrid(stores.map(c.storeCardCompact), 4, { swipe: true })}`
   });
 
+  // Specials: kurzfristige Aktionen, Sektion entfällt, wenn gerade keine laufen
+  const specialsSection = specials.length
+    ? c.section({
+        id: "specials",
+        label: "specials-title",
+        content: `${c.sectionHeader({
+          eyebrow: "Specials",
+          title: "Nur für kurze Zeit",
+          id: "specials-title",
+          action: `<a class="link-arrow" href="specials.html">Alle Specials</a>`
+        })}
+    ${c.specialGrid(specials, stores, { swipe: true })}`
+      })
+    : "";
+
   const eventsSection = c.section({
-    id: "specials",
+    id: "events",
     modifier: "alt",
-    label: "specials-title",
+    label: "events-title",
     content: `${c.sectionHeader({
-      eyebrow: "Specials & Workshops",
+      eyebrow: "Events",
       title: "Besondere Momente in Keramik",
-      id: "specials-title",
+      id: "events-title",
       action: `<a class="link-arrow" href="events.html">Alle Events</a>`
     })}
-    ${c.cardGrid(specials.map(c.eventCardCompact), 3, { swipe: true })}`
+    ${c.cardGrid(featuredEvents.map(c.eventCardCompact), 3, { swipe: true })}`
   });
 
   // Ablauf als eigene Sektion, mit Link zur FAQ
@@ -87,7 +102,7 @@ module.exports = ({ site, stores, events }) => {
       title: "Keramik bemalen",
       active: "home",
       description: "Keramik selbst bemalen in Soest, Menden, Dortmund und Bad Sassendorf – ohne Vorkenntnisse, Platz kostenlos buchen.",
-      body: [hero, storesSection, eventsSection, howSection, discoverSection].join("\n")
+      body: [hero, storesSection, specialsSection, eventsSection, howSection, discoverSection].filter(Boolean).join("\n")
     })
   };
 };

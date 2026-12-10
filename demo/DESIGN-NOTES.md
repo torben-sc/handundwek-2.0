@@ -64,3 +64,9 @@
     - Das geht, weil RequestHub Services gezielt über `?sv=<ID>&sv=<ID>` laden kann. Die IDs je Store stehen in `stores.json` (Keramik bemalen) und `events.json` (`bookingServices`). Zuordnung am 10.12.2026 in RequestHub geprüft: erste ID Soest, zweite Bad Sassendorf.
     - Stores ohne Online-Buchung (Menden, Dortmund) stehen als Hinweis mit Kontakt-Link unter dem Formular. Babyfußabdruck hat noch gar keinen Service und zeigt nur den Hinweis.
     - Store-Kacheln und Storeseiten führen zur Keramik-Buchungsseite.
+22. **Events und Specials getrennt.**
+    - Navigation: „Events“ und „Specials“ statt „Events & Specials“, jeweils mit eigener Seite (`events.html`, `specials.html`).
+    - **Events** sind dauerhaft und haben eine eigene Seite plus Buchungsseite: Anlässe (Kindergeburtstag, JGA …) und feste Angebote (Babyfußabdruck, Kurgäste-Special; Filter „Besondere Angebote“, Badge „Angebot“).
+    - **Specials** sind kurzfristige Aktionen (z. B. Weihnachtskugel-Workshop) und bestehen nur aus einer Kachel: Bild, Label, Titel, Zeitraum + Store, Kurztext, Preis, Button „Buchen“ direkt zu RequestHub. Keine eigene Seite, keine Buchungsseite. Grund: Sie wechseln oft, so ist nur eine Stelle zu pflegen und es entstehen keine toten Links.
+    - Startseite: eigene Sektion „Specials – Nur für kurze Zeit“ (entfällt, wenn keins läuft) und darunter „Events – Besondere Momente in Keramik“.
+    - `buchen.html` zeigt unter den Angeboten zusätzlich die aktuellen Specials.

@@ -14,6 +14,7 @@ const ctx = {
   site: readJson("site.json"),
   stores: readJson("stores.json"),
   events: readJson("events.json"),
+  specials: readJson("specials.json"),
   faq: fs.existsSync(path.join(ROOT, "data", "faq.json")) ? readJson("faq.json") : []
 };
 

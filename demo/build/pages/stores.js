@@ -137,7 +137,7 @@ module.exports = ({ site, stores, events, faq }) => {
     const eventsSection = c.section({
       label: "store-events-title",
       content: `${c.sectionHeader({
-        eyebrow: "Events & Specials",
+        eyebrow: "Events",
         title: `Das gibt’s in ${c.esc(store.city)}`,
         id: "store-events-title",
         action: `<a class="link-arrow" href="events.html">Alle Events</a>`

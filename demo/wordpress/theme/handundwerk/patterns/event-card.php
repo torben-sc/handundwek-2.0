@@ -3,8 +3,8 @@
  * Title: Event-Kachel
  * Slug: handundwerk/event-card
  * Categories: handundwerk
- * Keywords: event, kachel, karte, special
- * Description: Kachel für ein Event oder Special (Vorlage: eventCard() in build/components.js). Ganze Kachel klickbar über den Link im Titel. Für den Filter auf /events/ die Klassen filter-<store> und filter-<special|anlass> anpassen.
+ * Keywords: event, kachel, karte, anlass, angebot
+ * Description: Kachel für ein Event (Vorlage: eventCard() in build/components.js). Ganze Kachel klickbar über den Link im Titel. Für den Filter auf /events/ die Klassen filter-<store> und filter-<angebot|anlass> anpassen. Badge: "Angebot" = chip--accent, "Anlass" = chip--sand. Kurzfristige Specials nicht hiermit, sondern als Beitrag (Vorlage Special – Beitragsinhalt).
  *
  * @package handundwerk
  */

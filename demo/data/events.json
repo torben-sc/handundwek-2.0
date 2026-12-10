@@ -2,8 +2,8 @@
   {
     "slug": "babyfussabdruck",
     "title": "Babyfußabdruck",
-    "category": "special",
-    "categoryLabel": "Special",
+    "category": "angebot",
+    "categoryLabel": "Angebot",
     "teaser": "Eine ganz besondere Erinnerung oder ein persönliches Geschenk: der Fußabdruck eures Babys auf Keramik.",
     "description": [
       "Eine ganz besondere Erinnerung für euch oder ein schönes persönliches Geschenk.",
@@ -32,41 +32,10 @@
     "dates": "Exklusive Termine nach Absprache"
   },
   {
-    "slug": "weihnachtskugel-workshop",
-    "title": "Weihnachtskugel-Workshop",
-    "category": "special",
-    "categoryLabel": "Workshop",
-    "teaser": "Gestaltet drei individuelle Weihnachtskugeln bei Punsch, Leckereien und Weihnachtsstimmung!",
-    "description": [
-      "Gestaltet drei individuelle Weihnachtskugeln bei Punsch, Leckereien und Weihnachtsstimmung!",
-      "[Platzhalter] Ausführliche Beschreibung des Workshops: Ablauf, Termine, Dauer und Teilnehmerzahl folgen vom Kunden."
-    ],
-    "image": "assets/images/img_4888.jpeg",
-    "imageAlt": "Hand gestaltet eine blau grundierte Keramikkugel",
-    "price": "[Preis folgt]",
-    "priceNote": "",
-    "duration": "[Dauer folgt]",
-    "groupSize": "[Teilnehmerzahl folgt]",
-    "includes": [
-      "drei Keramik-Weihnachtskugeln",
-      "Punsch und Leckereien",
-      "Farben, Glasur und Brennen"
-    ],
-    "stores": [
-      "soest"
-    ],
-    "bookingType": "direct",
-    "bookingServices": {
-      "soest": "1791650759247"
-    },
-    "featured": true,
-    "dates": "[Termine folgen]"
-  },
-  {
     "slug": "kurgaeste-special",
     "title": "Kurgäste-Special",
-    "category": "special",
-    "categoryLabel": "Special",
+    "category": "angebot",
+    "categoryLabel": "Angebot",
     "teaser": "Jeden Dienstag um 18 Uhr in Bad Sassendorf – mit Schnellbrand, sodass ihr eure Keramik schon am Wochenende abholen könnt.",
     "description": [
       "Jeden Dienstag um 18 Uhr kannst du bei uns in Bad Sassendorf deine eigene Keramik gestalten.",

@@ -79,7 +79,7 @@ Deshalb im Theme die Varianten als **Block-Stile** für `core/button` registrier
 | `siteFooter()` | Template-Part `footer`: Logo, Über-uns-Text, E-Mail, Social-Icons-Block, Links Impressum/Datenschutz |
 | `announcementBar()` | weiter über das vorhandene Plugin **WPFront Notification Bar** (nur Farben anpassen) oder als Gruppe oben im Header-Part |
 
-**Hauptmenü:** Stores (4 Stores + „Alle Stores“), Events & Specials, Gutscheine, FAQ & Ablauf.
+**Hauptmenü:** Stores (4 Stores + „Alle Stores“), Events, Specials, Gutscheine, FAQ & Ablauf.
 
 ---
 
@@ -94,7 +94,8 @@ Spalte „Blöcke“ zeigt, woraus der Baustein im Editor besteht. Die Klassen w
 | Abschnitt `.section` + `.section-header` | Gruppe (Tag `section`) → Gruppe `container` → Gruppe `section-header` mit Absatz `eyebrow`, Überschrift, Absatz `section-header__intro` | |
 | Kartenraster `.card-grid` | Gruppe mit Klasse `card-grid card-grid--3` (bzw. `--2`, `--4`, mobil wischbar: `card-grid--swipe`) | Karten sind direkte Kinder |
 | Store-Kachel `.store-card` | Gruppe (Tag `article`) `store-card`: Bild `store-card__media`, Absatz `store-card__badge chip chip--accent` (optional), Gruppe `store-card__body` mit Überschrift `store-card__title` (**Titel verlinkt** → ganze Karte klickbar), Absätze, Öffnungszeiten-Tabelle, Gruppe `store-card__actions` mit Button `card-action` | Kompakt: zusätzlich `store-card--compact`, Öffnungszeiten in einem **Details**-Block `store-card__hours-toggle js-today-hours` |
-| Event-Kachel `.event-card` | wie Store-Kachel: Bild `event-card__media`, Absatz `event-card__badge chip chip--accent`, Gruppe `event-card__body`, Liste `chip-list` (Stores), Gruppe `event-card__footer` mit Absatz `event-card__price` + Button | Auf `events/`: Filterklassen ergänzen, z. B. `js-filter-item filter-soest filter-bad-sassendorf filter-special` |
+| Event-Kachel `.event-card` | wie Store-Kachel: Bild `event-card__media`, Absatz `event-card__badge chip chip--accent`, Gruppe `event-card__body`, Liste `chip-list` (Stores), Gruppe `event-card__footer` mit Absatz `event-card__price` + Button | Auf `events/`: Filterklassen ergänzen, z. B. `js-filter-item filter-soest filter-bad-sassendorf filter-angebot` |
+| Special-Kachel `.special-card` | Vorlage **„Specials-Liste“**: Abfrage-Loop → Beitragsvorlage `card-grid card-grid--3` → Gruppe (Tag `article`) `event-card special-card` mit Beitragsbild `event-card__media`, Gruppe `event-card__body` mit Beitragstitel `event-card__title` (nicht verlinkt) und Beitragsinhalt | Inhalt je Beitrag aus Vorlage **„Special – Beitragsinhalt“**: Absatz `special-card__meta` (Zeitraum · Store), Absatz `event-card__text`, Gruppe `event-card__footer` mit Preis und Button „Buchen“ (RequestHub, neuer Tab). Abschnitt 7 |
 | Öffnungszeiten `.hours` | **Tabelle**-Block mit Klasse `hours js-hours` (Store-Seite: zusätzlich `hours--table`); Spalte 1 Tag, Spalte 2 Zeiten | „geschlossen“ als Text eintragen. Der heutige Tag wird automatisch markiert |
 | Faktenliste `.fact-list` | **Tabelle**-Block mit Klasse `fact-list` (Spalte 1 Bezeichnung, Spalte 2 Wert) | Kopf der Store- und Eventseiten |
 | Detailkopf `.detail-hero` | Gruppe `detail-hero` → Spalten/Gruppe `detail-hero__grid`: Gruppe `detail-hero__media` (Bild + Absatz `detail-hero__badge chip`) und Gruppe mit H1, Absatz, Faktenliste, Buttons | |
@@ -123,7 +124,7 @@ Die Datei wird unverändert übernommen. Alles hängt an Klassen:
 |---|---|---|
 | Header-Schatten | `js-header` | Header-Gruppe |
 | Hero-Slider mit Pause | `js-hero-slider`, Bilder `hero__slide` | Startseite |
-| Filter | Leiste `js-filter` (Custom HTML, Buttons mit `value`), Inhalte in `js-filter-items`, einzelne Elemente `js-filter-item filter-<wert>`, Gruppen `js-filter-group`, Leerhinweis `js-filter-empty` | Events (`special`/`anlass`), FAQ (Store-Slugs, `filter-alle` = immer sichtbar). `?store=soest` bzw. `?category=special` wählt vor |
+| Filter | Leiste `js-filter` (Custom HTML, Buttons mit `value`), Inhalte in `js-filter-items`, einzelne Elemente `js-filter-item filter-<wert>`, Gruppen `js-filter-group`, Leerhinweis `js-filter-empty` | Events (`angebot`/`anlass`), FAQ (Store-Slugs, `filter-alle` = immer sichtbar). `?store=soest` bzw. `?category=angebot` wählt vor |
 | Heute geöffnet | Tabelle `js-hours`; Details-Block `js-today-hours` (Zusammenfassung wird zu „Heute 10:00–18:00“) | Store-Kacheln, Store-Seiten |
 | Store-Vorauswahl | `select[name="store"]` | Kontaktformular, `?store=soest` |
 | Demo-Formular | `js-demo-form` | **nur Prototyp**, in WordPress ungenutzt |
@@ -137,7 +138,8 @@ Der Teil für Burger-Menü und Dropdown (`.burger`, `.js-dropdown`) gehört zum 
 Alles normale Seiten. Was pro Store bzw. Event gepflegt wird, steht im Prototyp in `data/stores.json` und `data/events.json` und dient als Checkliste:
 
 - **Store:** Name, Kurztext, Beschreibung, Foto + Alt-Text, Adresse, Google-Maps-Link, E-Mail, Telefon, Öffnungszeiten, Parken, Barrierefreiheit, Besonderheiten (Chips), RequestHub-Service (siehe Buchung).
-- **Event:** Titel, Art (Special/Anlass), Teaser, Beschreibung, Foto, Preis + Hinweis, Dauer, Gruppengröße, Termine, „Das ist inklusive“, Stores, Buchungsseite `/buchen/<slug>/` mit den RequestHub-Service-IDs je Store (Abschnitt 6).
+- **Event** (dauerhaft, eigene Seite): Titel, Art (Angebot/Anlass), Teaser, Beschreibung, Foto, Preis + Hinweis, Dauer, Gruppengröße, Termine, „Das ist inklusive“, Stores, Buchungsseite `/buchen/<slug>/` mit den RequestHub-Service-IDs je Store (Abschnitt 6).
+- **Special** (kurzfristig, nur Kachel): Beitrag in Kategorie „Specials“ mit Titel, Beitragsbild, Zeitraum + Store, zwei Sätzen Text, Preis, RequestHub-Link (Abschnitt 7).
 - **FAQ:** Details-Blöcke direkt auf der FAQ-Seite. Damit wird das Plugin Ultimate FAQ überflüssig; vorhandene Fragen einmal übertragen.
 
 ### Seitenstruktur
@@ -145,7 +147,8 @@ Alles normale Seiten. Was pro Store bzw. Event gepflegt wird, steht im Prototyp 
 ```
 /                         Startseite
 /stores/                  Übersicht, darunter /stores/soest/ … (Unterseiten)
-/events/                  Events & Specials, darunter /events/babyfussabdruck/ …
+/events/                  Events, darunter /events/babyfussabdruck/ …
+/specials/                Specials (Abfrage-Loop über Beiträge der Kategorie „Specials“)
 /buchen/                  Übersicht der buchbaren Angebote
 /buchen/keramik-bemalen/  eine Buchungsseite je Angebot (RequestHub),
 /buchen/jga/ …            Unterseiten von /buchen/, Slug = Event-Slug
@@ -159,7 +162,8 @@ Weiterleitungen von den alten Adressen (z. B. mit dem Plugin „Redirection“ o
 | alt | neu |
 |---|---|
 | `/reservierung/` | `/buchen/keramik-bemalen/` |
-| `/1644-2/`, `/events-gruppen/`, `/specials-workshops/`, `/workshops/` | `/events/` |
+| `/1644-2/`, `/events-gruppen/` | `/events/` |
+| `/specials-workshops/`, `/workshops/` | `/specials/` |
 | `/babyfussabdruecke/` | `/events/babyfussabdruck/` |
 | `/kurgaeste-special/`, `/kindergeburtstag/`, `/weihnachtsfeier/` | `/events/<slug>/` |
 | `/ablauf-preise/` | `/faq/` |
@@ -190,19 +194,32 @@ Weiterleitungen von den alten Adressen (z. B. mit dem Plugin „Redirection“ o
   | Babyparty | `1787669799651` | `1787669875212` |
   | Geburtstag | `s_demo_per_person` | `1788767083846` |
   | Gruppen & Teams | `1777352874932` | `1788767307084` |
-  | Weihnachtskugel-Workshop | `1791650759247` | – |
   | Kurgäste-Special | – | `1791552205583` |
   | Babyfußabdruck | fehlt | fehlt |
 
 - Für Menden und Dortmund fehlen die Services in RequestHub noch.
 - Für den Babyfußabdruck muss in RequestHub noch ein Service angelegt werden.
 - Gutscheine: Link direkt auf `https://handundwerk.requesthub.de/gutscheine`.
+- Specials haben **keine** Buchungsseite: Ihr Button „Buchen“ führt direkt zu `…/buchen?sv=<ID>` (Abschnitt 7). Weihnachtskugel-Workshop: `1791650759247` (Soest).
+
+---
+
+## 7. Specials (kurzfristige Aktionen)
+
+Specials wechseln oft. Damit deine Freundin sie ohne Seitenbau pflegen kann, sind sie **Beiträge** statt Seiten:
+
+- Kategorie **„Specials“** (*Beiträge → Kategorien*), einmalig anlegen.
+- **Neues Special:** *Beiträge → Erstellen*, Kategorie „Specials“, Titel, **Beitragsbild** (Querformat), als Inhalt die Vorlage **„Special – Beitragsinhalt“** einfügen und Zeitraum, Text, Preis und den RequestHub-Link am Button anpassen. Den Service vorher in RequestHub anlegen. Veröffentlichen oder für ein Datum planen.
+- **Special vorbei:** Beitrag auf *Entwurf* stellen (nicht löschen). Fürs nächste Jahr einfach wieder veröffentlichen.
+- **Ausgabe:** Vorlage **„Specials-Liste“** (Abfrage-Loop, Filter: Kategorie „Specials“) auf `/specials/`, auf der Startseite (Abschnitt „Nur für kurze Zeit“) und unten auf `/buchen/`. Läuft gerade nichts, zeigt der Loop den Leerhinweis. Auf der Startseite kann die Sektion dann auch ganz ausgeblendet werden.
+- Die Beiträge haben technisch eine eigene Adresse, sie wird aber nirgends verlinkt. In Yoast/Rank Math für die Kategorie „Specials“ *noindex* setzen, damit Google sie nicht einzeln zeigt.
+- Dauerhafte Angebote wie Kurgäste-Special und Babyfußabdruck bleiben **Events** mit eigener Seite.
 - Die iframe-Höhe ist fest (980 px, mobil 1100 px). Falls RequestHub eine automatische Höhenanpassung anbietet, diese nutzen.
 - **Complianz:** prüfen, dass das RequestHub-iframe nicht bis zur Cookie-Zustimmung blockiert wird bzw. ein klarer Hinweis erscheint.
 
 ---
 
-## 7. Kontaktformular (Contact Form 7)
+## 8. Kontaktformular (Contact Form 7)
 
 - Vorlage: [`wordpress/cf7-kontakt.txt`](wordpress/cf7-kontakt.txt). Einfach in ein neues CF7-Formular kopieren und den Shortcode auf `/kontakt/` einfügen.
 - In `wp-config.php`: `define( 'WPCF7_AUTOP', false );`, sonst fügt CF7 zusätzliche Absätze ein.
@@ -211,7 +228,7 @@ Weiterleitungen von den alten Adressen (z. B. mit dem Plugin „Redirection“ o
 
 ---
 
-## 8. Plugins
+## 9. Plugins
 
 | Plugin | Empfehlung |
 |---|---|
@@ -225,7 +242,7 @@ Weiterleitungen von den alten Adressen (z. B. mit dem Plugin „Redirection“ o
 
 ---
 
-## 9. Vorgehen
+## 10. Vorgehen
 
 1. Kopie der Seite anlegen (Staging, falls im IONOS-Tarif vorhanden, sonst lokal) und dort arbeiten.
 2. Child-Theme anlegen: `theme.json`, CSS, Script, Schriften einbinden.
@@ -236,7 +253,7 @@ Weiterleitungen von den alten Adressen (z. B. mit dem Plugin „Redirection“ o
 7. Weiterleitungen einrichten, Complianz testen, auf Handy und Desktop prüfen.
 8. Live schalten.
 
-## 10. Offene Punkte
+## 11. Offene Punkte
 
 - RequestHub-Services für Menden, Dortmund und den Babyfußabdruck.
 - Inhalte Menden und Dortmund (Adresse, Zeiten, Fotos), Telefonnummern aller Stores.

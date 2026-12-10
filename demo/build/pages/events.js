@@ -1,4 +1,5 @@
 /* Events – events.html (Übersicht mit Kategoriefilter) + event-{slug}.html (ein Template für alle Events)
+   Events = dauerhafte Angebote und Anlässe mit eigener Seite. Kurzfristige Specials: specials.js.
    WordPress: Archiv + Single-Template des Custom Post Types "Event" (siehe WORDPRESS-NOTES.md) */
 const c = require("../components");
 
@@ -11,14 +12,14 @@ module.exports = ({ site, stores, events }) => {
     html: c.layout({
       site,
       stores,
-      title: "Events & Specials",
+      title: "Events",
       active: "events",
-      description: "Specials, Workshops und Feiern bei Hand und Werk: Babyfußabdruck, Kindergeburtstag, JGA, Teamevents und mehr.",
+      description: "Feiern und besondere Angebote bei Hand und Werk: Babyfußabdruck, Kindergeburtstag, JGA, Teamevents und mehr.",
       body: [
         c.pageHero({
           crumbs: [{ label: "Events" }],
-          title: "Events &amp; Specials",
-          intro: "Ob Babyfußabdruck, Workshop oder Geburtstag: Hier findest du alle Specials und Anlässe. Gruppen ab sieben Personen buchen ihre kreative Auszeit als Event."
+          title: "Events",
+          intro: "Ob Babyfußabdruck, Kindergeburtstag oder Teamevent: Hier findest du alle Anlässe und besonderen Angebote. Gruppen ab sieben Personen buchen ihre kreative Auszeit als Event. Kurzfristige Aktionen findest du unter <a href=\"specials.html\">Specials</a>."
         }),
         c.section({
           label: "events-list-title",
@@ -26,7 +27,7 @@ module.exports = ({ site, stores, events }) => {
     ${c.filterBar(
       [
         { value: "alle", label: "Alle" },
-        { value: "special", label: "Specials & Workshops" },
+        { value: "angebot", label: "Besondere Angebote" },
         { value: "anlass", label: "Feiern & Anlässe" }
       ],
       "Nach Art filtern"
@@ -64,8 +65,8 @@ module.exports = ({ site, stores, events }) => {
     const hero = c.detailHero({
       crumbs: [{ label: "Events", url: "events.html" }, { label: e.title }],
       media: `<figure><img src="${e.image}" alt="${c.esc(e.imageAlt)}" width="1024" height="683"></figure>`,
-      badge: `<p class="detail-hero__badge chip ${e.category === "special" ? "chip--accent" : "chip--sand"}">${c.esc(e.categoryLabel)}</p>`,
-      eyebrow: e.category === "special" ? "Special" : "Feiern & Anlässe",
+      badge: `<p class="detail-hero__badge chip ${e.category === "angebot" ? "chip--accent" : "chip--sand"}">${c.esc(e.categoryLabel)}</p>`,
+      eyebrow: e.category === "angebot" ? "Besonderes Angebot" : "Feiern & Anlässe",
       title: c.esc(e.title),
       intro: c.esc(e.teaser),
       facts: [
