@@ -77,3 +77,4 @@
     - Hinweisleiste: Blush statt Sand. Badges „Angebot“/„Special“: Blush statt Orange. Zeitraum auf Special-Kacheln in gedämpftem Text statt Orange.
     - Orange bleibt nur noch für Textlinks und das Logo.
 24. **Header liegt direkt auf der Seite.** Kein eigener Streifen mehr zwischen Hinweisleiste und Seitenanfang: Der Balken schwebt auf dem Hero-Bild bzw. über dem Seitenkopf. Seitenköpfe bekommen oben die Header-Höhe als Abstand, damit nichts verdeckt wird. Die Hinweisleiste bleibt ganz oben. Mobil (unter 600 px) ist der Balken flacher: 52 statt 64 px, Logo 36 px, kleinere Buttons.
+25. **Header und Footer leicht wärmer:** Balken und Footer in Blush (`#FBEBE1`, ganz leicht orange) statt Creme. Aktiver Menüpunkt, Hover und Menü-Button in Blush-Deep, damit sie sich vom Balken abheben.
