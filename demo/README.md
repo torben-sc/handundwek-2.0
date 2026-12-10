@@ -5,7 +5,7 @@ Statischer Demo-Prototyp für die Überarbeitung von handundwerk-soest.de. Er ze
 > **Wichtig:** Das Kontaktformular ist **nur eine Layout-Demo**. Beim Absenden erscheint ein Hinweis, es wird nichts verschickt oder gespeichert.
 >
 > **Ausnahme – echte Formulare:**
-> - `buchen.html` bettet das **echte RequestHub-Buchungsformular** ein (`handundwerk.requesthub.de`). Buchungen, die dort abgeschickt werden, kommen wirklich an. Beim Vorführen bitte nicht absenden.
+> - Die Buchungsseiten (`buchen-*.html`) betten das **echte RequestHub-Buchungsformular** ein (`handundwerk.requesthub.de`). Buchungen, die dort abgeschickt werden, kommen wirklich an. Beim Vorführen bitte nicht absenden.
 > - „Gutschein online kaufen“ führt zum echten Gutschein-Formular.
 
 ## Ansehen
@@ -30,7 +30,8 @@ Dann http://localhost:8080 öffnen.
 | `store-soest.html`, `store-menden.html`, `store-dortmund.html`, `store-bad-sassendorf.html` | Store-Seiten (ein Template, Kurgäste-Special nur Bad Sassendorf) |
 | `events.html` | Events & Specials mit Filter |
 | `event-*.html` | 9 Eventseiten, z. B. `event-babyfussabdruck.html`, `event-kurgaeste-special.html` |
-| `buchen.html` | Eine Buchungsseite für alles: Keramik bemalen (`buchen.html`, `?store=soest`) und jedes Event (`?event=jga`) |
+| `buchen.html` | Übersicht: alle buchbaren Angebote |
+| `buchen-keramik-bemalen.html`, `buchen-<event>.html` | Eine Buchungsseite je Angebot (10 Stück) mit dem RequestHub-Formular dieses Angebots, Store-Wahl im Formular |
 | `gutscheine.html` | Gutscheine + Stempelkarte (`#stempelkarte`) |
 | `faq.html` | Ablauf, Preise, FAQ mit Storefilter (`?store=menden`) |
 | `galerie.html` | Bildergalerie |
@@ -77,4 +78,4 @@ Mit `[…]` oder dem Etikett „folgt“ markiert. Offen sind:
 - RequestHub-Formular für den Babyfußabdruck und Keramik bemalen in Menden/Dortmund (gibt es noch nicht; Babyfußabdruck zeigt vorerst einen Kontakt-Link, Menden/Dortmund das allgemeine Formular)
 - Impressum und Datenschutz
 
-Weitere Dokumente: [DESIGN-NOTES.md](DESIGN-NOTES.md) (Designentscheidungen), [WORDPRESS-NOTES.md](WORDPRESS-NOTES.md) (Umsetzung in WordPress) und [wordpress/cf7-kontakt.txt](wordpress/cf7-kontakt.txt) (Vorlage für das Kontaktformular in Contact Form 7).
+Weitere Dokumente: [UMSETZUNGSPLAN.md](UMSETZUNGSPLAN.md) (Ablauf der Übertragung nach WordPress), [DESIGN-NOTES.md](DESIGN-NOTES.md) (Designentscheidungen), [WORDPRESS-NOTES.md](WORDPRESS-NOTES.md) (Umsetzung in WordPress) und [wordpress/cf7-kontakt.txt](wordpress/cf7-kontakt.txt) (Vorlage für das Kontaktformular in Contact Form 7). Das WordPress-Child-Theme liegt in [wordpress/theme/handundwerk/](wordpress/theme/handundwerk/README.md).

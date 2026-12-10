@@ -26,6 +26,12 @@ const icon = {
   facebook: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.6v3.6h2.7V22H14v-9.9h2.8l.4-3.6H14z"/></svg>`
 };
 
+/* ---- Buchungsseite je Angebot ----
+   Jedes buchbare Angebot (Keramik bemalen, jedes Event/Special) hat eine eigene Seite,
+   dort wird nur noch der Store gewählt. WordPress: Unterseiten von /buchen/, z. B. /buchen/jga/ */
+const KERAMIK = "keramik-bemalen";
+const bookingPage = (slug) => `buchen-${slug}.html`;
+
 /* ---- Button ---- */
 // className: zusätzliche Klasse, z. B. "card-action" für Buttons über klickbaren Karten
 const button = ({ label, url = "#", variant = "primary", size = "", attrs = "", iconLeft = "", className = "" }) =>
@@ -118,7 +124,7 @@ const storeCard = (store) =>
     </div>
     <div class="store-card__actions">
       <p class="store-card__cta link-arrow" aria-hidden="true">Zum Store</p>
-      ${button({ label: "Buchen", url: `buchen.html?store=${store.slug}`, variant: "primary", size: "sm", className: "card-action", attrs: `aria-label="${esc(store.name)} buchen"` })}
+      ${button({ label: "Buchen", url: bookingPage(KERAMIK), variant: "primary", size: "sm", className: "card-action", attrs: `aria-label="${esc(store.name)} buchen"` })}
     </div>
   </div>
 </article>`;
@@ -140,7 +146,7 @@ const eventCard = (event, stores = []) => {
     <ul class="chip-list" aria-label="Stores">${storeNames.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>
     <div class="event-card__footer">
       <p class="event-card__price">${esc(event.price)}</p>
-      ${button({ label: "Buchen", url: `buchen.html?event=${event.slug}`, variant: "primary", size: "sm", className: "card-action", attrs: `aria-label="${esc(event.title)} buchen"` })}
+      ${button({ label: "Buchen", url: bookingPage(event.slug), variant: "primary", size: "sm", className: "card-action", attrs: `aria-label="${esc(event.title)} buchen"` })}
     </div>
   </div>
 </article>`;
@@ -163,21 +169,21 @@ const storeCardCompact = (store) =>
     </details>
     <div class="store-card__actions store-card__actions--split">
       ${button({ label: "Mehr Infos", url: `store-${store.slug}.html`, variant: "outline", size: "sm", className: "card-action", attrs: `aria-label="Mehr Infos zu ${esc(store.name)}"` })}
-      ${button({ label: "Buchen", url: `buchen.html?store=${store.slug}`, variant: "primary", size: "sm", className: "card-action", attrs: `aria-label="${esc(store.name)} buchen"` })}
+      ${button({ label: "Buchen", url: bookingPage(KERAMIK), variant: "primary", size: "sm", className: "card-action", attrs: `aria-label="${esc(store.name)} buchen"` })}
     </div>
   </div>
 </article>`;
 
 /* ---- Event Card – kompakt (Startseite): Breitbild, Titel, Preis, Button ---- */
-const eventCardCompact = (event) =>
+const eventCardCompact = (event, { href = `event-${event.slug}.html` } = {}) =>
   `<article class="event-card event-card--compact">
   <figure class="event-card__media"><img src="${event.image}" alt="${esc(event.imageAlt)}" loading="lazy" width="1024" height="683"></figure>
-  ${eventBadge(event)}
+  ${event.categoryLabel ? eventBadge(event) : ""}
   <div class="event-card__body">
-    <h3 class="event-card__title"><a href="event-${event.slug}.html">${esc(event.title)}</a></h3>
+    <h3 class="event-card__title"><a href="${href}">${esc(event.title)}</a></h3>
     <div class="event-card__footer">
       <p class="event-card__price">${esc(event.price)}</p>
-      ${button({ label: "Buchen", url: `buchen.html?event=${event.slug}`, variant: "primary", size: "sm", className: "card-action", attrs: `aria-label="${esc(event.title)} buchen"` })}
+      ${button({ label: "Buchen", url: bookingPage(event.slug), variant: "primary", size: "sm", className: "card-action", attrs: `aria-label="${esc(event.title)} buchen"` })}
     </div>
   </div>
 </article>`;
@@ -499,6 +505,8 @@ const storeFilter = (stores, label = "Nach Store filtern") =>
 const filterEmpty = (text) => `<p class="empty-state js-filter-empty">${text}</p>`;
 
 module.exports = {
+  KERAMIK,
+  bookingPage,
   detailHero, factList, infoCard, checkList, ctaBand, notice, field, cf7Field, cf7Acceptance, cf7Submit, storeFilter, filterBar, filterEmpty,
   cardGrid, faqList, statList,
   esc, icon, button, section, sectionHeader, pageHero, breadcrumb, placeholderImg, storeImage,

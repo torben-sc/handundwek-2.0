@@ -868,11 +868,7 @@ select.field__input {
    Buchungsformular eingebettet  (.booking-embed) – RequestHub per iframe
    -------------------------------------------------------------------------- */
 .booking { max-width: 880px; display: grid; gap: var(--space-5); }
-.booking__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4); }
-.booking__title { font-family: var(--font-heading); font-size: var(--fs-xl); margin: var(--space-1) 0 0; }
-.booking__head .field { min-width: 240px; }
-.booking__head .eyebrow { margin-bottom: 0; }
-.booking-embed[hidden] { display: none; }
+.booking__note { margin: 0; color: var(--color-text-muted); }
 .booking-embed__frame { display: block; width: 100%; height: 980px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-white); }
 .booking-embed__fallback { margin-top: var(--space-3); font-size: var(--fs-sm); color: var(--color-text-muted); }
 .booking-embed--missing { padding: var(--space-6); border: 1px dashed var(--color-border); border-radius: var(--radius-md); }

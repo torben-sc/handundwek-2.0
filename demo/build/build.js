@@ -30,4 +30,7 @@ for (const file of pageModules) {
     console.log("  ✓", page.file);
   }
 }
-console.log(`\n${count} Seiten erzeugt.`);
+console.log(`\n${count} Seiten erzeugt.\n`);
+
+// CSS, Script und Schriften ins WordPress-Child-Theme übernehmen
+require("./sync-theme.js");

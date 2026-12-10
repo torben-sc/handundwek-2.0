@@ -59,7 +59,7 @@ module.exports = ({ site, stores, events }) => {
   const detail = (e) => {
     const eventStores = e.stores.map(storeBySlug).filter(Boolean);
     const related = events.filter((x) => x.slug !== e.slug && x.category === e.category).slice(0, 3);
-    const bookUrl = `buchen.html?event=${e.slug}`;
+    const bookUrl = c.bookingPage(e.slug);
 
     const hero = c.detailHero({
       crumbs: [{ label: "Events", url: "events.html" }, { label: e.title }],

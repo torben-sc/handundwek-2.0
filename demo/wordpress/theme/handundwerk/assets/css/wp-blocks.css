@@ -1,0 +1,93 @@
+/* ==========================================================================
+   WordPress-Anpassungen – nur im Theme, nicht im Prototyp.
+   Bringt die Ausgabe der Standardblöcke mit dem CSS aus dem Prototyp zusammen.
+   Diese Datei wird von build/sync-theme.js NICHT überschrieben.
+
+   STAND: Grundgerüst, noch nicht in WordPress getestet. Beim Bau der Vorlagen
+   (Phase 4 im UMSETZUNGSPLAN) hier ergänzen, was abweicht.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Buttons: Klasse sitzt am Container .wp-block-button, gestylt wird der Link.
+   Standard = Bordeaux (theme.json). Stile: Kontur, Akzent, Kontur hell.
+   Größen: Zusatzklasse btn--sm / btn--lg am Button-Block.
+   -------------------------------------------------------------------------- */
+.wp-block-button__link {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: 44px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease), border-color var(--duration) var(--ease);
+}
+.wp-block-button.is-style-outline > .wp-block-button__link {
+  padding: 10px var(--space-5);
+  background: transparent; border: 1px solid rgba(88, 42, 47, 0.35); color: var(--color-bordeaux);
+}
+.wp-block-button.is-style-outline > .wp-block-button__link:hover { background: var(--color-blush); border-color: var(--color-bordeaux); }
+.wp-block-button.is-style-accent > .wp-block-button__link { background: var(--color-orange-strong); color: var(--color-white); }
+.wp-block-button.is-style-accent > .wp-block-button__link:hover { background: var(--color-orange-hover); }
+.wp-block-button.is-style-outline-light > .wp-block-button__link { background: transparent; border-color: rgba(255, 250, 245, 0.45); color: var(--color-white); }
+.wp-block-button.is-style-outline-light > .wp-block-button__link:hover { background: rgba(255, 250, 245, 0.12); border-color: var(--color-white); }
+.wp-block-button.btn--sm > .wp-block-button__link { min-height: 36px; padding: 6px var(--space-4); font-size: var(--fs-sm); }
+.wp-block-button.btn--lg > .wp-block-button__link { min-height: 48px; padding: var(--space-3) var(--space-6); }
+/* Button über klickbarer Karte */
+.wp-block-buttons:has(.card-action) { position: relative; z-index: 2; }
+
+/* --------------------------------------------------------------------------
+   Bilder in Kacheln: Bild-Block füllt den Rahmen
+   -------------------------------------------------------------------------- */
+.wp-block-image:is(.store-card__media, .event-card__media, .hero__slide, .bento__image, .teaser__media, .highlight__image, .steps__media) { margin: 0; }
+.wp-block-image:is(.store-card__media, .event-card__media, .hero__slide, .bento__image) img { width: 100%; height: 100%; object-fit: cover; }
+.detail-hero__media > .wp-block-image { height: 100%; margin: 0; }
+.detail-hero__media > .wp-block-image img { width: 100%; height: 100%; object-fit: cover; }
+
+/* --------------------------------------------------------------------------
+   Tabellen-Block: Öffnungszeiten und Faktenliste ohne Standard-Rahmen
+   -------------------------------------------------------------------------- */
+.wp-block-table:is(.hours, .fact-list) { margin: 0; }
+.wp-block-table:is(.hours, .fact-list) table { table-layout: auto; }
+.wp-block-table:is(.hours, .fact-list) :is(td, th) { border: 0; }
+.wp-block-table.hours td { padding: 1px 0; }
+.wp-block-table.hours td:first-child { padding-right: var(--space-3); }
+.wp-block-table.hours--table td { padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); }
+.wp-block-table.fact-list table { border-top: 1px solid var(--color-border); }
+.wp-block-table.fact-list td { padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); }
+.wp-block-table.fact-list td:first-child { padding-right: var(--space-4); }
+
+/* --------------------------------------------------------------------------
+   Details-Block (FAQ): Standard-Abstände von WordPress zurücksetzen
+   -------------------------------------------------------------------------- */
+.wp-block-details.faq-item { margin: 0; }
+.wp-block-details.faq-item > summary { margin: 0; }
+
+/* --------------------------------------------------------------------------
+   Gruppen mit eigenem Raster: WordPress-Abstand zwischen Kindern abschalten,
+   das Raster bringt eigene Abstände mit
+   -------------------------------------------------------------------------- */
+:is(.card-grid, .info-grid, .stat-list, .steps, .bento, .faq-list, .gallery-grid) > * { margin-block-start: 0; }
+
+/* --------------------------------------------------------------------------
+   Header: Navigation-Block auf Bordeaux
+   -------------------------------------------------------------------------- */
+.site-header .wp-block-navigation { color: var(--color-on-dark); font-weight: var(--fw-medium); }
+.site-header .wp-block-navigation-item__content { padding: var(--space-2) var(--space-3); border-radius: var(--radius-pill); }
+.site-header .wp-block-navigation-item__content:hover,
+.site-header .current-menu-item > .wp-block-navigation-item__content { background: rgba(255, 250, 245, 0.14); }
+.site-header .wp-block-navigation__submenu-container { color: var(--color-bordeaux); background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.site-header .wp-block-navigation__responsive-container.is-menu-open { background: var(--color-cream); color: var(--color-bordeaux); }
+.site-header .wp-block-site-logo img { width: 56px; height: 56px; }
+
+/* Navigation-Block: Desktop-Menü erst ab 1100 px, darunter Menü-Button (WordPress schaltet sonst erst bei 600 px um) */
+.site-header .wp-block-navigation.main-nav { display: flex; }   /* demo-CSS blendet .main-nav mobil aus */
+@media (min-width: 600px) and (max-width: 1099px) {
+  .site-header .wp-block-navigation__responsive-container-open:not(.always-shown) { display: flex; }
+  .site-header .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) { display: none; }
+}
+@media (max-width: 1099px) {
+  .site-header__actions .is-style-outline-light { display: none; }
+}
+
+/* Footer: Logo (Website-Logo-Block) */
+.site-footer__brand > .wp-block-site-logo { grid-row: span 3; margin: 0; }
+.site-footer__brand > .wp-block-site-logo img { width: 72px; height: 72px; }
+.site-footer .wp-block-social-links { gap: var(--space-2); }

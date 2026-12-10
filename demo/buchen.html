@@ -8,10 +8,10 @@
   <meta name="description" content="Keramik bemalen, Events und Specials bei Hand und Werk direkt online buchen.">
   <link rel="icon" href="assets/images/logo.png">
   <link rel="preload" href="assets/fonts/karla.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/tokens.css?v=mxgi3ax1">
-  <link rel="stylesheet" href="css/base.css?v=mxgi3ax1">
-  <link rel="stylesheet" href="css/components.css?v=mxgi3ax1">
-  <link rel="stylesheet" href="css/pages.css?v=mxgi3ax1">
+  <link rel="stylesheet" href="css/tokens.css?v=mxhr28cq">
+  <link rel="stylesheet" href="css/base.css?v=mxhr28cq">
+  <link rel="stylesheet" href="css/components.css?v=mxhr28cq">
+  <link rel="stylesheet" href="css/pages.css?v=mxhr28cq">
 </head>
 <body>
 <!-- Generiert aus build/ – nicht direkt bearbeiten, sondern "node build/build.js" ausführen -->
@@ -97,33 +97,131 @@
   </ol></nav>
     
     <h1 class="page-hero__title">Buchen</h1>
-    <p class="page-hero__intro">Wähle Store und Termin und sichere dir deinen Platz. Die Buchung zum Keramikbemalen ist kostenlos, du zahlst nur die Keramik.</p>
+    <p class="page-hero__intro">Was möchtest du buchen? Wähl dein Angebot, Store und Termin suchst du dann direkt im Formular aus.</p>
   </div>
 </section>
-<section class="section" aria-labelledby="booking-title">
+<section class="section" aria-labelledby="booking-offers">
   <div class="container">
-<div class="booking">
-      <div class="booking__head">
-        <div>
-          <p class="eyebrow">Du buchst</p>
-          <h2 class="booking__title js-booking-title" id="booking-title">Keramik bemalen</h2>
-        </div>
-        <div class="field">
-    <label class="field__label" for="f-offer-1">Angebot wechseln</label>
-    <select class="field__input js-booking-offer" id="f-offer-1" name="offer">
-      <option value="">Keramik bemalen</option><option value="babyfussabdruck">Babyfußabdruck</option><option value="weihnachtskugel-workshop">Weihnachtskugel-Workshop</option><option value="kurgaeste-special">Kurgäste-Special</option><option value="kindergeburtstag">Kindergeburtstag</option><option value="jga">JGA</option><option value="weihnachtsfeier">Weihnachtsfeier</option><option value="babyparty">Babyparty</option><option value="geburtstag">Geburtstag</option><option value="gruppen-teams">Gruppen &amp; Teams</option>
-    </select>
-  </div>
-      </div>
-      <div class="booking-embed js-booking-embed">
-        <iframe class="booking-embed__frame js-booking-frame" src="https://handundwerk.requesthub.de/buchen?sv=s_neuer_service_7676&amp;sv=s_demo_group" title="Buchungsformular Hand und Werk"></iframe>
-        <p class="booking-embed__fallback">Formular wird nicht angezeigt? <a href="https://handundwerk.requesthub.de/buchen?sv=s_neuer_service_7676&amp;sv=s_demo_group" target="_blank" rel="noopener" class="js-booking-link">In neuem Tab öffnen</a></p>
-      </div>
-      <div class="booking-embed booking-embed--missing js-booking-missing" hidden>
-        <p>Für dieses Angebot wird das Buchungsformular noch angelegt. Bis dahin vereinbaren wir Termine persönlich: <a href="kontakt.html">Kontakt aufnehmen</a></p>
-      </div>
+<header class="section-header">
+    <div class="section-header__text">
+      
+      <h2 class="section-header__title" id="booking-offers">Unsere Angebote</h2>
+      
     </div>
-    <script type="application/json" id="booking-data">{"offers":{"":{"title":"Keramik bemalen","url":"https://handundwerk.requesthub.de/buchen?sv=s_neuer_service_7676&sv=s_demo_group"},"babyfussabdruck":{"title":"Babyfußabdruck","url":""},"weihnachtskugel-workshop":{"title":"Weihnachtskugel-Workshop","url":"https://handundwerk.requesthub.de/buchen?sv=1791650759247"},"kurgaeste-special":{"title":"Kurgäste-Special","url":"https://handundwerk.requesthub.de/buchen?sv=1791552205583"},"kindergeburtstag":{"title":"Kindergeburtstag","url":"https://handundwerk.requesthub.de/buchen?sv=s_kindergeburtstag_soest_40598c2,s_kindergeburtstag_soest_640866c&ps=s_kindergeburtstag_soest_40598c2"},"jga":{"title":"JGA","url":"https://handundwerk.requesthub.de/buchen?sv=1786987456779&sv=1788766079057"},"weihnachtsfeier":{"title":"Weihnachtsfeier","url":"https://handundwerk.requesthub.de/buchen?sv=1786689254382&sv=1786978092069"},"babyparty":{"title":"Babyparty","url":"https://handundwerk.requesthub.de/buchen?sv=1787669799651&sv=1787669875212"},"geburtstag":{"title":"Geburtstag","url":"https://handundwerk.requesthub.de/buchen?sv=s_demo_per_person&sv=1788767083846"},"gruppen-teams":{"title":"Gruppen & Teams","url":"https://handundwerk.requesthub.de/buchen?sv=1777352874932&sv=1788767307084"}},"stores":{"soest":"https://handundwerk.requesthub.de/buchen?sv=s_neuer_service_7676","bad-sassendorf":"https://handundwerk.requesthub.de/buchen?sv=s_demo_group"},"storeNames":{"soest":"Soest","menden":"Menden","dortmund":"Dortmund","bad-sassendorf":"Bad Sassendorf"}}</script>
+    
+  </header>
+    <div class="card-grid card-grid--3">
+    <article class="event-card event-card--compact">
+  <figure class="event-card__media"><img src="assets/images/studio-soest.jpg" alt="Der Store Soest in der Salzgasse von außen" loading="lazy" width="1024" height="683"></figure>
+  
+  <div class="event-card__body">
+    <h3 class="event-card__title"><a href="buchen-keramik-bemalen.html">Keramik bemalen</a></h3>
+    <div class="event-card__footer">
+      <p class="event-card__price">Platz kostenlos</p>
+      <a class="btn btn--primary btn--sm card-action" href="buchen-keramik-bemalen.html" aria-label="Keramik bemalen buchen">Buchen</a>
+    </div>
+  </div>
+</article>
+    <article class="event-card event-card--compact">
+  <figure class="event-card__media"><img src="assets/images/babyfuss.jpg" alt="Babyhand und -fuß in den Händen der Eltern" loading="lazy" width="1024" height="683"></figure>
+  <p class="event-card__badge chip chip--accent">Special</p>
+  <div class="event-card__body">
+    <h3 class="event-card__title"><a href="buchen-babyfussabdruck.html">Babyfußabdruck</a></h3>
+    <div class="event-card__footer">
+      <p class="event-card__price">15 € Pauschale</p>
+      <a class="btn btn--primary btn--sm card-action" href="buchen-babyfussabdruck.html" aria-label="Babyfußabdruck buchen">Buchen</a>
+    </div>
+  </div>
+</article>
+    <article class="event-card event-card--compact">
+  <figure class="event-card__media"><img src="assets/images/img_4888.jpeg" alt="Hand gestaltet eine blau grundierte Keramikkugel" loading="lazy" width="1024" height="683"></figure>
+  <p class="event-card__badge chip chip--accent">Workshop</p>
+  <div class="event-card__body">
+    <h3 class="event-card__title"><a href="buchen-weihnachtskugel-workshop.html">Weihnachtskugel-Workshop</a></h3>
+    <div class="event-card__footer">
+      <p class="event-card__price">[Preis folgt]</p>
+      <a class="btn btn--primary btn--sm card-action" href="buchen-weihnachtskugel-workshop.html" aria-label="Weihnachtskugel-Workshop buchen">Buchen</a>
+    </div>
+  </div>
+</article>
+    <article class="event-card event-card--compact">
+  <figure class="event-card__media"><img src="assets/images/kurgaeste.jpeg" alt="Hand bemalt eine rosa Tasse mit feinem Pinsel" loading="lazy" width="1024" height="683"></figure>
+  <p class="event-card__badge chip chip--accent">Special</p>
+  <div class="event-card__body">
+    <h3 class="event-card__title"><a href="buchen-kurgaeste-special.html">Kurgäste-Special</a></h3>
+    <div class="event-card__footer">
+      <p class="event-card__price">nur Keramikpreis</p>
+      <a class="btn btn--primary btn--sm card-action" href="buchen-kurgaeste-special.html" aria-label="Kurgäste-Special buchen">Buchen</a>
+    </div>
+  </div>
+</article>
+    <article class="event-card event-card--compact">
+  <figure class="event-card__media"><img src="assets/images/img_5957.jpg" alt="Kinder suchen sich Farben am Farbregal aus" loading="lazy" width="1024" height="683"></figure>
+  <p class="event-card__badge chip chip--sand">Anlass</p>
+  <div class="event-card__body">
+    <h3 class="event-card__title"><a href="buchen-kindergeburtstag.html">Kindergeburtstag</a></h3>
+    <div class="event-card__footer">
+      <p class="event-card__price">10 € pro Kind</p>
+      <a class="btn btn--primary btn--sm card-action" href="buchen-kindergeburtstag.html" aria-label="Kindergeburtstag buchen">Buchen</a>
+    </div>
+  </div>
+</article>
+    <article class="event-card event-card--compact">
+  <figure class="event-card__media"><img src="assets/images/img_4618.jpeg" alt="Gast bemalt eine Schale in Rosa" loading="lazy" width="1024" height="683"></figure>
+  <p class="event-card__badge chip chip--sand">Anlass</p>
+  <div class="event-card__body">
+    <h3 class="event-card__title"><a href="buchen-jga.html">JGA</a></h3>
+    <div class="event-card__footer">
+      <p class="event-card__price">10 € p. P.</p>
+      <a class="btn btn--primary btn--sm card-action" href="buchen-jga.html" aria-label="JGA buchen">Buchen</a>
+    </div>
+  </div>
+</article>
+    <article class="event-card event-card--compact">
+  <figure class="event-card__media"><img src="assets/images/studio-soest.jpg" alt="Der Store Soest von außen bei Schnee" loading="lazy" width="1024" height="683"></figure>
+  <p class="event-card__badge chip chip--sand">Anlass</p>
+  <div class="event-card__body">
+    <h3 class="event-card__title"><a href="buchen-weihnachtsfeier.html">Weihnachtsfeier</a></h3>
+    <div class="event-card__footer">
+      <p class="event-card__price">10 € p. P.</p>
+      <a class="btn btn--primary btn--sm card-action" href="buchen-weihnachtsfeier.html" aria-label="Weihnachtsfeier buchen">Buchen</a>
+    </div>
+  </div>
+</article>
+    <article class="event-card event-card--compact">
+  <figure class="event-card__media"><img src="assets/images/img_4937.jpeg" alt="Schale mit rosa Punkten wird bemalt" loading="lazy" width="1024" height="683"></figure>
+  <p class="event-card__badge chip chip--sand">Anlass</p>
+  <div class="event-card__body">
+    <h3 class="event-card__title"><a href="buchen-babyparty.html">Babyparty</a></h3>
+    <div class="event-card__footer">
+      <p class="event-card__price">10 € p. P.</p>
+      <a class="btn btn--primary btn--sm card-action" href="buchen-babyparty.html" aria-label="Babyparty buchen">Buchen</a>
+    </div>
+  </div>
+</article>
+    <article class="event-card event-card--compact">
+  <figure class="event-card__media"><img src="assets/images/img_4907.jpeg" alt="Mehrere Gäste bemalen gemeinsam Keramik" loading="lazy" width="1024" height="683"></figure>
+  <p class="event-card__badge chip chip--sand">Anlass</p>
+  <div class="event-card__body">
+    <h3 class="event-card__title"><a href="buchen-geburtstag.html">Geburtstag</a></h3>
+    <div class="event-card__footer">
+      <p class="event-card__price">10 € p. P.</p>
+      <a class="btn btn--primary btn--sm card-action" href="buchen-geburtstag.html" aria-label="Geburtstag buchen">Buchen</a>
+    </div>
+  </div>
+</article>
+    <article class="event-card event-card--compact">
+  <figure class="event-card__media"><img src="assets/images/img_4717.jpeg" alt="Hände bemalen einen Becher mit feinen Linien" loading="lazy" width="1024" height="683"></figure>
+  <p class="event-card__badge chip chip--sand">Anlass</p>
+  <div class="event-card__body">
+    <h3 class="event-card__title"><a href="buchen-gruppen-teams.html">Gruppen &amp; Teams</a></h3>
+    <div class="event-card__footer">
+      <p class="event-card__price">10 € p. P.</p>
+      <a class="btn btn--primary btn--sm card-action" href="buchen-gruppen-teams.html" aria-label="Gruppen &amp; Teams buchen">Buchen</a>
+    </div>
+  </div>
+</article>
+  </div>
   </div>
 </section>
 </main>
@@ -154,6 +252,6 @@
     </div>
   </div>
 </footer>
-<script src="js/main.js?v=mxgi3ax1" defer></script>
+<script src="js/main.js?v=mxhr28cq" defer></script>
 </body>
 </html>

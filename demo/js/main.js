@@ -11,7 +11,6 @@
    - Filter                 .js-filter + .js-filter-items / .js-filter-item / .filter-<wert>
    - Öffnungszeiten heute   .js-hours (Tabelle), .js-today-hours (Details-Block)
    - Store-Vorauswahl       ?store=… in select[name="store"] (Kontaktformular)
-   - Buchungsseite          .js-booking-… (Custom-HTML-Block) + #booking-data
    - Demo-Formular          .js-demo-form (nur Prototyp, ahmt Contact Form 7 nach)
    ========================================================================== */
 (function () {
@@ -155,41 +154,6 @@
         return v === storeParam || v.endsWith("-" + storeParam);
       });
       if (match) select.value = match.value;
-    });
-  }
-
-  /* ---- Buchungsseite: RequestHub-Formular je nach ?event / ?store ---- */
-  const bookingData = $("#booking-data");
-  if (bookingData) {
-    const data = JSON.parse(bookingData.textContent);
-    const frame = $(".js-booking-frame");
-    const link = $(".js-booking-link");
-    const embed = $(".js-booking-embed");
-    const missing = $(".js-booking-missing");
-    const title = $(".js-booking-title");
-    const offerSelect = $(".js-booking-offer");
-    const show = (key, store) => {
-      const offer = data.offers[key] || data.offers[""];
-      let url = offer.url;
-      let label = offer.title;
-      if (!key && store && data.stores[store]) {
-        url = data.stores[store];
-        label = `Keramik bemalen in ${data.storeNames[store]}`;
-      }
-      title.textContent = label;
-      offerSelect.value = data.offers[key] ? key : "";
-      embed.hidden = !url;
-      missing.hidden = !!url;
-      if (url && frame.getAttribute("src") !== url) {
-        frame.src = url;
-        link.href = url;
-      }
-    };
-    show(params.get("event") || "", storeParam);
-    offerSelect.addEventListener("change", () => {
-      const key = offerSelect.value;
-      history.replaceState(null, "", key ? `?event=${key}` : location.pathname);
-      show(key, null);
     });
   }
 

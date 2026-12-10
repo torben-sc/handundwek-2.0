@@ -1,0 +1,11 @@
+/* Automatisch kopiert aus demo/ durch build/sync-theme.js – hier nicht bearbeiten. */
+/* ==========================================================================
+   Seitenspezifische Ergänzungen (so wenig wie möglich – Rest = Komponenten)
+   ========================================================================== */
+
+/* Zentrierter Button unter einer Sektion */
+.section-cta { display: flex; justify-content: center; margin-top: var(--space-7); }
+
+/* Startseite: Steps mit Foto → Zähler über das Bild legen */
+.steps__item:has(.steps__media) { padding-top: var(--space-5); }
+.steps__item:has(.steps__media)::before { position: absolute; top: calc(var(--space-5) + var(--space-3)); left: calc(var(--space-5) + var(--space-3)); margin: 0; border-color: transparent; background: var(--color-cream); box-shadow: var(--shadow-sm); }

@@ -126,7 +126,6 @@ Die Datei wird unverändert übernommen. Alles hängt an Klassen:
 | Filter | Leiste `js-filter` (Custom HTML, Buttons mit `value`), Inhalte in `js-filter-items`, einzelne Elemente `js-filter-item filter-<wert>`, Gruppen `js-filter-group`, Leerhinweis `js-filter-empty` | Events (`special`/`anlass`), FAQ (Store-Slugs, `filter-alle` = immer sichtbar). `?store=soest` bzw. `?category=special` wählt vor |
 | Heute geöffnet | Tabelle `js-hours`; Details-Block `js-today-hours` (Zusammenfassung wird zu „Heute 10:00–18:00“) | Store-Kacheln, Store-Seiten |
 | Store-Vorauswahl | `select[name="store"]` | Kontaktformular, `?store=soest` |
-| Buchungsseite | `js-booking-…` + `<script id="booking-data">` | nur `/buchen/` (Custom HTML) |
 | Demo-Formular | `js-demo-form` | **nur Prototyp**, in WordPress ungenutzt |
 
 Der Teil für Burger-Menü und Dropdown (`.burger`, `.js-dropdown`) gehört zum Demo-Header und bleibt in WordPress einfach wirkungslos.
@@ -138,7 +137,7 @@ Der Teil für Burger-Menü und Dropdown (`.burger`, `.js-dropdown`) gehört zum 
 Alles normale Seiten. Was pro Store bzw. Event gepflegt wird, steht im Prototyp in `data/stores.json` und `data/events.json` und dient als Checkliste:
 
 - **Store:** Name, Kurztext, Beschreibung, Foto + Alt-Text, Adresse, Google-Maps-Link, E-Mail, Telefon, Öffnungszeiten, Parken, Barrierefreiheit, Besonderheiten (Chips), RequestHub-Service (siehe Buchung).
-- **Event:** Titel, Art (Special/Anlass), Teaser, Beschreibung, Foto, Preis + Hinweis, Dauer, Gruppengröße, Termine, „Das ist inklusive“, Stores, RequestHub-Link.
+- **Event:** Titel, Art (Special/Anlass), Teaser, Beschreibung, Foto, Preis + Hinweis, Dauer, Gruppengröße, Termine, „Das ist inklusive“, Stores, Buchungsseite `/buchen/<slug>/` mit den RequestHub-Service-IDs je Store (Abschnitt 6).
 - **FAQ:** Details-Blöcke direkt auf der FAQ-Seite. Damit wird das Plugin Ultimate FAQ überflüssig; vorhandene Fragen einmal übertragen.
 
 ### Seitenstruktur
@@ -147,7 +146,9 @@ Alles normale Seiten. Was pro Store bzw. Event gepflegt wird, steht im Prototyp 
 /                         Startseite
 /stores/                  Übersicht, darunter /stores/soest/ … (Unterseiten)
 /events/                  Events & Specials, darunter /events/babyfussabdruck/ …
-/buchen/                  Buchungsseite (RequestHub)
+/buchen/                  Übersicht der buchbaren Angebote
+/buchen/keramik-bemalen/  eine Buchungsseite je Angebot (RequestHub),
+/buchen/jga/ …            Unterseiten von /buchen/, Slug = Event-Slug
 /gutscheine/              (#stempelkarte)
 /faq/                     Ablauf, Preise, FAQ
 /galerie/  /kontakt/  /ueber-uns/  /impressum/  /datenschutz/
@@ -157,7 +158,7 @@ Weiterleitungen von den alten Adressen (z. B. mit dem Plugin „Redirection“ o
 
 | alt | neu |
 |---|---|
-| `/reservierung/` | `/buchen/` |
+| `/reservierung/` | `/buchen/keramik-bemalen/` |
 | `/1644-2/`, `/events-gruppen/`, `/specials-workshops/`, `/workshops/` | `/events/` |
 | `/babyfussabdruecke/` | `/events/babyfussabdruck/` |
 | `/kurgaeste-special/`, `/kindergeburtstag/`, `/weihnachtsfeier/` | `/events/<slug>/` |
@@ -169,11 +170,31 @@ Weiterleitungen von den alten Adressen (z. B. mit dem Plugin „Redirection“ o
 
 ## 6. Buchung (RequestHub)
 
-- **Eine** Seite `/buchen/` für Keramik bemalen und alle Events & Specials. Alle Buttons dorthin heißen „Buchen“.
-- Inhalt der Seite: ein **Custom-HTML-Block** mit dem Markup aus `buchen.html` (Abschnitt `.booking`) inklusive `<script type="application/json" id="booking-data">`. Darin stehen alle Angebote mit ihrem RequestHub-Link und die Store-Services. Neues Event = eine Zeile in diesem JSON.
-- Links: `/buchen/` (Keramik bemalen), `/buchen/?store=soest`, `/buchen/?event=jga`.
-- Ein Custom-HTML-Block mit Script darf nur von **Administratoren** gespeichert werden.
-- RequestHub-Services „Keramik bemalen“: Soest `s_neuer_service_7676`, Bad Sassendorf `s_demo_group`. Für Menden und Dortmund fehlen sie noch.
+- **Übersicht** `/buchen/` (Header-Button „Buchen“): Kacheln aller buchbaren Angebote, aus der Vorlage Event-Kachel (kompakt). Normale Blöcke, kein Script.
+- **Eine Unterseite je Angebot**: `/buchen/keramik-bemalen/` und `/buchen/<event-slug>/` (Seiten-Eltern: „Buchen“). Aufbau wie `buchen-jga.html`:
+  1. Seitenkopf (Vorlage) mit Titel „<Angebot> buchen“ und Teaser.
+  2. Vorlage **„Buchungsformular“** (`patterns/buchungsformular.php`): Custom-HTML-Block mit dem RequestHub-iframe. In der Adresse steht je Store, in dem es das Angebot gibt, eine Service-ID, z. B. `https://handundwerk.requesthub.de/buchen?sv=1786987456779&sv=1788766079057` (JGA Soest + Bad Sassendorf). **Den Store wählt man im RequestHub-Formular selbst**, es gibt keine eigene Store-Auswahl auf der Seite und kein Script.
+  3. Darunter ein Absatz `booking__note`, wenn das Angebot in einzelnen Stores noch nicht online buchbar ist („In Menden und Dortmund kannst du … noch nicht online buchen. Schreib uns …“). Gibt es gar keinen Service (Babyfußabdruck), statt des iframes nur ein Hinweis mit Kontakt-Link.
+- Links auf die Seiten: Event-Kacheln und Eventseiten → `/buchen/<event>/`; Store-Kacheln und Storeseiten → `/buchen/keramik-bemalen/`; Kurgäste-Special → `/buchen/kurgaeste-special/`.
+- Neues Event = Buchungsseite duplizieren (*Seite → Duplizieren* bzw. Vorlage einfügen), Titel und Service-IDs in der Adresse anpassen (iframe **und** „In neuem Tab öffnen“-Link).
+- Complianz: Das iframe lädt beim Öffnen der Seite. Falls RequestHub Cookies setzt, in Complianz als Dienst eintragen bzw. blockieren lassen.
+- Ein Custom-HTML-Block darf nur von **Administratoren** gespeichert werden.
+- Service-IDs (geprüft am 10.12.2026 in RequestHub, jeweils Soest / Bad Sassendorf):
+
+  | Angebot | Soest | Bad Sassendorf |
+  |---|---|---|
+  | Keramik bemalen | `s_neuer_service_7676` | `s_demo_group` |
+  | Kindergeburtstag | `s_kindergeburtstag_soest_40598c2` | `s_kindergeburtstag_soest_640866c` |
+  | JGA | `1786987456779` | `1788766079057` |
+  | Weihnachtsfeier | `1786689254382` | `1786978092069` |
+  | Babyparty | `1787669799651` | `1787669875212` |
+  | Geburtstag | `s_demo_per_person` | `1788767083846` |
+  | Gruppen & Teams | `1777352874932` | `1788767307084` |
+  | Weihnachtskugel-Workshop | `1791650759247` | – |
+  | Kurgäste-Special | – | `1791552205583` |
+  | Babyfußabdruck | fehlt | fehlt |
+
+- Für Menden und Dortmund fehlen die Services in RequestHub noch.
 - Für den Babyfußabdruck muss in RequestHub noch ein Service angelegt werden.
 - Gutscheine: Link direkt auf `https://handundwerk.requesthub.de/gutscheine`.
 - Die iframe-Höhe ist fest (980 px, mobil 1100 px). Falls RequestHub eine automatische Höhenanpassung anbietet, diese nutzen.
@@ -211,7 +232,7 @@ Weiterleitungen von den alten Adressen (z. B. mit dem Plugin „Redirection“ o
 3. Header- und Footer-Part bauen, Hauptmenü anlegen.
 4. Vorlagen (Patterns) für die Bausteine aus Abschnitt 3 anlegen; Store- und Event-Kacheln als synchronisierte Vorlagen.
 5. Seiten aufbauen bzw. umbauen, Inhalte aus dem Prototyp übernehmen.
-6. `/buchen/` mit Custom-HTML-Block, Kontaktformular mit CF7.
+6. `/buchen/` (Übersicht) und die Buchungsseiten je Angebot, Kontaktformular mit CF7.
 7. Weiterleitungen einrichten, Complianz testen, auf Handy und Desktop prüfen.
 8. Live schalten.
 

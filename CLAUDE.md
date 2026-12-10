@@ -1,0 +1,37 @@
+# Hand und Werk – Projektregeln für Claude
+
+Website für das Keramik-Mal-Studio **Hand und Werk** (Stores: Soest, Menden, Dortmund, Bad Sassendorf).
+Antworten und Texte auf **Deutsch** (du-Form, warm, ohne Werbesprech).
+
+## Aufbau
+
+- `demo/` – statischer Prototyp, **die einzige Quelle** für Design, Texte, CSS und JS.
+  - Daten: `demo/data/*.json` · Bausteine: `demo/build/components.js` · Seiten: `demo/build/pages/*.js`
+  - Bauen: `cd demo && node build/build.js` (erzeugt 34 HTML-Seiten und kopiert CSS/JS/Schriften ins Theme)
+  - Erzeugte `*.html` nie von Hand ändern, immer Daten/Bausteine ändern und neu bauen.
+- `demo/wordpress/theme/handundwerk/` – Child-Theme von **Extendable** für die Live-Seite (WordPress bei IONOS).
+  - `assets/css/{tokens,base,components,pages}.css` und `assets/js/main.js` sind **Kopien** (`node build/sync-theme.js`) → nie im Theme ändern.
+  - Nur im Theme: `functions.php`, `theme.json`, `assets/css/wp-blocks.css`, `parts/`, `patterns/`.
+- Doku: `demo/UMSETZUNGSPLAN.md` (Reihenfolge), `demo/WORDPRESS-NOTES.md` (Bausteine → Blöcke, Klassen, Plugins, Weiterleitungen), `demo/DESIGN-NOTES.md` (Designentscheidungen).
+
+## Regeln für Markup (damit es 1:1 in WordPress-Blöcke passt)
+
+- Nur Elemente, die Standardblöcke erzeugen: Gruppe (`div`/`section`/`article`/`header`/`footer`), Überschrift, Absatz `p`, Bild `figure > img`, Liste (`li` **ohne** Klassen), Tabelle `figure > table`, Details `details > summary`, Button.
+- Script-Hooks nur über **Klassen** (`js-*`, `filter-*`), keine `data-`-Attribute. Ausnahme: Buchungsformular (Custom HTML) und Contact Form 7.
+- Klickbare Kacheln: Link im Titel, `::after` streckt ihn über die Kachel; Buttons darin mit `card-action`.
+- In WordPress sitzt eine Button-Klasse am Container `.wp-block-button`, nicht am Link. Varianten = Block-Stile (`is-style-outline`, `is-style-accent`, `is-style-outline-light`), Größen = `btn--sm`/`btn--lg`.
+- CSS: BEM, nur Tokens aus `tokens.css` (Bordeaux `#582A2F`, Blush, Sand, Creme, Orange `#C23B0C`). Keine neuen Farben.
+
+## Inhalte und Begriffe
+
+- Navigation: Stores ▾ · Events & Specials · Gutscheine · FAQ & Ablauf · Buttons „Kontakt“ und „Buchen“ (Akzent).
+- Buchung: `/buchen/` ist die Übersicht aller Angebote. **Jedes Angebot** (Keramik bemalen und jedes Event/Special) hat eine eigene Buchungsseite (`buchen-<slug>.html`, WordPress `/buchen/<slug>/`), mit dem RequestHub-Formular für genau dieses Angebot (`…/buchen?sv=<ID Soest>&sv=<ID Bad Sassendorf>`). Den Store wählt man im Formular, keine eigene Store-Auswahl auf der Seite. Buttons dorthin heißen immer **„Buchen“**. Service-IDs je Store: `demo/data/stores.json` (`bookingServiceId`, Keramik bemalen) und `demo/data/events.json` (`bookingServices`).
+- Gutscheine: nur der Link „Gutschein online kaufen“ → `https://handundwerk.requesthub.de/gutscheine`.
+- Kontaktformular = Contact Form 7, Vorlage `demo/wordpress/cf7-kontakt.txt`.
+- Fehlende Inhalte (Menden/Dortmund, Telefonnummern, Workshop-Preis …) nie erfinden, sondern als Platzhalter kennzeichnen.
+
+## Arbeitsweise
+
+- Änderungen erst in der Demo, bauen, im Browser prüfen (1440 / 1280 / 768 / 390 px, kein horizontales Scrollen), dann ins Theme.
+- WordPress zuerst nur **lokal** (WordPress Studio) ändern, nie direkt an der Live-Seite. Keine Zugangsdaten in Dateien oder Commits.
+- Commits nur auf Anfrage.

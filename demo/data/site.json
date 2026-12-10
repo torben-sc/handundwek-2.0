@@ -226,7 +226,7 @@
   },
   "booking": {
     "provider": "RequestHub",
-    "defaultUrl": "https://handundwerk.requesthub.de/buchen?sv=s_neuer_service_7676&sv=s_demo_group",
-    "baseUrl": "https://handundwerk.requesthub.de/buchen"
+    "baseUrl": "https://handundwerk.requesthub.de/buchen",
+    "note": "Service-IDs je Store: stores.json → bookingServiceId (Keramik bemalen), events.json → bookingServices"
   }
 }

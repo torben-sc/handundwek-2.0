@@ -1,0 +1,12 @@
+/*
+Theme Name: Hand und Werk
+Theme URI: https://handundwerk-soest.de
+Description: Child-Theme von Extendable für Hand und Werk. Farben, Schriften, CSS und Script stammen aus dem Prototyp (demo/), siehe WORDPRESS-NOTES.md.
+Template: extendable
+Version: 0.1.0
+Requires at least: 6.9
+Requires PHP: 8.1
+Text Domain: handundwerk
+*/
+
+/* Absichtlich leer. Das eigentliche CSS liegt in assets/css/ und wird in functions.php eingebunden. */
