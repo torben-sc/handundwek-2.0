@@ -31,8 +31,8 @@ Dann http://localhost:8080 öffnen.
 | `events.html` | Events (dauerhafte Angebote und Anlässe) mit Filter |
 | `specials.html` | Specials: kurzfristige Aktionen, nur Kacheln mit direktem Buchungslink (Daten: `data/specials.json`) |
 | `event-*.html` | 8 Eventseiten, z. B. `event-babyfussabdruck.html`, `event-kurgaeste-special.html` |
-| `buchen.html` | Übersicht: alle buchbaren Angebote |
-| `buchen-keramik-bemalen.html`, `buchen-<event>.html` | Eine Buchungsseite je Angebot (10 Stück) mit dem RequestHub-Formular dieses Angebots, Store-Wahl im Formular |
+| `buchen.html` | Übersicht: alle buchbaren Angebote, „Buchen“ öffnet das Store-Menü |
+| `buchen-<angebot>-<store>.html` | Eine Buchungsseite je Angebot und Store (15 Stück, z. B. `buchen-keramik-bemalen-soest.html`, `buchen-jga-bad-sassendorf.html`) mit dem RequestHub-Formular genau dieses Services |
 | `gutscheine.html` | Gutscheine + Stempelkarte (`#stempelkarte`) |
 | `faq.html` | Ablauf, Preise, FAQ mit Storefilter (`?store=menden`) |
 | `galerie.html` | Bildergalerie |

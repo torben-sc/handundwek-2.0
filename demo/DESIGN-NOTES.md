@@ -78,3 +78,9 @@
     - Orange bleibt nur noch für Textlinks und das Logo.
 24. **Header liegt direkt auf der Seite.** Kein eigener Streifen mehr zwischen Hinweisleiste und Seitenanfang: Der Balken schwebt auf dem Hero-Bild bzw. über dem Seitenkopf. Seitenköpfe bekommen oben die Header-Höhe als Abstand, damit nichts verdeckt wird. Die Hinweisleiste bleibt ganz oben. Mobil (unter 600 px) ist der Balken flacher: 52 statt 64 px, Logo 36 px, kleinere Buttons.
 25. **Header und Footer leicht wärmer:** Balken und Footer in Blush (`#FBEBE1`, ganz leicht orange) statt Creme. Aktiver Menüpunkt, Hover und Menü-Button in Blush-Deep, damit sie sich vom Balken abheben.
+26. **Ein Formular pro Angebot und Store** (ersetzt die Store-Wahl im Formular aus Punkt 21).
+    - Jede Buchungsseite `buchen-<angebot>-<store>.html` lädt genau einen RequestHub-Service, im Formular muss man nichts mehr auswählen.
+    - Den Store wählt man vorher: Der Header-Button „Buchen“ öffnet ein kleines Menü mit den vier Stores und führt zu Keramik bemalen im gewählten Store. Event-Kacheln, Eventseiten, Kacheln auf `buchen.html` und Specials haben dasselbe Menü mit den Stores des Angebots (Specials direkt zu RequestHub).
+    - Store-Kacheln und Storeseiten führen ohne Menü direkt zur Keramik-Seite ihres Stores.
+    - Stores ohne Online-Buchung stehen im Menü als „(auf Anfrage)“ und führen zum Kontaktformular mit vorgewähltem Store.
+    - Das Menü ist ein Details-Block (kein eigenes Script nötig), in Kacheln öffnet es nach oben, damit es nicht abgeschnitten wird.

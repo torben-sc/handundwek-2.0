@@ -18,6 +18,11 @@ const ctx = {
   faq: fs.existsSync(path.join(ROOT, "data", "faq.json")) ? readJson("faq.json") : []
 };
 
+// Store-Menü fürs Buchen: Optionen je Event/Special einmal berechnen
+const c = require("./components");
+ctx.events.forEach((e) => (e.bookingOptions = c.bookingOptions(e.slug, e.bookingServices, e.stores, ctx.stores)));
+ctx.specials.forEach((s) => (s.bookingOptions = c.bookingOptions(s.slug, s.bookingServices, s.stores, ctx.stores, { direct: true })));
+
 const pageDir = path.join(__dirname, "pages");
 const pageModules = fs.readdirSync(pageDir).filter((f) => f.endsWith(".js")).sort();
 

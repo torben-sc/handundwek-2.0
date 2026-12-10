@@ -66,7 +66,7 @@ module.exports = ({ site, stores, events, faq }) => {
         { label: "Telefon", value: phone }
       ],
       actions: [
-        c.button({ label: "Buchen", url: c.bookingPage(c.KERAMIK), variant: "primary", iconLeft: c.icon.calendar }),
+        c.button({ label: "Buchen", url: c.storeBookingUrl(store), variant: "primary", iconLeft: c.icon.calendar }),
         store.mapsUrl ? c.button({ label: "Route planen", url: store.mapsUrl, variant: "outline", attrs: `target="_blank" rel="noopener"` }) : ""
       ].join("")
     });
@@ -126,7 +126,7 @@ module.exports = ({ site, stores, events, faq }) => {
           { label: "Preis", value: `${c.esc(kurgaeste.price)} <span class="field__help">(${c.esc(kurgaeste.priceNote)})</span>` }
         ])}
         <div class="btn-group">
-          ${c.button({ label: "Buchen", url: c.bookingPage(kurgaeste.slug), variant: "primary" })}
+          ${c.button({ label: "Buchen", url: kurgaeste.bookingServices[store.slug] ? c.bookingPage(kurgaeste.slug, store.slug) : `kontakt.html?store=${store.slug}`, variant: "primary" })}
           ${c.button({ label: "Mehr erfahren", url: `event-${kurgaeste.slug}.html`, variant: "outline" })}
         </div>
       </div>
@@ -165,7 +165,7 @@ module.exports = ({ site, stores, events, faq }) => {
       content: c.ctaBand({
         title: `Keramik bemalen in ${store.city}`,
         text: "Die Buchung ist kostenlos. Du zahlst nur die Keramik, die du bemalst.",
-        actions: c.button({ label: "Buchen", url: c.bookingPage(c.KERAMIK), variant: "primary", iconLeft: c.icon.calendar })
+        actions: c.button({ label: "Buchen", url: c.storeBookingUrl(store), variant: "primary", iconLeft: c.icon.calendar })
       })
     });
 

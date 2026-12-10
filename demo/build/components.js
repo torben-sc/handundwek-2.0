@@ -26,16 +26,55 @@ const icon = {
   facebook: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.6v3.6h2.7V22H14v-9.9h2.8l.4-3.6H14z"/></svg>`
 };
 
-/* ---- Buchungsseite je Angebot ----
-   Jedes buchbare Angebot (Keramik bemalen, jedes Event) hat eine eigene Seite,
-   dort wird nur noch der Store gewählt. WordPress: Unterseiten von /buchen/, z. B. /buchen/jga/ */
+/* ---- Buchung: ein Formular PRO ANGEBOT UND STORE ----
+   buchen-<angebot>-<store>.html (WordPress: /buchen/<angebot>-<store>/) lädt das
+   RequestHub-Formular genau eines Services (…/buchen?sv=<ID>).
+   Buttons "Buchen" für Events/Specials und im Header öffnen ein Store-Menü (bookingMenu),
+   Store-Buttons führen direkt zur Keramik-Seite des Stores.
+   Stores ohne Service-ID → Kontaktformular mit vorgewähltem Store ("auf Anfrage"). */
 const KERAMIK = "keramik-bemalen";
-const bookingPage = (slug) => `buchen-${slug}.html`;
+const REQUESTHUB = "https://handundwerk.requesthub.de/buchen";
+const bookingPage = (slug, store) => `buchen-${slug}-${store}.html`;
+const contactFor = (store) => `kontakt.html?store=${store}`;
+
+// Optionen fürs Store-Menü: [{ label, url, external }]
+// direct = true (Specials): Link direkt zu RequestHub statt zu einer Buchungsseite
+const bookingOptions = (slug, services = {}, storeSlugs = [], stores = [], { direct = false } = {}) =>
+  storeSlugs
+    .map((slug2) => stores.find((s) => s.slug === slug2))
+    .filter(Boolean)
+    .map((s) => {
+      const id = services[s.slug];
+      if (!id) return { label: `${s.city} (auf Anfrage)`, url: contactFor(s.slug), external: false };
+      return direct
+        ? { label: s.city, url: `${REQUESTHUB}?sv=${id}`, external: true }
+        : { label: s.city, url: bookingPage(slug, s.slug), external: false };
+    });
+const keramikServices = (stores) => Object.fromEntries(stores.filter((s) => s.bookingServiceId).map((s) => [s.slug, s.bookingServiceId]));
+const keramikOptions = (stores) => bookingOptions(KERAMIK, keramikServices(stores), stores.map((s) => s.slug), stores);
+const storeBookingUrl = (store) => (store.bookingServiceId ? bookingPage(KERAMIK, store.slug) : contactFor(store.slug));
 
 /* ---- Button ---- */
 // className: zusätzliche Klasse, z. B. "card-action" für Buttons über klickbaren Karten
 const button = ({ label, url = "#", variant = "primary", size = "", attrs = "", iconLeft = "", className = "" }) =>
   `<a class="btn btn--${variant}${size ? ` btn--${size}` : ""}${className ? " " + className : ""}" href="${esc(url)}"${attrs ? " " + attrs : ""}>${iconLeft}${esc(label)}</a>`;
+
+/* ---- Buchen-Menü: Button "Buchen", der eine Liste der Stores aufklappt ----
+   WordPress: Details-Block (Klasse booking-menu …), Zusammenfassung "Buchen",
+   darin ein Listen-Block (booking-menu__list) mit einem Link je Store. Ohne Script bedienbar,
+   main.js schließt das Menü nur zusätzlich bei Klick daneben / Esc.
+   mods: "sm" | "lg" (Größe), "right" (rechtsbündig), "up" (öffnet nach oben, in Kacheln), "block" (volle Breite) */
+const bookingMenu = (options, { label = "Buchen", mods = [], className = "" } = {}) => {
+  const cls = ["booking-menu", "js-booking-menu", ...mods.map((m) => `booking-menu--${m}`), className].filter(Boolean).join(" ");
+  return `<details class="${cls}">
+        <summary>${esc(label)}</summary>
+        <ul class="booking-menu__list">
+          ${options
+            .map((o) => `<li><a href="${esc(o.url)}"${o.external ? ` target="_blank" rel="noopener"` : ""}>${esc(o.label)}</a></li>`)
+            .join("\n          ")}
+        </ul>
+      </details>`;
+};
 
 /* ---- Section-Wrapper ---- */
 const section = ({ id = "", modifier = "", content, label = "" }) =>
@@ -124,7 +163,7 @@ const storeCard = (store) =>
     </div>
     <div class="store-card__actions">
       <p class="store-card__cta link-arrow" aria-hidden="true">Zum Store</p>
-      ${button({ label: "Buchen", url: bookingPage(KERAMIK), variant: "primary", size: "sm", className: "card-action", attrs: `aria-label="${esc(store.name)} buchen"` })}
+      ${button({ label: "Buchen", url: storeBookingUrl(store), variant: "primary", size: "sm", className: "card-action", attrs: `aria-label="${esc(store.name)} buchen"` })}
     </div>
   </div>
 </article>`;
@@ -146,7 +185,7 @@ const eventCard = (event, stores = []) => {
     <ul class="chip-list" aria-label="Stores">${storeNames.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>
     <div class="event-card__footer">
       <p class="event-card__price">${esc(event.price)}</p>
-      ${button({ label: "Buchen", url: bookingPage(event.slug), variant: "primary", size: "sm", className: "card-action", attrs: `aria-label="${esc(event.title)} buchen"` })}
+      ${bookingMenu(event.bookingOptions, { mods: ["sm", "right", "up"], className: "card-action" })}
     </div>
   </div>
 </article>`;
@@ -169,7 +208,7 @@ const storeCardCompact = (store) =>
     </details>
     <div class="store-card__actions store-card__actions--split">
       ${button({ label: "Mehr Infos", url: `store-${store.slug}.html`, variant: "outline", size: "sm", className: "card-action", attrs: `aria-label="Mehr Infos zu ${esc(store.name)}"` })}
-      ${button({ label: "Buchen", url: bookingPage(KERAMIK), variant: "primary", size: "sm", className: "card-action", attrs: `aria-label="${esc(store.name)} buchen"` })}
+      ${button({ label: "Buchen", url: storeBookingUrl(store), variant: "primary", size: "sm", className: "card-action", attrs: `aria-label="${esc(store.name)} buchen"` })}
     </div>
   </div>
 </article>`;
@@ -183,19 +222,17 @@ const eventCardCompact = (event, { href = `event-${event.slug}.html` } = {}) =>
     <h3 class="event-card__title"><a href="${href}">${esc(event.title)}</a></h3>
     <div class="event-card__footer">
       <p class="event-card__price">${esc(event.price)}</p>
-      ${button({ label: "Buchen", url: bookingPage(event.slug), variant: "primary", size: "sm", className: "card-action", attrs: `aria-label="${esc(event.title)} buchen"` })}
+      ${bookingMenu(event.bookingOptions, { mods: ["sm", "right", "up"], className: "card-action" })}
     </div>
   </div>
 </article>`;
 
 /* ---- Special Card: kurzfristige Aktion, nur Kachel (keine Detailseite) ----
-   Bild, Label, Titel, Zeitraum + Store, Kurztext, Preis, Button "Buchen" direkt zu RequestHub.
+   Bild, Label, Titel, Zeitraum + Store, Kurztext, Preis, Buchen-Menü (Store → direkt zu RequestHub).
    WordPress: Beitrag in Kategorie "Specials", ausgegeben über einen Abfrage-Loop (siehe WORDPRESS-NOTES). */
 const specialCard = (special, stores = []) => {
   const cities = special.stores.map((slug) => stores.find((s) => s.slug === slug)?.city).filter(Boolean).join(", ");
-  const cta = special.bookingUrl
-    ? button({ label: "Buchen", url: special.bookingUrl, variant: "primary", size: "sm", attrs: `aria-label="${esc(special.title)} buchen" target="_blank" rel="noopener"` })
-    : button({ label: "Anfragen", url: "kontakt.html", variant: "outline", size: "sm", attrs: `aria-label="${esc(special.title)} anfragen"` });
+  const cta = bookingMenu(special.bookingOptions, { mods: ["sm", "right", "up"] });
   return `<article class="event-card special-card">
   <figure class="event-card__media"><img src="${special.image}" alt="${esc(special.imageAlt)}" loading="lazy" width="1024" height="683"></figure>
   ${special.label ? `<p class="event-card__badge chip chip--accent">${esc(special.label)}</p>` : ""}
@@ -340,7 +377,7 @@ const siteHeader = (site, stores, active) => {
     </nav>
     <div class="site-header__actions">
       ${button({ label: "Kontakt", url: "kontakt.html", variant: "outline", size: "sm", attrs: active === "kontakt" ? `aria-current="page"` : "" })}
-      ${button({ label: "Buchen", url: "buchen.html", variant: "primary", size: "sm", attrs: active === "buchen" ? `aria-current="page"` : "" })}
+      ${bookingMenu(keramikOptions(stores), { mods: ["sm", "right"] })}
       <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü öffnen"><span class="burger__bars"></span></button>
     </div>
   </div>
@@ -353,7 +390,7 @@ const siteHeader = (site, stores, active) => {
       </ul>
     </nav>
     <div class="mobile-menu__actions">
-      ${button({ label: "Buchen", url: "buchen.html", variant: "primary", size: "lg" })}
+      ${bookingMenu(keramikOptions(stores), { mods: ["lg", "block"] })}
       ${button({ label: "Kontakt", url: "kontakt.html", variant: "outline", size: "lg" })}
     </div>
 </div>`;
@@ -537,7 +574,13 @@ const filterEmpty = (text) => `<p class="empty-state js-filter-empty">${text}</p
 
 module.exports = {
   KERAMIK,
+  REQUESTHUB,
   bookingPage,
+  bookingOptions,
+  keramikServices,
+  keramikOptions,
+  storeBookingUrl,
+  bookingMenu,
   detailHero, factList, infoCard, checkList, ctaBand, notice, field, cf7Field, cf7Acceptance, cf7Submit, storeFilter, filterBar, filterEmpty,
   cardGrid, faqList, statList,
   esc, icon, button, section, sectionHeader, pageHero, breadcrumb, placeholderImg, storeImage,

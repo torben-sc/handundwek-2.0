@@ -9,15 +9,33 @@
 
 <!-- wp:navigation {"className":"main-nav","overlayMenu":"mobile","layout":{"type":"flex","justifyContent":"center"}} /-->
 
-<!-- wp:buttons {"className":"site-header__actions"} -->
-<div class="wp-block-buttons site-header__actions"><!-- wp:button {"className":"is-style-outline btn--sm"} -->
+<!-- wp:group {"className":"site-header__actions","layout":{"type":"flex","flexWrap":"nowrap"}} -->
+<div class="wp-block-group site-header__actions"><!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline btn--sm"} -->
 <div class="wp-block-button is-style-outline btn--sm"><a class="wp-block-button__link wp-element-button" href="/kontakt/">Kontakt</a></div>
-<!-- /wp:button -->
-
-<!-- wp:button {"className":"btn--sm"} -->
-<div class="wp-block-button btn--sm"><a class="wp-block-button__link wp-element-button" href="/buchen/">Buchen</a></div>
 <!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
+<!-- /wp:buttons -->
+
+<!-- wp:details {"className":"booking-menu js-booking-menu booking-menu--sm booking-menu--right"} -->
+<details class="wp-block-details booking-menu js-booking-menu booking-menu--sm booking-menu--right"><summary>Buchen</summary><!-- wp:list {"className":"booking-menu__list"} -->
+<ul class="wp-block-list booking-menu__list"><!-- wp:list-item -->
+<li><a href="/buchen/keramik-bemalen-soest/">Soest</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="/kontakt/?store=menden">Menden (auf Anfrage)</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="/kontakt/?store=dortmund">Dortmund (auf Anfrage)</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="/buchen/keramik-bemalen-bad-sassendorf/">Bad Sassendorf</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></details>
+<!-- /wp:details --></div>
+<!-- /wp:group --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></header>
 <!-- /wp:group -->

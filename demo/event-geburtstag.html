@@ -8,10 +8,10 @@
   <meta name="description" content="Feiert euren Geburtstag kreativ bei uns, bemalt gemeinsam Keramik und verbringt eine besondere Zeit mit euren Liebsten.">
   <link rel="icon" href="assets/images/logo.png">
   <link rel="preload" href="assets/fonts/karla.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/tokens.css?v=mxhwp9u2">
-  <link rel="stylesheet" href="css/base.css?v=mxhwp9u2">
-  <link rel="stylesheet" href="css/components.css?v=mxhwp9u2">
-  <link rel="stylesheet" href="css/pages.css?v=mxhwp9u2">
+  <link rel="stylesheet" href="css/tokens.css?v=mxhx3mch">
+  <link rel="stylesheet" href="css/base.css?v=mxhx3mch">
+  <link rel="stylesheet" href="css/components.css?v=mxhx3mch">
+  <link rel="stylesheet" href="css/pages.css?v=mxhx3mch">
 </head>
 <body>
 <!-- Generiert aus build/ – nicht direkt bearbeiten, sondern "node build/build.js" ausführen -->
@@ -63,7 +63,15 @@
     </nav>
     <div class="site-header__actions">
       <a class="btn btn--outline btn--sm" href="kontakt.html">Kontakt</a>
-      <a class="btn btn--primary btn--sm" href="buchen.html">Buchen</a>
+      <details class="booking-menu js-booking-menu booking-menu--sm booking-menu--right">
+        <summary>Buchen</summary>
+        <ul class="booking-menu__list">
+          <li><a href="buchen-keramik-bemalen-soest.html">Soest</a></li>
+          <li><a href="kontakt.html?store=menden">Menden (auf Anfrage)</a></li>
+          <li><a href="kontakt.html?store=dortmund">Dortmund (auf Anfrage)</a></li>
+          <li><a href="buchen-keramik-bemalen-bad-sassendorf.html">Bad Sassendorf</a></li>
+        </ul>
+      </details>
       <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü öffnen"><span class="burger__bars"></span></button>
     </div>
   </div>
@@ -88,7 +96,15 @@
       </ul>
     </nav>
     <div class="mobile-menu__actions">
-      <a class="btn btn--primary btn--lg" href="buchen.html">Buchen</a>
+      <details class="booking-menu js-booking-menu booking-menu--lg booking-menu--block">
+        <summary>Buchen</summary>
+        <ul class="booking-menu__list">
+          <li><a href="buchen-keramik-bemalen-soest.html">Soest</a></li>
+          <li><a href="kontakt.html?store=menden">Menden (auf Anfrage)</a></li>
+          <li><a href="kontakt.html?store=dortmund">Dortmund (auf Anfrage)</a></li>
+          <li><a href="buchen-keramik-bemalen-bad-sassendorf.html">Bad Sassendorf</a></li>
+        </ul>
+      </details>
       <a class="btn btn--outline btn--lg" href="kontakt.html">Kontakt</a>
     </div>
 </div>
@@ -115,7 +131,13 @@
     <tr><td>Termine</td><td>auf Anfrage</td></tr>
     <tr><td>Stores</td><td><a href="store-soest.html">Soest</a>, <a href="store-bad-sassendorf.html">Bad Sassendorf</a></td></tr>
   </tbody></table></figure>
-        <div class="btn-group"><a class="btn btn--primary" href="buchen-geburtstag.html"><svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Buchen</a><a class="btn btn--outline" href="kontakt.html">Frage stellen</a></div>
+        <div class="btn-group"><details class="booking-menu js-booking-menu">
+        <summary>Buchen</summary>
+        <ul class="booking-menu__list">
+          <li><a href="buchen-geburtstag-soest.html">Soest</a></li>
+          <li><a href="buchen-geburtstag-bad-sassendorf.html">Bad Sassendorf</a></li>
+        </ul>
+      </details><a class="btn btn--outline" href="kontakt.html">Frage stellen</a></div>
       </div>
     </div>
   </div>
@@ -145,7 +167,13 @@
         <article class="info-card">
   <h3 class="info-card__title"><svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Nur auf Anfrage</h3>
   <p>Schick uns deinen Wunschtermin – wir melden uns mit einer Bestätigung oder einem Alternativvorschlag.</p>
-          <a class="btn btn--primary btn--sm" href="buchen-geburtstag.html">Buchen</a>
+          <details class="booking-menu js-booking-menu booking-menu--sm">
+        <summary>Buchen</summary>
+        <ul class="booking-menu__list">
+          <li><a href="buchen-geburtstag-soest.html">Soest</a></li>
+          <li><a href="buchen-geburtstag-bad-sassendorf.html">Bad Sassendorf</a></li>
+        </ul>
+      </details>
   
 </article>
       </aside>
@@ -170,7 +198,13 @@
     <h3 class="event-card__title"><a href="event-kindergeburtstag.html">Kindergeburtstag</a></h3>
     <div class="event-card__footer">
       <p class="event-card__price">10 € pro Kind</p>
-      <a class="btn btn--primary btn--sm card-action" href="buchen-kindergeburtstag.html" aria-label="Kindergeburtstag buchen">Buchen</a>
+      <details class="booking-menu js-booking-menu booking-menu--sm booking-menu--right booking-menu--up card-action">
+        <summary>Buchen</summary>
+        <ul class="booking-menu__list">
+          <li><a href="buchen-kindergeburtstag-soest.html">Soest</a></li>
+          <li><a href="buchen-kindergeburtstag-bad-sassendorf.html">Bad Sassendorf</a></li>
+        </ul>
+      </details>
     </div>
   </div>
 </article>
@@ -181,7 +215,13 @@
     <h3 class="event-card__title"><a href="event-jga.html">JGA</a></h3>
     <div class="event-card__footer">
       <p class="event-card__price">10 € p. P.</p>
-      <a class="btn btn--primary btn--sm card-action" href="buchen-jga.html" aria-label="JGA buchen">Buchen</a>
+      <details class="booking-menu js-booking-menu booking-menu--sm booking-menu--right booking-menu--up card-action">
+        <summary>Buchen</summary>
+        <ul class="booking-menu__list">
+          <li><a href="buchen-jga-soest.html">Soest</a></li>
+          <li><a href="buchen-jga-bad-sassendorf.html">Bad Sassendorf</a></li>
+        </ul>
+      </details>
     </div>
   </div>
 </article>
@@ -192,7 +232,13 @@
     <h3 class="event-card__title"><a href="event-weihnachtsfeier.html">Weihnachtsfeier</a></h3>
     <div class="event-card__footer">
       <p class="event-card__price">10 € p. P.</p>
-      <a class="btn btn--primary btn--sm card-action" href="buchen-weihnachtsfeier.html" aria-label="Weihnachtsfeier buchen">Buchen</a>
+      <details class="booking-menu js-booking-menu booking-menu--sm booking-menu--right booking-menu--up card-action">
+        <summary>Buchen</summary>
+        <ul class="booking-menu__list">
+          <li><a href="buchen-weihnachtsfeier-soest.html">Soest</a></li>
+          <li><a href="buchen-weihnachtsfeier-bad-sassendorf.html">Bad Sassendorf</a></li>
+        </ul>
+      </details>
     </div>
   </div>
 </article>
@@ -227,6 +273,6 @@
     </div>
   </div>
 </footer>
-<script src="js/main.js?v=mxhwp9u2" defer></script>
+<script src="js/main.js?v=mxhx3mch" defer></script>
 </body>
 </html>

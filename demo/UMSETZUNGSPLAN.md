@@ -84,7 +84,7 @@ Technische Details zu jedem Baustein stehen in [WORDPRESS-NOTES.md](WORDPRESS-NO
 
 ## Phase 3 – Header, Footer, Navigation
 
-- [ ] Template-Part **Header** als schwebender Balken direkt auf dem Seitenanfang (`site-header` → `container` → `site-header__bar`, siehe WORDPRESS-NOTES Abschnitt 2; prüfen, dass er beim Scrollen klebt und den Seitenkopf nicht verdeckt): Logo, Navigation-Block mit Hauptmenü (Stores ▾, Events, Specials, Gutscheine, FAQ & Ablauf), Buttons „Kontakt“ und „Buchen“
+- [ ] Template-Part **Header** als schwebender Balken direkt auf dem Seitenanfang (`site-header` → `container` → `site-header__bar`, siehe WORDPRESS-NOTES Abschnitt 2; prüfen, dass er beim Scrollen klebt und den Seitenkopf nicht verdeckt): Logo, Navigation-Block mit Hauptmenü (Stores ▾, Events, Specials, Gutscheine, FAQ & Ablauf), Button „Kontakt“ und Buchen-Menü (Details-Block mit den vier Stores → Keramik bemalen)
 - [ ] Mobilmenü des Navigation-Blocks prüfen und gestalten
 - [ ] Template-Part **Footer** (hell, feine Linie oben): Über-uns-Text, E-Mail, Social-Icons, Impressum/Datenschutz
 - [ ] Hinweisleiste: WPFront Notification Bar in Blush/Bordeaux umfärben oder als Gruppe in den Header
@@ -117,7 +117,7 @@ Reihenfolge so gewählt, dass Bausteine früh getestet werden:
 2. [ ] **Events**: Übersicht mit Filter und acht Unterseiten
    **Specials**: Kategorie „Specials“ anlegen, je Special ein Beitrag (Vorlage „Special – Beitragsinhalt“), Seite `/specials/` mit der Vorlage „Specials-Liste“ (WORDPRESS-NOTES, Abschnitt 7)
 3. [ ] **Startseite**
-4. [ ] **Buchen**: Übersicht `/buchen/` mit Angebots-Kacheln und neun Unterseiten `/buchen/<angebot>/` (Keramik bemalen + acht Events), darunter die Specials-Liste, je mit der Vorlage „Buchungsformular“ (WORDPRESS-NOTES, Abschnitt 6)
+4. [ ] **Buchen**: Übersicht `/buchen/` mit Angebots-Kacheln (Buchen-Menü) und darunter die Specials-Liste; je Angebot und Store eine Unterseite `/buchen/<angebot>-<store>/` mit der Vorlage „Buchungsformular“ (zurzeit 15 Seiten, Liste: Demo-Dateien `buchen-*-*.html`; WORDPRESS-NOTES, Abschnitt 6)
 5. [ ] **FAQ & Ablauf** mit Store-Filter (Fragen aus Ultimate FAQ übernehmen)
 6. [ ] **Gutscheine**, **Galerie**, **Über uns**
 7. [ ] **Kontakt** mit Contact Form 7 (Vorlage `wordpress/cf7-kontakt.txt`, `WPCF7_AUTOP` auf `false`)
@@ -131,7 +131,7 @@ Reihenfolge so gewählt, dass Bausteine früh getestet werden:
 ## Phase 6 – Testen (lokal)
 
 - [ ] Jede Seite in 1440, 1280, 768 und 390 px, im Vergleich mit der Demo
-- [ ] Alle Links und „Buchen“-Buttons (`/buchen/`, `/buchen/<angebot>/`): jede Seite lädt das richtige RequestHub-Formular, im Formular sind die richtigen Stores wählbar
+- [ ] Alle Links und „Buchen“-Buttons (`/buchen/`, `/buchen/<angebot>-<store>/`, alle Buchen-Menüs): jeder Menüeintrag führt zum richtigen Store, jede Seite lädt genau den richtigen RequestHub-Service
 - [ ] Filter (Events, FAQ mit `?store=`), Slider-Pause, „Heute geöffnet“
 - [ ] Kontaktformular: Fehlermeldungen, Testversand (Mail-Log)
 - [ ] Complianz: Banner, Google Maps erst nach Zustimmung, RequestHub-Formular sichtbar
@@ -162,7 +162,7 @@ Reihenfolge so gewählt, dass Bausteine früh getestet werden:
 
 ## Phase 8 – Danach
 
-- [ ] Kurze Anleitung für deine Freundin: Öffnungszeiten ändern, Event anlegen (Vorlage einfügen, Buchungsseite `/buchen/<event>/` aus einer bestehenden kopieren und Service-IDs tauschen), Hinweisleiste ändern
+- [ ] Kurze Anleitung für deine Freundin: Öffnungszeiten ändern, Event anlegen (Vorlage einfügen, je Store eine Buchungsseite `/buchen/<event>-<store>/` aus einer bestehenden kopieren, Service-ID tauschen und im Buchen-Menü verlinken), Hinweisleiste ändern
 - [ ] Nicht mehr benötigte Plugins entfernen (Ultimate FAQ, Jetpack-Formulare)
 - [ ] Nach zwei Wochen: Weiterleitungen und 404-Fehler prüfen (Redirection-Log)
 

@@ -60,7 +60,6 @@ module.exports = ({ site, stores, events }) => {
   const detail = (e) => {
     const eventStores = e.stores.map(storeBySlug).filter(Boolean);
     const related = events.filter((x) => x.slug !== e.slug && x.category === e.category).slice(0, 3);
-    const bookUrl = c.bookingPage(e.slug);
 
     const hero = c.detailHero({
       crumbs: [{ label: "Events", url: "events.html" }, { label: e.title }],
@@ -77,7 +76,7 @@ module.exports = ({ site, stores, events }) => {
         { label: "Stores", value: eventStores.map((s) => `<a href="store-${s.slug}.html">${c.esc(s.city)}</a>`).join(", ") }
       ],
       actions: [
-        c.button({ label: "Buchen", url: bookUrl, variant: "primary", iconLeft: c.icon.calendar }),
+        c.bookingMenu(e.bookingOptions),
         c.button({ label: "Frage stellen", url: "kontakt.html", variant: "outline" })
       ].join("")
     });
@@ -101,7 +100,7 @@ module.exports = ({ site, stores, events }) => {
               ? "Schick uns deinen Wunschtermin – wir melden uns mit einer Bestätigung oder einem Alternativvorschlag."
               : "Wähle deinen Store und deinen Termin und sichere dir deinen Platz."
           }</p>
-          ${c.button({ label: "Buchen", url: bookUrl, variant: "primary", size: "sm" })}`
+          ${c.bookingMenu(e.bookingOptions, { mods: ["sm"] })}`
         })}
       </aside>
     </div>`

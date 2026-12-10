@@ -11,6 +11,7 @@
    - Filter                 .js-filter + .js-filter-items / .js-filter-item / .filter-<wert>
    - Öffnungszeiten heute   .js-hours (Tabelle), .js-today-hours (Details-Block)
    - Store-Vorauswahl       ?store=… in select[name="store"] (Kontaktformular)
+   - Buchen-Menü            .js-booking-menu (Details-Block)
    - Demo-Formular          .js-demo-form (nur Prototyp, ahmt Contact Form 7 nach)
    ========================================================================== */
 (function () {
@@ -156,6 +157,23 @@
       if (match) select.value = match.value;
     });
   }
+
+  /* ---- Buchen-Menü (Details-Block .js-booking-menu): nur eins offen, Klick daneben oder Esc schließt ---- */
+  const bookingMenus = $$(".js-booking-menu");
+  bookingMenus.forEach((menu) =>
+    menu.addEventListener("toggle", () => {
+      if (menu.open) bookingMenus.forEach((other) => { if (other !== menu) other.open = false; });
+    })
+  );
+  document.addEventListener("click", (e) => {
+    bookingMenus.forEach((menu) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    bookingMenus.forEach((menu) => {
+      if (menu.open) { menu.open = false; menu.querySelector("summary").focus(); }
+    });
+  });
 
   /* ---- Demo-Formular (nur Prototyp): verhält sich optisch wie Contact Form 7, sendet aber nichts ---- */
   $$("form.js-demo-form").forEach((form) => {

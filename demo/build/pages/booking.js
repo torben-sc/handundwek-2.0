@@ -1,14 +1,12 @@
-/* Buchung – eine Übersicht plus EINE Seite je buchbarem Angebot.
-     buchen.html                  → Übersicht: alle Angebote als Kacheln
-     buchen-keramik-bemalen.html  → Keramik bemalen
-     buchen-<event>.html          → Event
-   Specials (kurzfristig) haben keine eigene Buchungsseite: ihre Kacheln stehen unten
-   auf der Übersicht und führen direkt zum RequestHub-Formular.
-   Auf der Angebotsseite steht direkt das RequestHub-Formular mit den Services dieses
-   Angebots aus allen Stores (…/buchen?sv=<ID Soest>&sv=<ID Bad Sassendorf>).
-   Den Store wählt man im Formular selbst.
+/* Buchung – eine Übersicht plus EIN Formular je Angebot UND Store.
+     buchen.html                          → Übersicht: alle Angebote als Kacheln, "Buchen" öffnet das Store-Menü
+     buchen-keramik-bemalen-<store>.html  → Keramik bemalen in diesem Store
+     buchen-<event>-<store>.html          → Event in diesem Store
+   Jede Seite lädt das RequestHub-Formular genau eines Services (…/buchen?sv=<ID>).
+   Seiten gibt es nur für Stores mit Service-ID, sonst führt das Menü zum Kontaktformular.
+   Specials haben keine Buchungsseiten: ihr Menü führt direkt zu RequestHub.
 
-   WordPress: /buchen/ (Übersicht) + Unterseiten /buchen/keramik-bemalen/, /buchen/jga/ …
+   WordPress: /buchen/ (Übersicht) + Unterseiten /buchen/keramik-bemalen-soest/, /buchen/jga-bad-sassendorf/ …
    Formular = Custom-HTML-Block (Vorlage "Buchungsformular") mit dem iframe. */
 const c = require("../components");
 
@@ -27,7 +25,8 @@ module.exports = ({ site, stores, events, specials }) => {
     imageAlt: soest.imageAlt,
     price: "Platz kostenlos",
     stores: stores.map((s) => s.slug),
-    bookingServices: Object.fromEntries(stores.filter((s) => s.bookingServiceId).map((s) => [s.slug, s.bookingServiceId])),
+    bookingServices: c.keramikServices(stores),
+    bookingOptions: c.keramikOptions(stores),
     detailUrl: "stores.html",
     detailLabel: "Alle Stores ansehen"
   };
@@ -49,12 +48,12 @@ module.exports = ({ site, stores, events, specials }) => {
         c.pageHero({
           crumbs: [{ label: "Buchen" }],
           title: "Buchen",
-          intro: "Was möchtest du buchen? Wähl dein Angebot, Store und Termin suchst du dann direkt im Formular aus."
+          intro: "Was möchtest du buchen? Klick bei deinem Angebot auf „Buchen“ und wähl deinen Store, dann kommst du direkt zum passenden Formular."
         }),
         c.section({
           label: "booking-offers",
           content: `${c.sectionHeader({ title: "Unsere Angebote", id: "booking-offers" })}
-    ${c.cardGrid(offers.map((o) => c.eventCardCompact(o, { href: c.bookingPage(o.slug) })), 3)}`
+    ${c.cardGrid(offers.map((o) => c.eventCardCompact(o, { href: o.detailUrl })), 3)}`
         }),
         specials.length
           ? c.section({
@@ -68,36 +67,25 @@ module.exports = ({ site, stores, events, specials }) => {
     })
   };
 
-  /* ---- Eine Seite je Angebot ---- */
-  const cityList = (list) =>
-    list.length > 1 ? `${list.slice(0, -1).join(", ")} und ${list[list.length - 1]}` : list[0] || "";
-  const offerPage = (o) => {
-    const offerStores = o.stores.map((slug) => storeBySlug[slug]).filter(Boolean);
-    const online = offerStores.filter((s) => o.bookingServices[s.slug]);
-    const offline = offerStores.filter((s) => !o.bookingServices[s.slug]).map((s) => s.city);
-    const url = online.length ? `${base}?${online.map((s) => `sv=${o.bookingServices[s.slug]}`).join("&")}` : "";
-    const form = url
-      ? `<div class="booking-embed">
-        <iframe class="booking-embed__frame" src="${c.esc(url)}" title="Buchungsformular ${c.esc(o.title)}" loading="lazy"></iframe>
-        <p class="booking-embed__fallback">Formular wird nicht angezeigt? <a href="${c.esc(url)}" target="_blank" rel="noopener">In neuem Tab öffnen</a></p>
-      </div>`
-      : `<div class="booking-embed booking-embed--missing">
-        <p>${c.esc(o.title)} kannst du noch nicht online buchen. Schreib uns, dann vereinbaren wir deinen Termin persönlich: <a href="kontakt.html">Kontakt aufnehmen</a></p>
-      </div>`;
-    const note = url && offline.length
-      ? `\n      <p class="booking__note">In ${cityList(offline)} kannst du ${c.esc(o.title)} noch nicht online buchen. <a href="kontakt.html">Schreib uns</a>, dann klären wir deinen Termin persönlich.</p>`
+  /* ---- Eine Seite je Angebot und Store ---- */
+  const offerPage = (o, store) => {
+    const url = `${base}?sv=${o.bookingServices[store.slug]}`;
+    const others = o.bookingOptions.filter((opt) => opt.url !== c.bookingPage(o.slug, store.slug));
+    const othersLine = others.length
+      ? `\n      <p class="booking__note">Lieber in einem anderen Store? ${others.map((opt) => `<a href="${c.esc(opt.url)}">${c.esc(opt.label)}</a>`).join(" · ")}</p>`
       : "";
     return {
-      file: c.bookingPage(o.slug),
+      file: c.bookingPage(o.slug, store.slug),
       html: c.layout({
         site,
         stores,
-        title: `${o.title} buchen`,
+        title: `${o.title} buchen – ${store.city}`,
         active: "buchen",
-        description: `${o.title} bei Hand und Werk online buchen: Store und Termin direkt im Formular wählen.`,
+        description: `${o.title} bei Hand und Werk ${store.city} online buchen.`,
         body: [
           c.pageHero({
-            crumbs: [{ label: "Buchen", url: "buchen.html" }, { label: o.title }],
+            crumbs: [{ label: "Buchen", url: "buchen.html" }, { label: o.title, url: o.detailUrl }, { label: store.city }],
+            eyebrow: `Hand und Werk ${c.esc(store.city)}`,
             title: `${c.esc(o.title)} buchen`,
             intro: c.esc(o.teaser)
           }),
@@ -105,7 +93,10 @@ module.exports = ({ site, stores, events, specials }) => {
             label: "booking-form",
             content: `<div class="booking">
       <h2 class="visually-hidden" id="booking-form">Buchungsformular</h2>
-      ${form}${note}
+      <div class="booking-embed">
+        <iframe class="booking-embed__frame" src="${c.esc(url)}" title="Buchungsformular ${c.esc(o.title)} ${c.esc(store.city)}" loading="lazy"></iframe>
+        <p class="booking-embed__fallback">Formular wird nicht angezeigt? <a href="${c.esc(url)}" target="_blank" rel="noopener">In neuem Tab öffnen</a></p>
+      </div>${othersLine}
       <p><a class="link-arrow" href="${o.detailUrl}">${c.esc(o.detailLabel)}</a></p>
     </div>`
           })
@@ -114,5 +105,9 @@ module.exports = ({ site, stores, events, specials }) => {
     };
   };
 
-  return [overview, ...offers.map(offerPage)];
+  const pages = offers.flatMap((o) =>
+    o.stores.map((slug) => storeBySlug[slug]).filter((st) => st && o.bookingServices[st.slug]).map((st) => offerPage(o, st))
+  );
+
+  return [overview, ...pages];
 };

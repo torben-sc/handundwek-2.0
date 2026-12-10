@@ -122,6 +122,7 @@ Die Datei wird unverändert übernommen. Alles hängt an Klassen:
 | Funktion | Klassen | Wo |
 |---|---|---|
 | Header-Schatten | `js-header` | Header-Gruppe |
+| Buchen-Menü | `js-booking-menu` am Details-Block (+ `booking-menu`, Größe/Lage) | Header, Event-Kacheln, Eventseiten, Specials, `/buchen/` |
 | Hero-Slider mit Pause | `js-hero-slider`, Bilder `hero__slide` | Startseite |
 | Filter | Leiste `js-filter` (Custom HTML, Buttons mit `value`), Inhalte in `js-filter-items`, einzelne Elemente `js-filter-item filter-<wert>`, Gruppen `js-filter-group`, Leerhinweis `js-filter-empty` | Events (`angebot`/`anlass`), FAQ (Store-Slugs, `filter-alle` = immer sichtbar). `?store=soest` bzw. `?category=angebot` wählt vor |
 | Heute geöffnet | Tabelle `js-hours`; Details-Block `js-today-hours` (Zusammenfassung wird zu „Heute 10:00–18:00“) | Store-Kacheln, Store-Seiten |
@@ -137,7 +138,7 @@ Der Teil für Burger-Menü und Dropdown (`.burger`, `.js-dropdown`) gehört zum 
 Alles normale Seiten. Was pro Store bzw. Event gepflegt wird, steht im Prototyp in `data/stores.json` und `data/events.json` und dient als Checkliste:
 
 - **Store:** Name, Kurztext, Beschreibung, Foto + Alt-Text, Adresse, Google-Maps-Link, E-Mail, Telefon, Öffnungszeiten, Parken, Barrierefreiheit, Besonderheiten (Chips), RequestHub-Service (siehe Buchung).
-- **Event** (dauerhaft, eigene Seite): Titel, Art (Angebot/Anlass), Teaser, Beschreibung, Foto, Preis + Hinweis, Dauer, Gruppengröße, Termine, „Das ist inklusive“, Stores, Buchungsseite `/buchen/<slug>/` mit den RequestHub-Service-IDs je Store (Abschnitt 6).
+- **Event** (dauerhaft, eigene Seite): Titel, Art (Angebot/Anlass), Teaser, Beschreibung, Foto, Preis + Hinweis, Dauer, Gruppengröße, Termine, „Das ist inklusive“, Stores, je Store eine Buchungsseite `/buchen/<slug>-<store>/` mit der RequestHub-Service-ID (Abschnitt 6).
 - **Special** (kurzfristig, nur Kachel): Beitrag in Kategorie „Specials“ mit Titel, Beitragsbild, Zeitraum + Store, zwei Sätzen Text, Preis, RequestHub-Link (Abschnitt 7).
 - **FAQ:** Details-Blöcke direkt auf der FAQ-Seite. Damit wird das Plugin Ultimate FAQ überflüssig; vorhandene Fragen einmal übertragen.
 
@@ -149,8 +150,8 @@ Alles normale Seiten. Was pro Store bzw. Event gepflegt wird, steht im Prototyp 
 /events/                  Events, darunter /events/babyfussabdruck/ …
 /specials/                Specials (Abfrage-Loop über Beiträge der Kategorie „Specials“)
 /buchen/                  Übersicht der buchbaren Angebote
-/buchen/keramik-bemalen/  eine Buchungsseite je Angebot (RequestHub),
-/buchen/jga/ …            Unterseiten von /buchen/, Slug = Event-Slug
+/buchen/keramik-bemalen-soest/   eine Buchungsseite je Angebot UND Store (RequestHub),
+/buchen/jga-bad-sassendorf/ …    Unterseiten von /buchen/, Slug = <angebot>-<store>
 /gutscheine/              (#stempelkarte)
 /faq/                     Ablauf, Preise, FAQ
 /galerie/  /kontakt/  /ueber-uns/  /impressum/  /datenschutz/
@@ -160,7 +161,7 @@ Weiterleitungen von den alten Adressen (z. B. mit dem Plugin „Redirection“ o
 
 | alt | neu |
 |---|---|
-| `/reservierung/` | `/buchen/keramik-bemalen/` |
+| `/reservierung/` | `/buchen/` |
 | `/1644-2/`, `/events-gruppen/` | `/events/` |
 | `/specials-workshops/`, `/workshops/` | `/specials/` |
 | `/babyfussabdruecke/` | `/events/babyfussabdruck/` |
@@ -173,14 +174,19 @@ Weiterleitungen von den alten Adressen (z. B. mit dem Plugin „Redirection“ o
 
 ## 6. Buchung (RequestHub)
 
-- **Übersicht** `/buchen/` (Header-Button „Buchen“): Kacheln aller buchbaren Angebote, aus der Vorlage Event-Kachel (kompakt). Normale Blöcke, kein Script.
-- **Eine Unterseite je Angebot**: `/buchen/keramik-bemalen/` und `/buchen/<event-slug>/` (Seiten-Eltern: „Buchen“). Aufbau wie `buchen-jga.html`:
-  1. Seitenkopf (Vorlage) mit Titel „<Angebot> buchen“ und Teaser.
-  2. Vorlage **„Buchungsformular“** (`patterns/buchungsformular.php`): Custom-HTML-Block mit dem RequestHub-iframe. In der Adresse steht je Store, in dem es das Angebot gibt, eine Service-ID, z. B. `https://handundwerk.requesthub.de/buchen?sv=1786987456779&sv=1788766079057` (JGA Soest + Bad Sassendorf). **Den Store wählt man im RequestHub-Formular selbst**, es gibt keine eigene Store-Auswahl auf der Seite und kein Script.
-  3. Darunter ein Absatz `booking__note`, wenn das Angebot in einzelnen Stores noch nicht online buchbar ist („In Menden und Dortmund kannst du … noch nicht online buchen. Schreib uns …“). Gibt es gar keinen Service (Babyfußabdruck), statt des iframes nur ein Hinweis mit Kontakt-Link.
-- Links auf die Seiten: Event-Kacheln und Eventseiten → `/buchen/<event>/`; Store-Kacheln und Storeseiten → `/buchen/keramik-bemalen/`; Kurgäste-Special → `/buchen/kurgaeste-special/`.
-- Neues Event = Buchungsseite duplizieren (*Seite → Duplizieren* bzw. Vorlage einfügen), Titel und Service-IDs in der Adresse anpassen (iframe **und** „In neuem Tab öffnen“-Link).
-- Complianz: Das iframe lädt beim Öffnen der Seite. Falls RequestHub Cookies setzt, in Complianz als Dienst eintragen bzw. blockieren lassen.
+Grundsatz: **ein Buchungsformular pro Angebot UND Store.** Jede Buchungsseite lädt genau einen RequestHub-Service (`…/buchen?sv=<ID>`), im Formular muss man nichts mehr auswählen.
+
+- **Buchen-Menü** (überall, wo nicht schon feststeht, welcher Store gemeint ist): **Details-Block** mit den Klassen `booking-menu js-booking-menu` plus Größe/Lage (`booking-menu--sm`, `--lg`, `--right`, `--up` in Kacheln, `--block` volle Breite). Zusammenfassung = „Buchen“, darin ein **Listen-Block** `booking-menu__list` mit einem Link je Store. Funktioniert ohne Script; `main.js` schließt das Menü zusätzlich bei Klick daneben und mit Esc. Stores ohne Online-Buchung stehen als „Menden (auf Anfrage)“ mit Link `/kontakt/?store=menden` in der Liste.
+  - **Header-Button „Buchen“** → Menü mit allen vier Stores → Keramik bemalen im gewählten Store (`/buchen/keramik-bemalen-<store>/`). Im Header-Part sitzt das Menü neben dem Kontakt-Button in der Gruppe `site-header__actions`.
+  - **Event-Kacheln, Eventseiten (Kopf und Seitenleiste), Kacheln auf `/buchen/`** → Menü mit den Stores des Events → `/buchen/<event>-<store>/`.
+  - **Specials** → Menü mit den Stores des Specials → direkt zu RequestHub `…/buchen?sv=<ID>` (neuer Tab), keine Buchungsseite.
+- **Direkt ohne Menü:** Store-Kacheln und Storeseiten → `/buchen/keramik-bemalen-<store>/` (ohne Online-Buchung: `/kontakt/?store=<store>`). Kurgäste-Special auf der Bad-Sassendorf-Seite → `/buchen/kurgaeste-special-bad-sassendorf/`.
+- **Übersicht** `/buchen/`: Kacheln aller Angebote (Titel → Detailseite, Button → Buchen-Menü) und darunter die Specials-Liste.
+- **Buchungsseiten** `/buchen/<angebot>-<store>/` (Seiten-Eltern: „Buchen“), z. B. `/buchen/keramik-bemalen-soest/`, `/buchen/jga-bad-sassendorf/`. Nur für Stores mit Service-ID. Aufbau wie `buchen-jga-soest.html`:
+  1. Seitenkopf mit Eyebrow „Hand und Werk <Store>“, Titel „<Angebot> buchen“ und Teaser.
+  2. Vorlage **„Buchungsformular“** (`patterns/buchungsformular.php`): Custom-HTML-Block mit dem iframe für genau eine Service-ID (an zwei Stellen eintragen: iframe und „In neuem Tab öffnen“).
+  3. Absatz `booking__note` „Lieber in einem anderen Store?“ mit Links zu den anderen Stores dieses Angebots, dann Link zur Detailseite.
+- **Neues Event:** je Store eine Buchungsseite anlegen (eine bestehende duplizieren, Titel, Store und Service-ID tauschen) und im Buchen-Menü der Event-Kachel und der Eventseite die Links eintragen.
 - Ein Custom-HTML-Block darf nur von **Administratoren** gespeichert werden.
 - Service-IDs (geprüft am 10.12.2026 in RequestHub, jeweils Soest / Bad Sassendorf):
 
@@ -199,7 +205,7 @@ Weiterleitungen von den alten Adressen (z. B. mit dem Plugin „Redirection“ o
 - Für Menden und Dortmund fehlen die Services in RequestHub noch.
 - Für den Babyfußabdruck muss in RequestHub noch ein Service angelegt werden.
 - Gutscheine: Link direkt auf `https://handundwerk.requesthub.de/gutscheine`.
-- Specials haben **keine** Buchungsseite: Ihr Button „Buchen“ führt direkt zu `…/buchen?sv=<ID>` (Abschnitt 7). Weihnachtskugel-Workshop: `1791650759247` (Soest).
+- Specials haben **keine** Buchungsseite: Ihr Buchen-Menü führt je Store direkt zu `…/buchen?sv=<ID>` (Abschnitt 7). Weihnachtskugel-Workshop: `1791650759247` (Soest).
 
 ---
 
@@ -248,7 +254,7 @@ Specials wechseln oft. Damit deine Freundin sie ohne Seitenbau pflegen kann, sin
 3. Header- und Footer-Part bauen, Hauptmenü anlegen.
 4. Vorlagen (Patterns) für die Bausteine aus Abschnitt 3 anlegen; Store- und Event-Kacheln als synchronisierte Vorlagen.
 5. Seiten aufbauen bzw. umbauen, Inhalte aus dem Prototyp übernehmen.
-6. `/buchen/` (Übersicht) und die Buchungsseiten je Angebot, Kontaktformular mit CF7.
+6. `/buchen/` (Übersicht) und die Buchungsseiten je Angebot und Store, Kontaktformular mit CF7.
 7. Weiterleitungen einrichten, Complianz testen, auf Handy und Desktop prüfen.
 8. Live schalten.
 

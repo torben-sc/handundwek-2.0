@@ -4,7 +4,7 @@
  * Slug: handundwerk/event-card
  * Categories: handundwerk
  * Keywords: event, kachel, karte, anlass, angebot
- * Description: Kachel für ein Event (Vorlage: eventCard() in build/components.js). Ganze Kachel klickbar über den Link im Titel. Für den Filter auf /events/ die Klassen filter-<store> und filter-<angebot|anlass> anpassen. Badge: "Angebot" = chip--accent, "Anlass" = chip--sand. Kurzfristige Specials nicht hiermit, sondern als Beitrag (Vorlage Special – Beitragsinhalt).
+ * Description: Kachel für ein Event (Vorlage: eventCard() in build/components.js). Ganze Kachel klickbar über den Link im Titel. Für den Filter auf /events/ die Klassen filter-<store> und filter-<angebot|anlass> anpassen. Button = Buchen-Menü (Details-Block): je Store ein Link auf /buchen/<event>-<store>/, Stores ohne Online-Buchung auf /kontakt/?store=<store> mit "(auf Anfrage)". Badge: "Angebot" = chip--accent, "Anlass" = chip--sand. Kurzfristige Specials nicht hiermit, sondern als Beitrag (Vorlage Special – Beitragsinhalt).
  *
  * @package handundwerk
  */
@@ -43,11 +43,17 @@
 <p class="event-card__price">10 € p. P.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"btn--sm card-action"} -->
-<div class="wp-block-button btn--sm card-action"><a class="wp-block-button__link wp-element-button" href="/buchen/jga/">Buchen</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
+<!-- wp:details {"className":"booking-menu js-booking-menu booking-menu--sm booking-menu--right booking-menu--up card-action"} -->
+<details class="wp-block-details booking-menu js-booking-menu booking-menu--sm booking-menu--right booking-menu--up card-action"><summary>Buchen</summary><!-- wp:list {"className":"booking-menu__list"} -->
+<ul class="wp-block-list booking-menu__list"><!-- wp:list-item -->
+<li><a href="/buchen/jga-soest/">Soest</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="/buchen/jga-bad-sassendorf/">Bad Sassendorf</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></details>
+<!-- /wp:details --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></article>
 <!-- /wp:group -->

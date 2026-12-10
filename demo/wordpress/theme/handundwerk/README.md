@@ -16,7 +16,7 @@ Child-Theme von **Extendable** für handundwerk-soest.de. Gehört zu Phase 2–4
 | `assets/fonts/`, `assets/images/` | **Kopie** (Schriften, Logo, Beispielbild) | nein |
 | `assets/css/wp-blocks.css` | Anpassungen an die WordPress-Blöcke (Buttons, Tabellen, Navigation …) | **ja**, nur hier |
 | `parts/header.html`, `parts/footer.html` | Header und Footer aus Blöcken | ja |
-| `patterns/*.php` | Vorlagen: Event-Kachel, Specials-Liste (Abfrage-Loop), Special-Beitragsinhalt, Öffnungszeiten, FAQ-Liste, Abschluss-Band, Buchungsformular (RequestHub) | ja, weitere ergänzen |
+| `patterns/*.php` | Vorlagen: Event-Kachel, Specials-Liste (Abfrage-Loop), Special-Beitragsinhalt, Öffnungszeiten, FAQ-Liste, Abschluss-Band, Buchungsformular (RequestHub, ein Service je Seite); Buchen-Menüs als Details-Block in Header, Event-Kachel und Special-Inhalt | ja, weitere ergänzen |
 
 Kopien aktualisieren (läuft auch automatisch bei `node build/build.js`):
 

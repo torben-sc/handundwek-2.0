@@ -1,6 +1,6 @@
 [
   {
-    "_hinweis": "Specials = kurzfristige Aktionen. Nur Kachel, keine eigene Seite. WordPress: Beitrag in Kategorie \"Specials\".",
+    "_hinweis": "Specials = kurzfristige Aktionen. Nur Kachel, keine eigene Seite. Buchen-Menü führt je Store direkt zu RequestHub (bookingServices: Store → Service-ID). WordPress: Beitrag in Kategorie \"Specials\".",
     "slug": "weihnachtskugel-workshop",
     "title": "Weihnachtskugel-Workshop",
     "label": "Workshop",
@@ -12,6 +12,8 @@
     "stores": [
       "soest"
     ],
-    "bookingUrl": "https://handundwerk.requesthub.de/buchen?sv=1791650759247"
+    "bookingServices": {
+      "soest": "1791650759247"
+    }
   }
 ]

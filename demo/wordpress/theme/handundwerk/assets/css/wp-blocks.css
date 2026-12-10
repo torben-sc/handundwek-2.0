@@ -116,3 +116,12 @@
 .special-card .wp-block-post-featured-image img { width: 100%; height: 100%; object-fit: cover; }
 .special-card .wp-block-post-content { display: flex; flex-direction: column; flex: 1; gap: var(--space-3); }
 .special-card .wp-block-post-content > * { margin: 0; }
+
+/* --------------------------------------------------------------------------
+   Buchen-Menü: Details-Block mit Klasse booking-menu (Demo-CSS in components.css)
+   Nur die Abstände, die WordPress dem Details- und Listen-Block mitgibt, zurücksetzen.
+   -------------------------------------------------------------------------- */
+.wp-block-details.booking-menu { margin: 0; }
+.wp-block-details.booking-menu > summary { margin: 0; }
+.wp-block-details.booking-menu > .booking-menu__list { margin: 0; }
+.site-header__actions { gap: var(--space-3); }
