@@ -84,10 +84,10 @@ ${content}
   </div>
 </section>`;
 
-const sectionHeader = ({ eyebrow = "", title, intro = "", id = "", action = "", center = false, level = 2 }) =>
+/* Bewusst ohne Eyebrow-Zeile über der Überschrift (weniger Template-Look, DESIGN-NOTES 30) */
+const sectionHeader = ({ title, intro = "", id = "", action = "", center = false, level = 2 }) =>
   `<header class="section-header${center ? " section-header--center" : ""}">
     <div class="section-header__text">
-      ${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ""}
       <h${level} class="section-header__title"${id ? ` id="${id}"` : ""}>${title}</h${level}>
       ${intro ? `<p class="section-header__intro">${intro}</p>` : ""}
     </div>
@@ -95,11 +95,10 @@ const sectionHeader = ({ eyebrow = "", title, intro = "", id = "", action = "", 
   </header>`;
 
 /* ---- Page-Hero (Unterseiten) ---- */
-const pageHero = ({ title, intro = "", crumbs = [], eyebrow = "" }) =>
+const pageHero = ({ title, intro = "", crumbs = [] }) =>
   `<section class="page-hero">
   <div class="container">
     ${crumbs.length ? breadcrumb(crumbs) : ""}
-    ${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ""}
     <h1 class="page-hero__title">${title}</h1>
     ${intro ? `<p class="page-hero__intro">${intro}</p>` : ""}
   </div>
@@ -145,105 +144,58 @@ const openingHours = (store, variant = "compact") => {
 
 const addressLine = (s) => `${esc(s.address.street)}, ${esc(s.address.zip)} ${esc(s.address.city)}`;
 
-/* ---- Store Card ----
-   Ganze Karte klickbar über den Link in der Überschrift (CSS: .store-card__title a::after).
-   Buttons/Details mit .card-action liegen darüber. */
-const storeCard = (store) =>
-  `<article class="store-card">
-    ${storeImage(store, "store-card__media")}
-    ${store.isPlaceholder ? `<p class="store-card__badge chip chip--placeholder">Inhalte folgen</p>` : ""}
-    ${store.hasKurgaesteSpecial ? `<p class="store-card__badge chip chip--accent">Kurgäste-Special</p>` : ""}
-  <div class="store-card__body">
-    <h3 class="store-card__title"><a href="store-${store.slug}.html">${esc(store.name)}</a></h3>
-    <p class="store-card__address">${addressLine(store)}</p>
-    <p class="store-card__info">${esc(store.shortInfo)}</p>
-    <div class="store-card__hours">
-      <p class="store-card__hours-title">Öffnungszeiten</p>
-      ${openingHours(store, "compact")}
-    </div>
-    <div class="store-card__actions">
-      <p class="store-card__cta link-arrow" aria-hidden="true">Zum Store</p>
-      ${button({ label: "Buchen", url: storeBookingUrl(store), variant: "primary", size: "sm", className: "card-action", attrs: `aria-label="${esc(store.name)} buchen"` })}
-    </div>
-  </div>
+/* ---- Katalog-Kacheln (alle Kacheln der Website): kein Kasten, Bild mit „handgemachter“ Rundung, Text frei darunter ----
+   Ganze Kachel klickbar über den Link im Titel; Öffnungszeiten-Dropdown und Links liegen darüber (card-action).
+   Die Zeile "Heute …" setzt das Script in die Zusammenfassung (js-today-hours). Filter auf events.html: js-filter-item + filter-<store> + filter-<kategorie>.
+   Specials (Beiträge der Kategorie "Specials", Abfrage-Loop) haben keine eigene Seite: Kachel nicht klickbar, Buchen-Menü direkt zu RequestHub.
+   WordPress: Gruppe "catalog-card" mit Bild "catalog-card__media", Überschrift, Absätzen, Details-Block. */
+const storeCardCatalog = (store, { detailed = false } = {}) =>
+  `<article class="catalog-card">
+  ${storeImage(store, "catalog-card__media")}
+  <h3 class="catalog-card__title"><a href="store-${store.slug}.html">${esc(store.name)}</a></h3>
+  <p class="catalog-card__meta">${addressLine(store)}</p>
+  ${store.isPlaceholder ? `<p class="catalog-card__meta"><span class="chip chip--placeholder">Inhalte folgen</span></p>` : ""}
+  ${detailed ? `<p class="catalog-card__text">${esc(store.shortInfo)}</p>` : ""}
+  ${detailed && store.hasKurgaesteSpecial ? `<p class="catalog-card__meta">Mit Kurgäste-Special</p>` : ""}
+  <details class="store-card__hours-toggle js-today-hours">
+    <summary>Öffnungszeiten</summary>
+    ${openingHours(store, "compact")}
+  </details>
+  <p class="catalog-card__links">
+    <a class="card-action" href="store-${store.slug}.html" aria-label="Mehr Infos zu ${esc(store.name)}">Mehr Infos</a>
+    <a class="card-action catalog-card__book" href="${storeBookingUrl(store)}" aria-label="${esc(store.name)} buchen">Buchen</a>
+  </p>
 </article>`;
 
-/* ---- Event Card ----
-   Filter-Klassen: js-filter-item + filter-<store> + filter-<kategorie> (WordPress: "Zusätzliche CSS-Klasse") */
-const eventBadge = (event) =>
-  `<p class="event-card__badge chip ${event.category === "angebot" ? "chip--accent" : "chip--sand"}">${esc(event.categoryLabel)}</p>`;
-
-const eventCard = (event, stores = []) => {
-  const storeNames = event.stores.map((slug) => stores.find((s) => s.slug === slug)?.city).filter(Boolean);
-  const filters = [...event.stores, event.category].map((v) => `filter-${v}`).join(" ");
-  return `<article class="event-card js-filter-item ${filters}">
-  <figure class="event-card__media"><img src="${event.image}" alt="${esc(event.imageAlt)}" loading="lazy" width="1024" height="683"></figure>
-  ${eventBadge(event)}
-  <div class="event-card__body">
-    <h3 class="event-card__title"><a href="event-${event.slug}.html">${esc(event.title)}</a></h3>
-    <p class="event-card__text">${esc(event.teaser)}</p>
-    <ul class="chip-list" aria-label="Stores">${storeNames.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>
-    <div class="event-card__footer">
-      <p class="event-card__price">${esc(event.price)}</p>
-      ${bookingMenu(event.bookingOptions, { mods: ["sm", "right", "up"], className: "card-action" })}
-    </div>
+// Events: href = Detailseite; stores = alle Stores (für Store-Namen); filter = Filter-Klassen für events.html; teaser = Kurztext zeigen
+const eventCardCatalog = (event, { href = `event-${event.slug}.html`, stores = [], filter = false, teaser = false } = {}) => {
+  const cities = (event.stores || []).map((slug) => stores.find((s) => s.slug === slug)?.city).filter(Boolean);
+  const filters = filter ? ` js-filter-item ${[...event.stores, event.category].map((v) => `filter-${v}`).join(" ")}` : "";
+  const meta = [event.price, cities.join(" · ")].filter(Boolean).map(esc).join(" · ");
+  return `<article class="catalog-card${filters}">
+  <figure class="catalog-card__media"><img src="${event.image}" alt="${esc(event.imageAlt)}" loading="lazy" width="1024" height="683"></figure>
+  <h3 class="catalog-card__title"><a href="${href}">${esc(event.title)}</a></h3>
+  <p class="catalog-card__meta">${meta}</p>
+  ${teaser && event.teaser ? `<p class="catalog-card__text">${esc(event.teaser)}</p>` : ""}
+  <div class="catalog-card__links">
+    <a class="card-action" href="${href}" aria-label="Mehr Infos zu ${esc(event.title)}">Mehr Infos</a>
+    ${bookingMenu(event.bookingOptions, { mods: ["sm", "text", "up"], className: "card-action" })}
   </div>
 </article>`;
 };
 
-/* ---- Store Card – kompakt (Startseite) ----
-   Bild, Name, Adresse, aufklappbare Öffnungszeiten (Details-Block), Mehr Infos + Buchen.
-   Die Zeile "Heute …" setzt das Script in die Zusammenfassung (Klasse js-today-hours). */
-const storeCardCompact = (store) =>
-  `<article class="store-card store-card--compact">
-    ${storeImage(store, "store-card__media")}
-    ${store.isPlaceholder ? `<p class="store-card__badge chip chip--placeholder">Inhalte folgen</p>` : ""}
-    ${store.hasKurgaesteSpecial ? `<p class="store-card__badge chip chip--accent">Kurgäste-Special</p>` : ""}
-  <div class="store-card__body">
-    <h3 class="store-card__title"><a href="store-${store.slug}.html">${esc(store.name)}</a></h3>
-    <p class="store-card__address">${addressLine(store)}</p>
-    <details class="store-card__hours-toggle js-today-hours">
-      <summary>Öffnungszeiten</summary>
-      ${openingHours(store, "compact")}
-    </details>
-    <div class="store-card__actions store-card__actions--split">
-      ${button({ label: "Mehr Infos", url: `store-${store.slug}.html`, variant: "outline", size: "sm", className: "card-action", attrs: `aria-label="Mehr Infos zu ${esc(store.name)}"` })}
-      ${button({ label: "Buchen", url: storeBookingUrl(store), variant: "primary", size: "sm", className: "card-action", attrs: `aria-label="${esc(store.name)} buchen"` })}
-    </div>
-  </div>
-</article>`;
-
-/* ---- Event Card – kompakt (Startseite): Breitbild, Titel, Preis, Button ---- */
-const eventCardCompact = (event, { href = `event-${event.slug}.html` } = {}) =>
-  `<article class="event-card event-card--compact">
-  <figure class="event-card__media"><img src="${event.image}" alt="${esc(event.imageAlt)}" loading="lazy" width="1024" height="683"></figure>
-  ${event.categoryLabel ? eventBadge(event) : ""}
-  <div class="event-card__body">
-    <h3 class="event-card__title"><a href="${href}">${esc(event.title)}</a></h3>
-    <div class="event-card__footer">
-      <p class="event-card__price">${esc(event.price)}</p>
-      ${bookingMenu(event.bookingOptions, { mods: ["sm", "right", "up"], className: "card-action" })}
-    </div>
-  </div>
-</article>`;
-
-/* ---- Special Card: kurzfristige Aktion, nur Kachel (keine Detailseite) ----
-   Bild, Label, Titel, Zeitraum + Store, Kurztext, Preis, Buchen-Menü (Store → direkt zu RequestHub).
-   WordPress: Beitrag in Kategorie "Specials", ausgegeben über einen Abfrage-Loop (siehe WORDPRESS-NOTES). */
-const specialCard = (special, stores = []) => {
+// Specials: keine eigene Seite → Kachel nicht klickbar, nur Buchen-Menü (direkt zu RequestHub)
+const specialCardCatalog = (special, stores = []) => {
   const cities = special.stores.map((slug) => stores.find((s) => s.slug === slug)?.city).filter(Boolean).join(", ");
-  const cta = bookingMenu(special.bookingOptions, { mods: ["sm", "right", "up"] });
-  return `<article class="event-card special-card">
-  <figure class="event-card__media"><img src="${special.image}" alt="${esc(special.imageAlt)}" loading="lazy" width="1024" height="683"></figure>
-  ${special.label ? `<p class="event-card__badge chip chip--accent">${esc(special.label)}</p>` : ""}
-  <div class="event-card__body">
-    <h3 class="event-card__title">${esc(special.title)}</h3>
-    <p class="special-card__meta">${esc(special.period)}${cities ? ` · ${esc(cities)}` : ""}</p>
-    <p class="event-card__text">${esc(special.teaser)}</p>
-    <div class="event-card__footer">
-      <p class="event-card__price">${esc(special.price)}</p>
-      ${cta}
-    </div>
+  const meta = [special.label, special.period, cities].filter(Boolean).map(esc).join(" · ");
+  return `<article class="catalog-card catalog-card--static">
+  <figure class="catalog-card__media"><img src="${special.image}" alt="${esc(special.imageAlt)}" loading="lazy" width="1024" height="683"></figure>
+  <h3 class="catalog-card__title">${esc(special.title)}</h3>
+  <p class="catalog-card__meta">${meta}</p>
+  <p class="catalog-card__text">${esc(special.teaser)}</p>
+  <div class="catalog-card__links">
+    <span class="catalog-card__price">${esc(special.price)}</span>
+    ${bookingMenu(special.bookingOptions, { mods: ["sm", "text", "up"] })}
   </div>
 </article>`;
 };
@@ -251,8 +203,8 @@ const specialCard = (special, stores = []) => {
 /* ---- Specials-Raster mit Leerhinweis ---- */
 const specialGrid = (specials, stores, opts = {}) =>
   specials.length
-    ? cardGrid(specials.map((sp) => specialCard(sp, stores)), 3, opts)
-    : `<p class="empty-state">Gerade laufen keine Specials. Schau bald wieder vorbei oder folg uns auf Instagram, dann verpasst du keins.</p>`;
+    ? cardGrid(specials.map((sp) => specialCardCatalog(sp, stores)), 3, { ...opts, cls: `card-grid--catalog${opts.cls ? " " + opts.cls : ""}` })
+    : `<p class="empty-state">Diesen Monat gibt es keine Specials. Schau bald wieder vorbei oder folg uns auf Instagram, dann verpasst du keins.</p>`;
 
 /* ---- Kartenraster: Gruppe (Raster-Layout) mit Karten als direkten Kindern ---- */
 const cardGrid = (cards, cols = 3, { swipe = false, cls = "" } = {}) =>
@@ -466,7 +418,7 @@ ${siteFooter(site, stores)}
    ========================================================================== */
 
 /* ---- Detail-Hero (Store- und Eventseiten) ---- */
-const detailHero = ({ crumbs = [], media, badge = "", eyebrow = "", title, intro = "", facts = [], actions = "" }) =>
+const detailHero = ({ crumbs = [], media, badge = "", title, intro = "", facts = [], actions = "", note = "" }) =>
   `<section class="detail-hero">
   <div class="container">
     ${crumbs.length ? breadcrumb(crumbs) : ""}
@@ -476,11 +428,11 @@ const detailHero = ({ crumbs = [], media, badge = "", eyebrow = "", title, intro
         ${badge}
       </div>
       <div class="detail-hero__content">
-        ${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ""}
         <h1 class="detail-hero__title">${title}</h1>
         ${intro ? `<p class="detail-hero__intro">${intro}</p>` : ""}
         ${facts.length ? factList(facts, "detail-hero__facts") : ""}
         ${actions ? `<div class="btn-group">${actions}</div>` : ""}
+        ${note ? `<p class="detail-hero__note">${note}</p>` : ""}
       </div>
     </div>
   </div>
@@ -584,6 +536,6 @@ module.exports = {
   detailHero, factList, infoCard, checkList, ctaBand, notice, field, cf7Field, cf7Acceptance, cf7Submit, storeFilter, filterBar, filterEmpty,
   cardGrid, faqList, statList,
   esc, icon, button, section, sectionHeader, pageHero, breadcrumb, placeholderImg, storeImage,
-  openingHours, addressLine, storeCard, storeCardCompact, eventCard, eventCardCompact, specialCard, specialGrid, bento, faqItem, steps,
+  openingHours, addressLine, storeCardCatalog, eventCardCatalog, specialCardCatalog, specialGrid, bento, faqItem, steps,
   announcementBar, siteHeader, siteFooter, layout
 };

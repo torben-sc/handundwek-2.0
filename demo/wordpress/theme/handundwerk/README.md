@@ -35,7 +35,7 @@ Dann in WordPress unter *Design → Themes* „Hand und Werk“ aktivieren. Exte
 ## Nach dem Aktivieren
 
 - [ ] Website-Logo setzen (*Design → Editor → Header* oder *Einstellungen → Allgemein → Website-Icon/Logo*)
-- [ ] Hauptmenü im Navigation-Block anlegen: Stores (Untermenü: 4 Stores + Alle Stores), Events, Specials, Gutscheine, FAQ & Ablauf
+- [ ] Hauptmenü im Navigation-Block anlegen: Stores (Untermenü: 4 Stores + Alle Stores), Events, Specials des Monats, Gutscheine, FAQ & Ablauf
 - [ ] Beitragskategorie „Specials“ anlegen (*Beiträge → Kategorien*) und in der Vorlage „Specials-Liste“ als Filter wählen
 - [ ] Social-Links im Footer: echte Instagram- und Facebook-Adressen eintragen (in der Demo noch Platzhalter)
 - [ ] Prüfen, ob Extendable eigene Header/Footer-Parts unter anderem Namen nutzt. Falls ja, in den Templates auf `header`/`footer` umstellen

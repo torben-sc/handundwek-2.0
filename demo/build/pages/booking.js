@@ -43,7 +43,7 @@ module.exports = ({ site, stores, events, specials }) => {
       stores,
       title: "Buchen",
       active: "buchen",
-      description: "Keramik bemalen, Events und Specials bei Hand und Werk direkt online buchen.",
+      description: "Keramik bemalen, Events und Specials des Monats bei Hand und Werk direkt online buchen.",
       body: [
         c.pageHero({
           crumbs: [{ label: "Buchen" }],
@@ -53,13 +53,13 @@ module.exports = ({ site, stores, events, specials }) => {
         c.section({
           label: "booking-offers",
           content: `${c.sectionHeader({ title: "Unsere Angebote", id: "booking-offers" })}
-    ${c.cardGrid(offers.map((o) => c.eventCardCompact(o, { href: o.detailUrl })), 3)}`
+    ${c.cardGrid(offers.map((o) => c.eventCardCatalog(o, { href: o.detailUrl })), 3, { cls: "card-grid--catalog" })}`
         }),
         specials.length
           ? c.section({
               modifier: "alt",
               label: "booking-specials",
-              content: `${c.sectionHeader({ eyebrow: "Nur für kurze Zeit", title: "Aktuelle Specials", id: "booking-specials", action: `<a class="link-arrow" href="specials.html">Alle Specials</a>` })}
+              content: `${c.sectionHeader({ title: "Specials des Monats", id: "booking-specials", action: `<a class="link-arrow" href="specials.html">Alle ansehen</a>` })}
     ${c.specialGrid(specials, stores)}`
             })
           : ""
@@ -74,6 +74,14 @@ module.exports = ({ site, stores, events, specials }) => {
     const othersLine = others.length
       ? `\n      <p class="booking__note">Lieber in einem anderen Store? ${others.map((opt) => `<a href="${c.esc(opt.url)}">${c.esc(opt.label)}</a>`).join(" · ")}</p>`
       : "";
+    // Kurzinfo über dem Formular: nur vorhandene Angaben
+    const facts = [
+      o.price && { label: "Preis", value: `${c.esc(o.price)}${o.priceNote ? `<br><span class="field__help">${c.esc(o.priceNote)}</span>` : ""}` },
+      o.duration && { label: "Dauer", value: c.esc(o.duration) },
+      o.groupSize && { label: "Gruppengröße", value: c.esc(o.groupSize) },
+      o.dates && { label: "Termine", value: c.esc(o.dates) },
+      { label: "Store", value: `<a href="store-${store.slug}.html">${c.addressLine(store)}</a>` }
+    ].filter(Boolean);
     return {
       file: c.bookingPage(o.slug, store.slug),
       html: c.layout({
@@ -85,18 +93,19 @@ module.exports = ({ site, stores, events, specials }) => {
         body: [
           c.pageHero({
             crumbs: [{ label: "Buchen", url: "buchen.html" }, { label: o.title, url: o.detailUrl }, { label: store.city }],
-            eyebrow: `Hand und Werk ${c.esc(store.city)}`,
-            title: `${c.esc(o.title)} buchen`,
-            intro: c.esc(o.teaser)
+            title: `${c.esc(o.title)} in ${c.esc(store.city)} buchen`
           }),
           c.section({
             label: "booking-form",
             content: `<div class="booking">
+      <div class="booking__summary">
+        ${c.factList(facts)}${othersLine}
+      </div>
       <h2 class="visually-hidden" id="booking-form">Buchungsformular</h2>
+      <p class="booking-embed__fallback">Formular lädt nicht? <a href="${c.esc(url)}" target="_blank" rel="noopener">Direkt bei RequestHub öffnen</a></p>
       <div class="booking-embed">
-        <iframe class="booking-embed__frame" src="${c.esc(url)}" title="Buchungsformular ${c.esc(o.title)} ${c.esc(store.city)}" loading="lazy"></iframe>
-        <p class="booking-embed__fallback">Formular wird nicht angezeigt? <a href="${c.esc(url)}" target="_blank" rel="noopener">In neuem Tab öffnen</a></p>
-      </div>${othersLine}
+        <iframe class="booking-embed__frame" src="${c.esc(url)}" title="Buchungsformular ${c.esc(o.title)} ${c.esc(store.city)}"></iframe>
+      </div>
       <p><a class="link-arrow" href="${o.detailUrl}">${c.esc(o.detailLabel)}</a></p>
     </div>`
           })

@@ -84,3 +84,39 @@
     - Store-Kacheln und Storeseiten führen ohne Menü direkt zur Keramik-Seite ihres Stores.
     - Stores ohne Online-Buchung stehen im Menü als „(auf Anfrage)“ und führen zum Kontaktformular mit vorgewähltem Store.
     - Das Menü ist ein Details-Block (kein eigenes Script nötig), in Kacheln öffnet es nach oben, damit es nicht abgeschnitten wird.
+27. **Feinschliff Inhalte.**
+    - „Specials“ heißen jetzt **„Specials des Monats“** (Menü, Seite, Startseite, Buchungsübersicht). Die Adresse bleibt `specials.html`.
+    - **Gutscheine:** nur noch ein erklärender Text und der Button „Gutschein online kaufen“, keine getrennten Kacheln für Online- und Papiergutschein.
+    - **Keine Telefonnummern** mehr (Storeseiten, Kontaktseite), da es keine telefonische Erreichbarkeit gibt.
+    - **Storeseiten:** Abschnitt „Gut zu wissen“ (Beschreibung und Besonderheiten) entfernt, der Text im Kopf reicht. Anfahrt & Parken, Barrierefreiheit, Öffnungszeiten und Kontakt bleiben.
+    - Zwischen 1100 und 1279 px wird der Schriftzug neben dem Logo ausgeblendet, damit das längere Menü in eine Zeile passt.
+28. **Startseite entschlackt (weniger Template-Look, nach Impeccable-Kritik).**
+    - Keine kleinen Eyebrow-Zeilen mehr über den Überschriften und in den Kacheln von „Schenken & stöbern“. Die Überschriften heißen direkt „Unsere Stores“, „Specials des Monats“, „Events“, „So funktioniert’s“.
+    - Kategorie-Chips („Angebot“/„Anlass“) auf den kompakten Event-Kacheln und das doppelte „Kurgäste-Special“-Chip an der kompakten Store-Kachel entfernt.
+    - Hero: höchstens drei Bilder; Haltung und Einladung in **einem** Text zusammengefasst („Ein kreatives Wohnzimmer ohne Leistungsdruck: …“).
+    - Alle vier Stores bleiben als Kacheln auf der Startseite, auch Menden und Dortmund mit Platzhaltern.
+    - Ablauf ohne Kacheln (`steps--plain`): feine Linie oben, große Ziffer, Text.
+    - Gutscheine, Stempelkarte und Galerie als drei Bild-Text-Bänder (`teaser`, Bildseite wechselt) mit je einem Button, statt Bento-Kacheln.
+29. **Feinschliff Startseite (Impeccable polish).**
+    - „Zum Inhalt springen“-Link: beim Hover kein Orange mehr auf Bordeaux (Kontrast 1,7:1 → weiß).
+    - Weihnachtsleiste ohne 🎄-Emojis.
+    - Geprüft: Kontrast aller Texte, Abstände, kein horizontales Scrollen bei 1440/1280/768/390 px. Die übrigen Detektor-Meldungen (enge Abstände an Sektionslinien, Creme-Hintergrund, kursive Serif-Überschrift) sind Fehlalarme bzw. bewusste Markenentscheidungen.
+30. **Keine Eyebrows mehr auf der ganzen Website.**
+    - Die Bausteine `sectionHeader()`, `pageHero()` und `detailHero()` geben keine kleine Zeile über der Überschrift mehr aus. Das betrifft Store-, Event-, Buchungs-, FAQ-, Gutschein-, Events- und Über-uns-Seite.
+    - Buchungsseiten: der Store steht jetzt im Titel („JGA in Soest buchen“) statt in der Zeile darüber.
+    - Eventseiten: kein Kategorie-Chip („Angebot“/„Anlass“) mehr auf dem Kopfbild.
+    - Hinweisboxen (`notice`, z. B. Impressum/Datenschutz): feiner Rahmen rundum statt dickem Balken links.
+31. **Unterseiten nach Impeccable-Kritik (Store, Event, Buchung, Events, FAQ).**
+    - Buchungsseite: Kurzinfo-Tabelle (Preis, Dauer, Gruppengröße, Termine, Store) und Store-Wechsel **über** dem Formular, kein wiederholter Teaser. „Formular lädt nicht? Direkt bei RequestHub öffnen“ steht über dem Formular, hinter dem Formular der Hinweis „Formular wird geladen …“, kein Lazy-Load.
+    - Eventseite: Der Teaser wird nicht mehr wiederholt. „Was euch erwartet“ erscheint nur bei eigenem Text (zurzeit Babyfußabdruck, Kindergeburtstag, Kurgäste-Special, Gruppen & Teams), sonst nur „Das ist inklusive“. Statt zweiter Buchen-Box ein Satz unter den Buttons („Termine auf Anfrage: …“).
+    - Event-Kacheln auf `events.html` ohne Kategorie-Chip (der Filter nach Art bleibt).
+    - Info-Karten ohne Rahmen, nur Linie oben; Rahmen bleiben klickbaren Kacheln vorbehalten.
+    - Kennzahlen-Kästen (FAQ-Preise, „Feiern bei Hand und Werk“) als ruhige Tabelle.
+    - FAQ: Ablauf ohne Kacheln (Ziffer über dem Bild), Sprunglinks zu den Fragen-Gruppen.
+    - Handy: Im Store- und Event-Kopf stehen die Buttons vor der Faktentabelle; im Header ist „Hand und Werk“ neben dem Logo wieder zu sehen.
+    - Bewusst nicht geändert: Kontakt-Karte auf der Storeseite (soll laut Vorgabe bleiben), Filter auf `events.html` (nach Art wie bisher).
+32. **Katalog-Kacheln auf der Startseite (Variante A aus dem Kachel-Test).**
+    - Stores und Events ohne Kasten und Rahmen: Bild mit leicht unregelmäßiger Rundung (`--radius-organic`), darunter Titel, Adresse bzw. Preis frei stehend.
+    - Stores behalten das Öffnungszeiten-Dropdown („Heute …“ / „Alle Zeiten“) und haben die Links „Mehr Infos“ und „Buchen →“; Events „Mehr Infos“ und „Buchen“ als Text-Link mit Store-Menü (`booking-menu--text`).
+    - Ganze Kachel klickbar, auf dem Handy weiter zum Wischen.
+    - Danach auf **alle Kacheln** übertragen: Stores-Übersicht (mit Kurztext und „Mit Kurgäste-Special“), Events-Übersicht (mit Kurztext, Preis · Stores statt Chips), Buchen-Übersicht, „Weitere Events“, Events auf den Store-Seiten und Specials (nicht klickbar, Art · Zeitraum · Store als Infozeile, Preis und Buchen-Menü). Die alten Bausteine `storeCard`, `storeCardCompact`, `eventCard`, `eventCardCompact` und `specialCard` sind entfernt.

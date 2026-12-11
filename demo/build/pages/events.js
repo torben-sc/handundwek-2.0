@@ -19,7 +19,7 @@ module.exports = ({ site, stores, events }) => {
         c.pageHero({
           crumbs: [{ label: "Events" }],
           title: "Events",
-          intro: "Ob Babyfußabdruck, Kindergeburtstag oder Teamevent: Hier findest du alle Anlässe und besonderen Angebote. Gruppen ab sieben Personen buchen ihre kreative Auszeit als Event. Kurzfristige Aktionen findest du unter <a href=\"specials.html\">Specials</a>."
+          intro: "Ob Babyfußabdruck, Kindergeburtstag oder Teamevent: Hier findest du alle Anlässe und besonderen Angebote. Gruppen ab sieben Personen buchen ihre kreative Auszeit als Event. Kurzfristige Aktionen findest du unter <a href=\"specials.html\">Specials des Monats</a>."
         }),
         c.section({
           label: "events-list-title",
@@ -32,17 +32,17 @@ module.exports = ({ site, stores, events }) => {
       ],
       "Nach Art filtern"
     )}
-    ${c.cardGrid(events.map((e) => c.eventCard(e, stores)), 3, { cls: "js-filter-items" })}
+    ${c.cardGrid(events.map((e) => c.eventCardCatalog(e, { stores, filter: true, teaser: true })), 3, { cls: "card-grid--catalog js-filter-items" })}
     ${c.filterEmpty("Keine Events in dieser Kategorie.")}`
         }),
         c.section({
           label: "groups-title",
-          content: `${c.sectionHeader({ eyebrow: "Für Gruppen", title: "Feiern bei Hand und Werk", id: "groups-title" })}
-    ${c.statList([
-      { value: "bis 30", label: "Personen pro Event, Kindergeburtstage bis 25 Kinder" },
-      { value: "10 € p. P.", label: "zzgl. Keramik, ein Getränk inklusive" },
-      { value: "exklusiv", label: "Store auf Wunsch ganz für euch allein" }
-    ])}`
+          content: `${c.sectionHeader({ title: "Feiern bei Hand und Werk", id: "groups-title" })}
+    ${c.factList([
+      { label: "bis 30", value: "Personen pro Event, Kindergeburtstage bis 25 Kinder" },
+      { label: "10 € p. P.", value: "zzgl. Keramik, ein Getränk inklusive" },
+      { label: "exklusiv", value: "Store auf Wunsch ganz für euch allein" }
+    ], "fact-list--prices")}`
         }),
         c.section({
           modifier: "flush-top",
@@ -64,8 +64,6 @@ module.exports = ({ site, stores, events }) => {
     const hero = c.detailHero({
       crumbs: [{ label: "Events", url: "events.html" }, { label: e.title }],
       media: `<figure><img src="${e.image}" alt="${c.esc(e.imageAlt)}" width="1024" height="683"></figure>`,
-      badge: `<p class="detail-hero__badge chip ${e.category === "angebot" ? "chip--accent" : "chip--sand"}">${c.esc(e.categoryLabel)}</p>`,
-      eyebrow: e.category === "angebot" ? "Besonderes Angebot" : "Feiern & Anlässe",
       title: c.esc(e.title),
       intro: c.esc(e.teaser),
       facts: [
@@ -78,44 +76,51 @@ module.exports = ({ site, stores, events }) => {
       actions: [
         c.bookingMenu(e.bookingOptions),
         c.button({ label: "Frage stellen", url: "kontakt.html", variant: "outline" })
-      ].join("")
+      ].join(""),
+      note:
+        e.bookingType === "request"
+          ? "Termine auf Anfrage: Schick uns deinen Wunschtermin, wir melden uns mit einer Bestätigung oder einem Alternativvorschlag."
+          : ""
     });
 
-    const body = c.section({
-      label: "event-about-title",
-      content: `<div class="layout-aside">
+    // Eigener Text nur, wenn er nicht nur den Teaser wiederholt (sonst entfällt der Abschnitt)
+    const norm = (t) => t.replace(/[^a-zäöüß]/gi, "").toLowerCase().slice(0, 40);
+    const ownText = e.description.filter((p) => norm(p) !== norm(e.teaser));
+    const includes = `<h3 class="info-card__title">Das ist inklusive</h3>
+        ${c.checkList(e.includes)}`;
+
+    const body = ownText.length
+      ? c.section({
+          label: "event-about-title",
+          content: `<div class="layout-aside">
       <div>
-        ${c.sectionHeader({ eyebrow: "Details", title: "Darum geht’s", id: "event-about-title" })}
+        ${c.sectionHeader({ title: "Was euch erwartet", id: "event-about-title" })}
         <div class="prose">
-          ${e.description.map((p) => `<p>${c.esc(p)}</p>`).join("\n          ")}
+          ${ownText.map((p) => `<p>${c.esc(p)}</p>`).join("\n          ")}
         </div>
       </div>
-      <aside class="layout-aside__side" aria-label="Leistungen und Buchung">
-        ${c.infoCard({ title: "Das ist inklusive", content: c.checkList(e.includes) })}
-        ${c.infoCard({
-          title: e.bookingType === "request" ? "Nur auf Anfrage" : "Direkt buchbar",
-          iconName: "calendar",
-          content: `<p>${
-            e.bookingType === "request"
-              ? "Schick uns deinen Wunschtermin – wir melden uns mit einer Bestätigung oder einem Alternativvorschlag."
-              : "Wähle deinen Store und deinen Termin und sichere dir deinen Platz."
-          }</p>
-          ${c.bookingMenu(e.bookingOptions, { mods: ["sm"] })}`
-        })}
+      <aside class="layout-aside__side info-card" aria-label="Leistungen">
+        ${includes}
       </aside>
     </div>`
-    });
+        })
+      : c.section({
+          label: "event-includes-title",
+          content: `<div class="info-card info-card--solo">
+        <h2 class="info-card__title" id="event-includes-title">Das ist inklusive</h2>
+        ${c.checkList(e.includes)}
+      </div>`
+        });
 
     const relatedSection = related.length
       ? c.section({
           label: "related-title",
           content: `${c.sectionHeader({
-            eyebrow: "Das könnte dir auch gefallen",
             title: "Weitere Events",
             id: "related-title",
             action: `<a class="link-arrow" href="events.html">Alle Events</a>`
           })}
-    ${c.cardGrid(related.map(c.eventCardCompact), 3, { swipe: true })}`
+    ${c.cardGrid(related.map((x) => c.eventCardCatalog(x)), 3, { swipe: true, cls: "card-grid--catalog" })}`
         })
       : "";
 

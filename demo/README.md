@@ -29,7 +29,7 @@ Dann http://localhost:8080 öffnen.
 | `stores.html` | Übersicht der 4 Stores |
 | `store-soest.html`, `store-menden.html`, `store-dortmund.html`, `store-bad-sassendorf.html` | Store-Seiten (ein Template, Kurgäste-Special nur Bad Sassendorf) |
 | `events.html` | Events (dauerhafte Angebote und Anlässe) mit Filter |
-| `specials.html` | Specials: kurzfristige Aktionen, nur Kacheln mit direktem Buchungslink (Daten: `data/specials.json`) |
+| `specials.html` | Specials des Monats: kurzfristige Aktionen, nur Kacheln mit direktem Buchungslink (Daten: `data/specials.json`) |
 | `event-*.html` | 8 Eventseiten, z. B. `event-babyfussabdruck.html`, `event-kurgaeste-special.html` |
 | `buchen.html` | Übersicht: alle buchbaren Angebote, „Buchen“ öffnet das Store-Menü |
 | `buchen-<angebot>-<store>.html` | Eine Buchungsseite je Angebot und Store (15 Stück, z. B. `buchen-keramik-bemalen-soest.html`, `buchen-jga-bad-sassendorf.html`) mit dem RequestHub-Formular genau dieses Services |
@@ -74,7 +74,6 @@ demo/
 Mit `[…]` oder dem Etikett „folgt“ markiert. Offen sind:
 
 - Adresse, Öffnungszeiten, Fotos und Texte der Stores **Menden** und **Dortmund**
-- Telefonnummern aller Stores
 - Preis und Zeitraum des Weihnachtskugel-Workshops (Special) sowie die Dauer der Anlass-Events
 - RequestHub-Formular für den Babyfußabdruck und Keramik bemalen in Menden/Dortmund (gibt es noch nicht; Babyfußabdruck zeigt vorerst einen Kontakt-Link, Menden/Dortmund das allgemeine Formular)
 - Impressum und Datenschutz

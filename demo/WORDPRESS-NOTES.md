@@ -78,7 +78,7 @@ Deshalb im CSS auf den inneren Link zielen. Es gibt bewusst nur zwei Varianten (
 | `siteFooter()` | Template-Part `footer`: Logo, Über-uns-Text, E-Mail, Social-Icons-Block, Links Impressum/Datenschutz. **Hell** (Blush `#FBEBE1`, ganz leicht orange), durch eine feine Linie oben abgesetzt, Text Bordeaux |
 | `announcementBar()` | weiter über das vorhandene Plugin **WPFront Notification Bar** (Farben: Grund Blush `#FBEBE1`, Text Bordeaux) oder als Gruppe oben im Header-Part |
 
-**Hauptmenü:** Stores (4 Stores + „Alle Stores“), Events, Specials, Gutscheine, FAQ & Ablauf.
+**Hauptmenü:** Stores (4 Stores + „Alle Stores“), Events, Specials des Monats (→ `/specials/`), Gutscheine, FAQ & Ablauf. Zwischen 1100 und 1279 px blendet das CSS den Schriftzug neben dem Logo aus, damit das Menü in eine Zeile passt.
 
 ---
 
@@ -90,7 +90,7 @@ Spalte „Blöcke“ zeigt, woraus der Baustein im Editor besteht. Die Klassen w
 |---|---|---|
 | Startseiten-Hero `.hero` | Gruppe `hero__stage js-hero-slider` mit mehreren **Bild**-Blöcken (`hero__slide`) und Gruppe `container hero__overlay` mit Überschrift `hero__title`; darunter Gruppe `hero__intro` mit Absatz + Buttons | Den Pause-Button erzeugt das Script. Bilder Querformat, mind. 1600 px |
 | Seitenkopf `.page-hero` | Gruppe (Abschnitt) + Überschrift H1 + Absatz | Brotkrumen über Yoast/Rank Math oder weglassen |
-| Abschnitt `.section` + `.section-header` | Gruppe (Tag `section`) → Gruppe `container` → Gruppe `section-header` mit Absatz `eyebrow`, Überschrift, Absatz `section-header__intro` | |
+| Abschnitt `.section` + `.section-header` | Gruppe (Tag `section`) → Gruppe `container` → Gruppe `section-header` mit Überschrift (optional Absatz `section-header__intro`) | **Auf der ganzen Website ohne Eyebrow-Absatz** über Überschriften (bewusst, weniger Template-Look). Gilt auch für Seitenkopf, Detailkopf und Bild+Text-Bänder |
 | Kartenraster `.card-grid` | Gruppe mit Klasse `card-grid card-grid--3` (bzw. `--2`, `--4`, mobil wischbar: `card-grid--swipe`) | Karten sind direkte Kinder |
 | Store-Kachel `.store-card` | Gruppe (Tag `article`) `store-card`: Bild `store-card__media`, Absatz `store-card__badge chip chip--accent` (optional), Gruppe `store-card__body` mit Überschrift `store-card__title` (**Titel verlinkt** → ganze Karte klickbar), Absätze, Öffnungszeiten-Tabelle, Gruppe `store-card__actions` mit Button `card-action` | Kompakt: zusätzlich `store-card--compact`, Öffnungszeiten in einem **Details**-Block `store-card__hours-toggle js-today-hours` |
 | Event-Kachel `.event-card` | wie Store-Kachel: Bild `event-card__media`, Absatz `event-card__badge chip chip--accent`, Gruppe `event-card__body`, Liste `chip-list` (Stores), Gruppe `event-card__footer` mit Absatz `event-card__price` + Button | Auf `events/`: Filterklassen ergänzen, z. B. `js-filter-item filter-soest filter-bad-sassendorf filter-angebot` |
@@ -98,10 +98,13 @@ Spalte „Blöcke“ zeigt, woraus der Baustein im Editor besteht. Die Klassen w
 | Öffnungszeiten `.hours` | **Tabelle**-Block mit Klasse `hours js-hours` (Store-Seite: zusätzlich `hours--table`); Spalte 1 Tag, Spalte 2 Zeiten | „geschlossen“ als Text eintragen. Der heutige Tag wird automatisch markiert |
 | Faktenliste `.fact-list` | **Tabelle**-Block mit Klasse `fact-list` (Spalte 1 Bezeichnung, Spalte 2 Wert) | Kopf der Store- und Eventseiten |
 | Detailkopf `.detail-hero` | Gruppe `detail-hero` → Spalten/Gruppe `detail-hero__grid`: Gruppe `detail-hero__media` (Bild + Absatz `detail-hero__badge chip`) und Gruppe mit H1, Absatz, Faktenliste, Buttons | |
-| Infokarten `.info-grid` / `.info-card` | Gruppe `info-grid` mit Gruppen `info-card` (Überschrift `info-card__title`, Absätze) | Die kleinen Icons vor dem Titel entfallen im Editor oder kommen als Bild-Block |
-| Bento „Schenken & stöbern“ `.bento` | Gruppe `bento` mit Gruppen `bento__tile bento__tile--large bento__tile--split` usw.; darin Bild `bento__image` + Gruppe `bento__content` (Absatz `bento__eyebrow`, verlinkte Überschrift `bento__title`, Absatz `bento__more link-arrow`) | |
-| Ablauf `.steps` | Gruppe `steps` (bzw. `steps steps--compact`) mit Gruppen `steps__item` (optional Bild `steps__media`, Überschrift, Absatz) | Nummern macht das CSS |
-| Kennzahlen `.stat-list` | Gruppe `stat-list` mit Gruppen `stat-list__item` (Absatz `stat-list__value`, Absatz `stat-list__label`) | |
+| Infokarten `.info-grid` / `.info-card` | Gruppe `info-grid` mit Gruppen `info-card` (Überschrift `info-card__title`, Absätze) | **Ohne Rahmen**, nur feine Linie oben (Rahmen nur bei klickbaren Kacheln). Die kleinen Icons vor dem Titel entfallen im Editor oder kommen als Bild-Block |
+| Bento `.bento` (wird nicht mehr verwendet) | Gruppe `bento` mit Gruppen `bento__tile bento__tile--large bento__tile--split` usw.; darin Bild `bento__image` + Gruppe `bento__content` (Absatz `bento__eyebrow`, verlinkte Überschrift `bento__title`, Absatz `bento__more link-arrow`) | |
+| Startseite: Gutscheine, Stempelkarte, Galerie `.teaser` | je eine Gruppe (Tag `section`, `section section--flush-top`) → `container` → Gruppe `teaser` (bei Stempelkarte `teaser teaser--reverse`) mit Bild-Block `teaser__media` (Gutschein/Stempelkarte zusätzlich `teaser__media--contain`) und Gruppe mit Überschrift `teaser__title`, Absatz `teaser__text`, Buttons | Gutschein-Button Standard, die anderen Stil Kontur |
+| Eventseite (Aufbau) | Detailkopf mit Faktentabelle, Buttons und bei Anfrage-Events dem Satz `detail-hero__note` „Termine auf Anfrage: …“; darunter Abschnitt „Was euch erwartet“ **nur wenn es einen eigenen Text gibt** (nicht den Teaser wiederholen), daneben „Das ist inklusive“; sonst nur „Das ist inklusive“. Keine zweite Buchen-Box in der Seitenleiste | Auf dem Handy rücken die Buttons per CSS vor die Faktentabelle |
+| Katalog-Kachel `.catalog-card` (**alle Kacheln**: Stores, Events, Buchen-Übersicht, Specials) | Vorlagen **„Store-Kachel“** (`patterns/store-card.php`), **„Event-Kachel“** (`patterns/event-card.php`) und für Specials „Specials-Liste“ + „Special – Beitragsinhalt“. Aufbau: Gruppe `catalog-card` → Bild `catalog-card__media`, Überschrift `catalog-card__title` mit Link, Absatz `catalog-card__meta` (Adresse bzw. Preis · Stores), optional Absatz `catalog-card__text`, bei Stores Details-Block `store-card__hours-toggle js-today-hours` mit Öffnungszeiten-Tabelle, unten `catalog-card__links` mit „Mehr Infos“ (`card-action`) und „Buchen“ (`card-action catalog-card__book`) bzw. Buchen-Menü `booking-menu--text booking-menu--up`. Specials: `catalog-card catalog-card--static` (keine Seite, nicht klickbar), Preis `catalog-card__price` | Kein Rahmen, keine Buttons; Rundung `--radius-organic`. Raster: `card-grid card-grid--catalog` (+ `card-grid--swipe` für Wischen auf dem Handy). Auf `/events/` an jeder Kachel die Filter-Klassen |
+| Ablauf `.steps` | Gruppe `steps` (bzw. `steps steps--compact`, Startseite `steps steps--plain` = ohne Kacheln, nur Linie oben und große Ziffer) mit Gruppen `steps__item` (optional Bild `steps__media`, Überschrift, Absatz) | Nummern macht das CSS |
+| Kennzahlen als Tabelle `.fact-list.fact-list--prices` | Tabellen-Block mit Klassen `fact-list fact-list--prices` (links Wert, rechts Erklärung) | Ersetzt die Kennzahlen-Kästen (`stat-list`) auf FAQ und Events |
 | Bild + Text `.teaser` | Gruppe `teaser` (`teaser--reverse` = Bild rechts) mit Bild `teaser__media` (`teaser__media--contain` für freigestellte Motive) und Gruppe mit Text | Alternativ Media-&-Text-Block, dann CSS anpassen |
 | Hervorgehobener Bereich `.highlight` | Gruppe `highlight` mit Bild `highlight__image` und Gruppe mit Text, Faktenliste, Buttons | Kurgäste-Special auf der Bad-Sassendorf-Seite |
 | FAQ `.faq-list` / `.faq-item` | Gruppe `faq-list` mit **Details**-Blöcken `faq-item` (Zusammenfassung = Frage, darin Absatz = Antwort) | FAQ-Seite: zusätzlich `js-filter-item filter-alle` bzw. `filter-soest` … und Gruppe `faq-group js-filter-group` je Kategorie |
@@ -137,7 +140,8 @@ Der Teil für Burger-Menü und Dropdown (`.burger`, `.js-dropdown`) gehört zum 
 
 Alles normale Seiten. Was pro Store bzw. Event gepflegt wird, steht im Prototyp in `data/stores.json` und `data/events.json` und dient als Checkliste:
 
-- **Store:** Name, Kurztext, Beschreibung, Foto + Alt-Text, Adresse, Google-Maps-Link, E-Mail, Telefon, Öffnungszeiten, Parken, Barrierefreiheit, Besonderheiten (Chips), RequestHub-Service (siehe Buchung).
+- **Store:** Name, Kurztext (steht oben im Kopf der Storeseite), Foto + Alt-Text, Adresse, Google-Maps-Link, E-Mail, Öffnungszeiten, Anfahrt & Parken, Barrierefreiheit, RequestHub-Service (siehe Buchung). **Keine Telefonnummer**, es gibt keine telefonische Erreichbarkeit. Unter dem Kopf nur noch die Karten Anfahrt & Parken, Barrierefreiheit, Öffnungszeiten und Kontakt (kein Abschnitt „Gut zu wissen“ mehr).
+- **Gutscheine:** ein erklärender Text und der Button „Gutschein online kaufen“ (keine getrennten Kacheln für Online- und Papiergutschein), darunter Stempelkarte und Fragen.
 - **Event** (dauerhaft, eigene Seite): Titel, Art (Angebot/Anlass), Teaser, Beschreibung, Foto, Preis + Hinweis, Dauer, Gruppengröße, Termine, „Das ist inklusive“, Stores, je Store eine Buchungsseite `/buchen/<slug>-<store>/` mit der RequestHub-Service-ID (Abschnitt 6).
 - **Special** (kurzfristig, nur Kachel): Beitrag in Kategorie „Specials“ mit Titel, Beitragsbild, Zeitraum + Store, zwei Sätzen Text, Preis, RequestHub-Link (Abschnitt 7).
 - **FAQ:** Details-Blöcke direkt auf der FAQ-Seite. Damit wird das Plugin Ultimate FAQ überflüssig; vorhandene Fragen einmal übertragen.
@@ -183,9 +187,11 @@ Grundsatz: **ein Buchungsformular pro Angebot UND Store.** Jede Buchungsseite l�
 - **Direkt ohne Menü:** Store-Kacheln und Storeseiten → `/buchen/keramik-bemalen-<store>/` (ohne Online-Buchung: `/kontakt/?store=<store>`). Kurgäste-Special auf der Bad-Sassendorf-Seite → `/buchen/kurgaeste-special-bad-sassendorf/`.
 - **Übersicht** `/buchen/`: Kacheln aller Angebote (Titel → Detailseite, Button → Buchen-Menü) und darunter die Specials-Liste.
 - **Buchungsseiten** `/buchen/<angebot>-<store>/` (Seiten-Eltern: „Buchen“), z. B. `/buchen/keramik-bemalen-soest/`, `/buchen/jga-bad-sassendorf/`. Nur für Stores mit Service-ID. Aufbau wie `buchen-jga-soest.html`:
-  1. Seitenkopf mit Eyebrow „Hand und Werk <Store>“, Titel „<Angebot> buchen“ und Teaser.
-  2. Vorlage **„Buchungsformular“** (`patterns/buchungsformular.php`): Custom-HTML-Block mit dem iframe für genau eine Service-ID (an zwei Stellen eintragen: iframe und „In neuem Tab öffnen“).
-  3. Absatz `booking__note` „Lieber in einem anderen Store?“ mit Links zu den anderen Stores dieses Angebots, dann Link zur Detailseite.
+  1. Seitenkopf nur mit Titel „<Angebot> in <Store> buchen“ (kein Teaser, keine Eyebrow).
+  2. Vorlage **„Buchungsformular“** (`patterns/buchungsformular.php`):
+     - oben Gruppe `booking__summary` mit Tabelle `fact-list` (Preis, Dauer, Gruppengröße, Termine, Store-Adresse – nur was es gibt, Werte von der Eventseite) und Absatz `booking__note` „Lieber in einem anderen Store?“,
+     - dann Custom-HTML-Block: Zeile „Formular lädt nicht? Direkt bei RequestHub öffnen“ **über** dem iframe und das iframe ohne `loading="lazy"` (Service-ID an beiden Stellen). Der Hinweis „Formular wird geladen …“ kommt aus dem CSS.
+  3. Darunter Link zur Detailseite.
 - **Neues Event:** je Store eine Buchungsseite anlegen (eine bestehende duplizieren, Titel, Store und Service-ID tauschen) und im Buchen-Menü der Event-Kachel und der Eventseite die Links eintragen.
 - Ein Custom-HTML-Block darf nur von **Administratoren** gespeichert werden.
 - Service-IDs (geprüft am 10.12.2026 in RequestHub, jeweils Soest / Bad Sassendorf):
@@ -209,14 +215,16 @@ Grundsatz: **ein Buchungsformular pro Angebot UND Store.** Jede Buchungsseite l�
 
 ---
 
-## 7. Specials (kurzfristige Aktionen)
+## 7. Specials des Monats (kurzfristige Aktionen)
+
+Auf der Seite heißen sie überall **„Specials des Monats“** (Menü, Seitentitel, Startseite, `/buchen/`). Adresse und Kategorie-Name im Backend bleiben kurz: `/specials/`, Kategorie „Specials“.
 
 Specials wechseln oft. Damit deine Freundin sie ohne Seitenbau pflegen kann, sind sie **Beiträge** statt Seiten:
 
 - Kategorie **„Specials“** (*Beiträge → Kategorien*), einmalig anlegen.
 - **Neues Special:** *Beiträge → Erstellen*, Kategorie „Specials“, Titel, **Beitragsbild** (Querformat), als Inhalt die Vorlage **„Special – Beitragsinhalt“** einfügen und Zeitraum, Text, Preis und den RequestHub-Link am Button anpassen. Den Service vorher in RequestHub anlegen. Veröffentlichen oder für ein Datum planen.
 - **Special vorbei:** Beitrag auf *Entwurf* stellen (nicht löschen). Fürs nächste Jahr einfach wieder veröffentlichen.
-- **Ausgabe:** Vorlage **„Specials-Liste“** (Abfrage-Loop, Filter: Kategorie „Specials“) auf `/specials/`, auf der Startseite (Abschnitt „Nur für kurze Zeit“) und unten auf `/buchen/`. Läuft gerade nichts, zeigt der Loop den Leerhinweis. Auf der Startseite kann die Sektion dann auch ganz ausgeblendet werden.
+- **Ausgabe:** Vorlage **„Specials-Liste“** (Abfrage-Loop, Filter: Kategorie „Specials“) auf `/specials/`, auf der Startseite (Abschnitt „Specials des Monats“) und unten auf `/buchen/`. Läuft gerade nichts, zeigt der Loop den Leerhinweis. Auf der Startseite kann die Sektion dann auch ganz ausgeblendet werden.
 - Die Beiträge haben technisch eine eigene Adresse, sie wird aber nirgends verlinkt. In Yoast/Rank Math für die Kategorie „Specials“ *noindex* setzen, damit Google sie nicht einzeln zeigt.
 - Dauerhafte Angebote wie Kurgäste-Special und Babyfußabdruck bleiben **Events** mit eigener Seite.
 - Die iframe-Höhe ist fest (980 px, mobil 1100 px). Falls RequestHub eine automatische Höhenanpassung anbietet, diese nutzen.
@@ -261,6 +269,6 @@ Specials wechseln oft. Damit deine Freundin sie ohne Seitenbau pflegen kann, sin
 ## 11. Offene Punkte
 
 - RequestHub-Services für Menden, Dortmund und den Babyfußabdruck.
-- Inhalte Menden und Dortmund (Adresse, Zeiten, Fotos), Telefonnummern aller Stores.
+- Inhalte Menden und Dortmund (Adresse, Zeiten, Fotos).
 - **„EventRaum Soest“** (Jakobistraße 20) steht auf der aktuellen Seite unter Standorte. Klären, ob er ein eigener Store, ein Teil von Soest oder nur ein Eventort ist.
 - Impressum und Datenschutz von der aktuellen Seite übernehmen.

@@ -9,18 +9,18 @@ module.exports = ({ site, stores, specials }) => ({
   html: c.layout({
     site,
     stores,
-    title: "Specials",
+    title: "Specials des Monats",
     active: "specials",
-    description: "Aktuelle Specials und Workshops bei Hand und Werk, nur für kurze Zeit.",
+    description: "Die Specials des Monats bei Hand und Werk: Workshops und Aktionen, nur für kurze Zeit.",
     body: [
       c.pageHero({
-        crumbs: [{ label: "Specials" }],
-        title: "Specials",
+        crumbs: [{ label: "Specials des Monats" }],
+        title: "Specials des Monats",
         intro: "Workshops und Aktionen, die es nur für kurze Zeit gibt. Schnell sein lohnt sich, die Plätze sind begrenzt."
       }),
       c.section({
         label: "specials-list-title",
-        content: `<h2 class="visually-hidden" id="specials-list-title">Aktuelle Specials</h2>
+        content: `<h2 class="visually-hidden" id="specials-list-title">Aktuelle Specials des Monats</h2>
     ${c.specialGrid(specials, stores)}`
       }),
       c.section({

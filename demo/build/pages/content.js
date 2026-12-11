@@ -20,29 +20,29 @@ module.exports = ({ site, stores, faq }) => {
         id: "ablauf",
         label: "process-title",
         content: `${c.sectionHeader({
-          eyebrow: "So funktioniert’s",
           title: "In vier Schritten zu deinem Lieblingsstück",
           id: "process-title",
           action: c.button({ label: "Buchen", url: "buchen.html", variant: "primary", iconLeft: c.icon.calendar })
         })}
-    ${c.steps(site.process, 4)}`
+    ${c.steps(site.process, 4, "plain")}`
       }),
       c.section({
         id: "preise",
         label: "prices-title",
-        content: `${c.sectionHeader({ eyebrow: "Preise", title: "Alles inklusive – du zahlst nur die Keramik", id: "prices-title" })}
-    ${c.statList(site.priceFacts)}`
+        content: `${c.sectionHeader({ title: "Alles inklusive – du zahlst nur die Keramik", id: "prices-title" })}
+    ${c.factList(site.priceFacts.map((f) => ({ label: f.value, value: c.esc(f.label) })), "fact-list--prices")}`
       }),
       c.section({
         id: "fragen",
         label: "faq-title",
-        content: `${c.sectionHeader({ eyebrow: "FAQ", title: "Häufige Fragen", id: "faq-title" })}
+        content: `${c.sectionHeader({ title: "Häufige Fragen", id: "faq-title" })}
+    <p class="jump-links">Springe zu: ${faq.map((g, i) => `<a href="#faq-${i + 1}">${c.esc(g.category)}</a>`).join(" · ")}</p>
     ${c.storeFilter(stores, "Fragen nach Store filtern")}
     <div class="js-filter-items">
       ${faq
         .map(
-          (g) => `<div class="faq-group js-filter-group">
-        <h3 class="faq-group__title">${c.esc(g.category)}</h3>
+          (g, i) => `<div class="faq-group js-filter-group">
+        <h3 class="faq-group__title" id="faq-${i + 1}">${c.esc(g.category)}</h3>
         ${c.faqList(g.items)}
       </div>`
         )
@@ -66,19 +66,18 @@ module.exports = ({ site, stores, faq }) => {
   const gutscheine = page("gutscheine.html", {
     title: "Gutscheine",
     active: "gutscheine",
-    description: "Verschenke kreative Zeit: Gutscheine online oder vor Ort kaufen, einlösbar in allen Stores. Plus: unsere Stempelkarte.",
+    description: "Verschenke kreative Zeit: Gutschein online kaufen, einlösbar in allen Stores. Plus: unsere Stempelkarte.",
     body: [
       c.pageHero({
         crumbs: [{ label: "Gutscheine" }],
         title: "Gutscheine",
-        intro: "Verschenke kreative Zeit – online oder vor Ort, einlösbar in all unseren Stores."
+        intro: "Verschenke kreative Zeit, einlösbar in all unseren Stores."
       }),
       c.section({
         label: "voucher-title",
         content: `<div class="teaser">
       <figure class="teaser__media teaser__media--contain"><img src="assets/images/gutschein.png" alt="Hand und Werk Geschenkgutschein in zwei Händen" width="1024" height="512"></figure>
       <div>
-        <p class="eyebrow">Geschenkidee</p>
         <h2 class="teaser__title" id="voucher-title">Verschenke kreative Zeit!</h2>
         <p class="teaser__text">${c.esc(v.intro)}</p>
         <div class="btn-group">
@@ -88,26 +87,11 @@ module.exports = ({ site, stores, faq }) => {
     </div>`
       }),
       c.section({
-        label: "voucher-options-title",
-        content: `${c.sectionHeader({ eyebrow: "Zwei Wege", title: "Online oder auf Papier", id: "voucher-options-title" })}
-    <div class="info-grid">
-      ${v.options
-        .map(
-          (o) => `${c.infoCard({
-            title: o.title,
-            content: `<p>${c.esc(o.text)}</p>`
-          })}`
-        )
-        .join("\n      ")}
-    </div>`
-      }),
-      c.section({
         id: "stempelkarte",
         label: "stamp-title",
         content: `<div class="teaser teaser--reverse">
       <figure class="teaser__media teaser__media--contain"><img src="assets/images/stempelkarte.png" alt="Hand und Werk Stempelkarte mit zehn Feldern" loading="lazy"></figure>
       <div>
-        <p class="eyebrow">Stempelkarte</p>
         <h2 class="teaser__title" id="stamp-title">10 Stempel = 1 Teil gratis</h2>
         <p class="teaser__text">${c.esc(v.stampCard)}</p>
       </div>
@@ -115,7 +99,7 @@ module.exports = ({ site, stores, faq }) => {
       }),
       c.section({
         label: "voucher-faq-title",
-        content: `${c.sectionHeader({ eyebrow: "FAQ", title: "Fragen zu Gutscheinen", id: "voucher-faq-title", action: `<a class="link-arrow" href="faq.html">Alle Fragen</a>` })}
+        content: `${c.sectionHeader({ title: "Fragen zu Gutscheinen", id: "voucher-faq-title", action: `<a class="link-arrow" href="faq.html">Alle Fragen</a>` })}
     ${c.faqList(v.faq)}`
       })
     ].join("\n")
@@ -197,7 +181,6 @@ module.exports = ({ site, stores, faq }) => {
             <h3 class="contact-list__title">${c.esc(s.name)}</h3>
             <p class="contact-list__address">${c.addressLine(s)}</p>
             ${contactLine("mail", s.email.startsWith("[") ? `<span class="chip chip--placeholder">E-Mail folgt</span>` : `<a href="mailto:${s.email}">${c.esc(s.email)}</a>`)}
-            ${contactLine("phone", s.phone ? c.esc(s.phone) : `<span class="chip chip--placeholder">Telefonnummer folgt</span>`)}
             <p><a class="link-arrow" href="store-${s.slug}.html">Zum Store</a></p>
           </div>`
             )
@@ -230,7 +213,7 @@ module.exports = ({ site, stores, faq }) => {
       }),
       c.section({
         label: "values-title",
-        content: `${c.sectionHeader({ eyebrow: "Wofür wir stehen", title: "Ein kreatives Wohnzimmer", id: "values-title" })}
+        content: `${c.sectionHeader({ title: "Ein kreatives Wohnzimmer", id: "values-title" })}
     <div class="info-grid">
       ${a.values.map((val) => c.infoCard({ title: val.title, content: `<p>${c.esc(val.text)}</p>` })).join("\n      ")}
     </div>`

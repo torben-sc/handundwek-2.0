@@ -9,3 +9,5 @@
 /* Startseite: Steps mit Foto → Zähler über das Bild legen */
 .steps__item:has(.steps__media) { padding-top: var(--space-5); }
 .steps__item:has(.steps__media)::before { position: absolute; top: calc(var(--space-5) + var(--space-3)); left: calc(var(--space-5) + var(--space-3)); margin: 0; border-color: transparent; background: var(--color-cream); box-shadow: var(--shadow-sm); }
+.steps--plain .steps__item:has(.steps__media) { padding-top: var(--space-5); }
+.steps--plain .steps__item:has(.steps__media)::before { position: static; background: none; box-shadow: none; }

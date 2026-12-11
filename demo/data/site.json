@@ -2,8 +2,8 @@
   "siteName": "Hand und Werk",
   "tagline": "Keramik bemalen in Soest, Menden, Dortmund & Bad Sassendorf",
   "announcement": {
-    "text": "🎄 Alle Keramikteile aus Buchungen bis zum 18.12. sind rechtzeitig vor Weihnachten abholbereit.",
-    "textShort": "🎄 Buchungen bis 18.12. sind vor Weihnachten abholbereit.",
+    "text": "Alle Keramikteile aus Buchungen bis zum 18.12. sind rechtzeitig vor Weihnachten abholbereit.",
+    "textShort": "Buchungen bis 18.12. sind vor Weihnachten abholbereit.",
     "linkText": "Last-Minute-Gutschein",
     "linkUrl": "gutscheine.html"
   },
@@ -20,7 +20,7 @@
       "key": "events"
     },
     {
-      "label": "Specials",
+      "label": "Specials des Monats",
       "url": "specials.html",
       "key": "specials"
     },
@@ -45,7 +45,7 @@
       "url": "events.html"
     },
     {
-      "label": "Specials",
+      "label": "Specials des Monats",
       "url": "specials.html"
     },
     {
@@ -205,18 +205,8 @@
     ]
   },
   "vouchers": {
-    "intro": "Ihr könnt unsere Gutscheine ganz einfach online kaufen oder einen schönen Papiergutschein vor Ort im Store erwerben. Alle Gutscheine sind in all unseren Stores einlösbar.",
+    "intro": "Mit einem Gutschein verschenkst du kreative Zeit. Du suchst dir online einen Wunschbetrag aus, bezahlst und bekommst den Gutschein direkt per E-Mail, zum Ausdrucken oder Weiterleiten. Einlösen lässt er sich in all unseren Stores, auch in Teilen.",
     "shopUrl": "https://handundwerk.requesthub.de/gutscheine",
-    "options": [
-      {
-        "title": "Online-Gutschein",
-        "text": "Wunschbetrag wählen, bezahlen und direkt per E-Mail erhalten – zum Ausdrucken oder Weiterleiten."
-      },
-      {
-        "title": "Papiergutschein",
-        "text": "Liebevoll gestaltet zum Verschenken – erhältlich in jedem unserer Stores."
-      }
-    ],
     "stampCard": "Hol dir deine Stempelkarte direkt bei uns im Laden. Für jedes Teil erhältst du einen Stempel. Sobald du zehn Stempel gesammelt hast, darfst du dir ein Teil deiner Wahl bis zu 10 € kostenlos aussuchen. So sagen wir Danke für deine Treue zu Hand und Werk.",
     "faq": [
       {

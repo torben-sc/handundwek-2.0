@@ -8,17 +8,17 @@
   <meta name="description" content="Hand und Werk in Soest, Menden, Dortmund und Bad Sassendorf – Adressen, Öffnungszeiten und Buchung.">
   <link rel="icon" href="assets/images/logo.png">
   <link rel="preload" href="assets/fonts/karla.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/tokens.css?v=mxhx3mch">
-  <link rel="stylesheet" href="css/base.css?v=mxhx3mch">
-  <link rel="stylesheet" href="css/components.css?v=mxhx3mch">
-  <link rel="stylesheet" href="css/pages.css?v=mxhx3mch">
+  <link rel="stylesheet" href="css/tokens.css?v=mxiuxv70">
+  <link rel="stylesheet" href="css/base.css?v=mxiuxv70">
+  <link rel="stylesheet" href="css/components.css?v=mxiuxv70">
+  <link rel="stylesheet" href="css/pages.css?v=mxiuxv70">
 </head>
 <body>
 <!-- Generiert aus build/ – nicht direkt bearbeiten, sondern "node build/build.js" ausführen -->
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
 <div class="announcement-bar" role="region" aria-label="Hinweis">
   <div class="container announcement-bar__inner">
-    <p class="announcement-bar__text"><span class="announcement-bar__long">🎄 Alle Keramikteile aus Buchungen bis zum 18.12. sind rechtzeitig vor Weihnachten abholbereit.</span><span class="announcement-bar__short">🎄 Buchungen bis 18.12. sind vor Weihnachten abholbereit.</span></p>
+    <p class="announcement-bar__text"><span class="announcement-bar__long">Alle Keramikteile aus Buchungen bis zum 18.12. sind rechtzeitig vor Weihnachten abholbereit.</span><span class="announcement-bar__short">Buchungen bis 18.12. sind vor Weihnachten abholbereit.</span></p>
     <a class="announcement-bar__link" href="gutscheine.html">Last-Minute-Gutschein →</a>
   </div>
 </div>
@@ -56,7 +56,7 @@
         </div>
       </li>
       <li class="main-nav__item"><a class="main-nav__link" href="events.html">Events</a></li>
-      <li class="main-nav__item"><a class="main-nav__link" href="specials.html">Specials</a></li>
+      <li class="main-nav__item"><a class="main-nav__link" href="specials.html">Specials des Monats</a></li>
       <li class="main-nav__item"><a class="main-nav__link" href="gutscheine.html">Gutscheine</a></li>
       <li class="main-nav__item"><a class="main-nav__link" href="faq.html">FAQ &amp; Ablauf</a></li>
       </ul>
@@ -90,7 +90,7 @@
         </ul>
       </li>
       <li><a class="mobile-menu__link" href="events.html">Events</a></li>
-      <li><a class="mobile-menu__link" href="specials.html">Specials</a></li>
+      <li><a class="mobile-menu__link" href="specials.html">Specials des Monats</a></li>
       <li><a class="mobile-menu__link" href="gutscheine.html">Gutscheine</a></li>
       <li><a class="mobile-menu__link" href="faq.html">FAQ &amp; Ablauf</a></li>
       </ul>
@@ -115,7 +115,6 @@
     <li><a href="index.html">Start</a></li>
     <li><span aria-current="page">Stores</span></li>
   </ol></nav>
-    
     <h1 class="page-hero__title">Unsere Stores</h1>
     <p class="page-hero__intro">Vier Stores, ein Gefühl: Such dir einen Ort aus, komm spontan vorbei oder buche kostenlos deinen Platz.</p>
   </div>
@@ -123,100 +122,92 @@
 <section class="section" aria-labelledby="stores-list-title">
   <div class="container">
 <h2 class="visually-hidden" id="stores-list-title">Alle Stores</h2>
-    <div class="card-grid card-grid--2">
-    <article class="store-card">
-    <figure class="store-card__media"><img src="assets/images/studio-soest.jpg" alt="Der Store Soest in der Salzgasse von außen" loading="lazy" width="1024" height="683"></figure>
-    
-    
-  <div class="store-card__body">
-    <h3 class="store-card__title"><a href="store-soest.html">Store Soest</a></h3>
-    <p class="store-card__address">Salzgasse 3, 59494 Soest</p>
-    <p class="store-card__info">Unser erster Store mitten in der Soester Altstadt – gemütlich, offen und nur zwei Gehminuten von den Parkplätzen entfernt.</p>
-    <div class="store-card__hours">
-      <p class="store-card__hours-title">Öffnungszeiten</p>
-      <figure class="hours js-hours"><table><tbody>
+    <div class="card-grid card-grid--2 card-grid--catalog">
+    <article class="catalog-card">
+  <figure class="catalog-card__media"><img src="assets/images/studio-soest.jpg" alt="Der Store Soest in der Salzgasse von außen" loading="lazy" width="1024" height="683"></figure>
+  <h3 class="catalog-card__title"><a href="store-soest.html">Store Soest</a></h3>
+  <p class="catalog-card__meta">Salzgasse 3, 59494 Soest</p>
+  
+  <p class="catalog-card__text">Unser erster Store mitten in der Soester Altstadt – gemütlich, offen und nur zwei Gehminuten von den Parkplätzen entfernt.</p>
+  
+  <details class="store-card__hours-toggle js-today-hours">
+    <summary>Öffnungszeiten</summary>
+    <figure class="hours js-hours"><table><tbody>
     <tr><td>Mi</td><td>18:00–20:30</td></tr>
     <tr><td>Do</td><td>15:00–17:30, 18:00–20:30</td></tr>
     <tr><td>Fr</td><td>15:00–17:30, 18:00–20:30</td></tr>
     <tr><td>Sa</td><td>13:00–15:30, 16:00–18:30</td></tr>
     <tr><td>So</td><td>12:00–14:30, 15:00–17:30</td></tr>
   </tbody></table></figure>
-    </div>
-    <div class="store-card__actions">
-      <p class="store-card__cta link-arrow" aria-hidden="true">Zum Store</p>
-      <a class="btn btn--primary btn--sm card-action" href="buchen-keramik-bemalen-soest.html" aria-label="Store Soest buchen">Buchen</a>
-    </div>
-  </div>
+  </details>
+  <p class="catalog-card__links">
+    <a class="card-action" href="store-soest.html" aria-label="Mehr Infos zu Store Soest">Mehr Infos</a>
+    <a class="card-action catalog-card__book" href="buchen-keramik-bemalen-soest.html" aria-label="Store Soest buchen">Buchen</a>
+  </p>
 </article>
-    <article class="store-card">
-    <div class="store-card__media"><div class="placeholder-img" role="img" aria-label="Platzhalterbild: Foto Store Menden folgt">Foto Store Menden folgt</div></div>
-    <p class="store-card__badge chip chip--placeholder">Inhalte folgen</p>
-    
-  <div class="store-card__body">
-    <h3 class="store-card__title"><a href="store-menden.html">Store Menden</a></h3>
-    <p class="store-card__address">[Straße &amp; Hausnr.], [PLZ] Menden</p>
-    <p class="store-card__info">[Platzhalter] Kurzbeschreibung des Stores in Menden – Lage, Atmosphäre, Besonderheiten.</p>
-    <div class="store-card__hours">
-      <p class="store-card__hours-title">Öffnungszeiten</p>
-      <figure class="hours js-hours"><table><tbody>
+    <article class="catalog-card">
+  <div class="catalog-card__media"><div class="placeholder-img" role="img" aria-label="Platzhalterbild: Foto Store Menden folgt">Foto Store Menden folgt</div></div>
+  <h3 class="catalog-card__title"><a href="store-menden.html">Store Menden</a></h3>
+  <p class="catalog-card__meta">[Straße &amp; Hausnr.], [PLZ] Menden</p>
+  <p class="catalog-card__meta"><span class="chip chip--placeholder">Inhalte folgen</span></p>
+  <p class="catalog-card__text">[Platzhalter] Kurzbeschreibung des Stores in Menden – Lage, Atmosphäre, Besonderheiten.</p>
+  
+  <details class="store-card__hours-toggle js-today-hours">
+    <summary>Öffnungszeiten</summary>
+    <figure class="hours js-hours"><table><tbody>
     <tr><td>Mi</td><td>[Zeiten folgen]</td></tr>
     <tr><td>Do</td><td>[Zeiten folgen]</td></tr>
     <tr><td>Fr</td><td>[Zeiten folgen]</td></tr>
     <tr><td>Sa</td><td>[Zeiten folgen]</td></tr>
     <tr><td>So</td><td>[Zeiten folgen]</td></tr>
   </tbody></table></figure>
-    </div>
-    <div class="store-card__actions">
-      <p class="store-card__cta link-arrow" aria-hidden="true">Zum Store</p>
-      <a class="btn btn--primary btn--sm card-action" href="kontakt.html?store=menden" aria-label="Store Menden buchen">Buchen</a>
-    </div>
-  </div>
+  </details>
+  <p class="catalog-card__links">
+    <a class="card-action" href="store-menden.html" aria-label="Mehr Infos zu Store Menden">Mehr Infos</a>
+    <a class="card-action catalog-card__book" href="kontakt.html?store=menden" aria-label="Store Menden buchen">Buchen</a>
+  </p>
 </article>
-    <article class="store-card">
-    <div class="store-card__media"><div class="placeholder-img" role="img" aria-label="Platzhalterbild: Foto Store Dortmund folgt">Foto Store Dortmund folgt</div></div>
-    <p class="store-card__badge chip chip--placeholder">Inhalte folgen</p>
-    
-  <div class="store-card__body">
-    <h3 class="store-card__title"><a href="store-dortmund.html">Store Dortmund</a></h3>
-    <p class="store-card__address">[Straße &amp; Hausnr.], [PLZ] Dortmund</p>
-    <p class="store-card__info">[Platzhalter] Kurzbeschreibung des Stores in Dortmund – Lage, Atmosphäre, Besonderheiten.</p>
-    <div class="store-card__hours">
-      <p class="store-card__hours-title">Öffnungszeiten</p>
-      <figure class="hours js-hours"><table><tbody>
+    <article class="catalog-card">
+  <div class="catalog-card__media"><div class="placeholder-img" role="img" aria-label="Platzhalterbild: Foto Store Dortmund folgt">Foto Store Dortmund folgt</div></div>
+  <h3 class="catalog-card__title"><a href="store-dortmund.html">Store Dortmund</a></h3>
+  <p class="catalog-card__meta">[Straße &amp; Hausnr.], [PLZ] Dortmund</p>
+  <p class="catalog-card__meta"><span class="chip chip--placeholder">Inhalte folgen</span></p>
+  <p class="catalog-card__text">[Platzhalter] Kurzbeschreibung des Stores in Dortmund – Lage, Atmosphäre, Besonderheiten.</p>
+  
+  <details class="store-card__hours-toggle js-today-hours">
+    <summary>Öffnungszeiten</summary>
+    <figure class="hours js-hours"><table><tbody>
     <tr><td>Mi</td><td>[Zeiten folgen]</td></tr>
     <tr><td>Do</td><td>[Zeiten folgen]</td></tr>
     <tr><td>Fr</td><td>[Zeiten folgen]</td></tr>
     <tr><td>Sa</td><td>[Zeiten folgen]</td></tr>
     <tr><td>So</td><td>[Zeiten folgen]</td></tr>
   </tbody></table></figure>
-    </div>
-    <div class="store-card__actions">
-      <p class="store-card__cta link-arrow" aria-hidden="true">Zum Store</p>
-      <a class="btn btn--primary btn--sm card-action" href="kontakt.html?store=dortmund" aria-label="Store Dortmund buchen">Buchen</a>
-    </div>
-  </div>
+  </details>
+  <p class="catalog-card__links">
+    <a class="card-action" href="store-dortmund.html" aria-label="Mehr Infos zu Store Dortmund">Mehr Infos</a>
+    <a class="card-action catalog-card__book" href="kontakt.html?store=dortmund" aria-label="Store Dortmund buchen">Buchen</a>
+  </p>
 </article>
-    <article class="store-card">
-    <figure class="store-card__media"><img src="assets/images/studio-bad-sassendorf.jpg" alt="Gast wählt Farben am großen Farbregal im Store Bad Sassendorf" loading="lazy" width="1024" height="683"></figure>
-    
-    <p class="store-card__badge chip chip--accent">Kurgäste-Special</p>
-  <div class="store-card__body">
-    <h3 class="store-card__title"><a href="store-bad-sassendorf.html">Store Bad Sassendorf</a></h3>
-    <p class="store-card__address">Kaiserstraße 3a, 59505 Bad Sassendorf</p>
-    <p class="store-card__info">Hell, barrierefrei und mit großem Parkplatz direkt vor der Tür – plus Kurgäste-Special jeden Dienstag.</p>
-    <div class="store-card__hours">
-      <p class="store-card__hours-title">Öffnungszeiten</p>
-      <figure class="hours js-hours"><table><tbody>
+    <article class="catalog-card">
+  <figure class="catalog-card__media"><img src="assets/images/studio-bad-sassendorf.jpg" alt="Gast wählt Farben am großen Farbregal im Store Bad Sassendorf" loading="lazy" width="1024" height="683"></figure>
+  <h3 class="catalog-card__title"><a href="store-bad-sassendorf.html">Store Bad Sassendorf</a></h3>
+  <p class="catalog-card__meta">Kaiserstraße 3a, 59505 Bad Sassendorf</p>
+  
+  <p class="catalog-card__text">Hell, barrierefrei und mit großem Parkplatz direkt vor der Tür – plus Kurgäste-Special jeden Dienstag.</p>
+  <p class="catalog-card__meta">Mit Kurgäste-Special</p>
+  <details class="store-card__hours-toggle js-today-hours">
+    <summary>Öffnungszeiten</summary>
+    <figure class="hours js-hours"><table><tbody>
     <tr><td>Di</td><td>18:00 Kurgäste-Special</td></tr>
     <tr><td>Sa</td><td>13:00–15:30, 16:00–18:30</td></tr>
     <tr><td>So</td><td>12:00–14:30, 15:00–17:30</td></tr>
   </tbody></table></figure>
-    </div>
-    <div class="store-card__actions">
-      <p class="store-card__cta link-arrow" aria-hidden="true">Zum Store</p>
-      <a class="btn btn--primary btn--sm card-action" href="buchen-keramik-bemalen-bad-sassendorf.html" aria-label="Store Bad Sassendorf buchen">Buchen</a>
-    </div>
-  </div>
+  </details>
+  <p class="catalog-card__links">
+    <a class="card-action" href="store-bad-sassendorf.html" aria-label="Mehr Infos zu Store Bad Sassendorf">Mehr Infos</a>
+    <a class="card-action catalog-card__book" href="buchen-keramik-bemalen-bad-sassendorf.html" aria-label="Store Bad Sassendorf buchen">Buchen</a>
+  </p>
 </article>
   </div>
   </div>
@@ -260,6 +251,6 @@
     </div>
   </div>
 </footer>
-<script src="js/main.js?v=mxhx3mch" defer></script>
+<script src="js/main.js?v=mxiuxv70" defer></script>
 </body>
 </html>

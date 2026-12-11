@@ -84,7 +84,7 @@ a:hover { color: var(--color-link-hover); }
   color: var(--color-white);
   border-radius: var(--radius-sm);
 }
-.skip-link:focus { top: var(--space-4); color: var(--color-white); }
+.skip-link:focus, .skip-link:hover { top: var(--space-4); color: var(--color-white); }
 
 .lead { font-size: var(--fs-md); color: var(--color-text-muted); max-width: 62ch; }
 .text-muted { color: var(--color-text-muted); }

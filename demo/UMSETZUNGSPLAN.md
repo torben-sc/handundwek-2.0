@@ -25,7 +25,6 @@ Technische Details zu jedem Baustein stehen in [WORDPRESS-NOTES.md](WORDPRESS-NO
 ### Inhalte, die noch fehlen
 
 - [ ] Menden und Dortmund: Adresse, Öffnungszeiten, Fotos, kurzer Text
-- [ ] Telefonnummern aller Stores
 - [ ] Weihnachtskugel-Workshop (Special): Preis und Zeitraum; Dauer der Anlass-Events
 - [ ] Impressum und Datenschutz (von der aktuellen Seite übernehmen, Abschnitt zum Buchungstool ergänzen)
 - [ ] Empfänger-Adresse für das Kontaktformular
@@ -84,7 +83,7 @@ Technische Details zu jedem Baustein stehen in [WORDPRESS-NOTES.md](WORDPRESS-NO
 
 ## Phase 3 – Header, Footer, Navigation
 
-- [ ] Template-Part **Header** als schwebender Balken direkt auf dem Seitenanfang (`site-header` → `container` → `site-header__bar`, siehe WORDPRESS-NOTES Abschnitt 2; prüfen, dass er beim Scrollen klebt und den Seitenkopf nicht verdeckt): Logo, Navigation-Block mit Hauptmenü (Stores ▾, Events, Specials, Gutscheine, FAQ & Ablauf), Button „Kontakt“ und Buchen-Menü (Details-Block mit den vier Stores → Keramik bemalen)
+- [ ] Template-Part **Header** als schwebender Balken direkt auf dem Seitenanfang (`site-header` → `container` → `site-header__bar`, siehe WORDPRESS-NOTES Abschnitt 2; prüfen, dass er beim Scrollen klebt und den Seitenkopf nicht verdeckt): Logo, Navigation-Block mit Hauptmenü (Stores ▾, Events, Specials des Monats, Gutscheine, FAQ & Ablauf), Button „Kontakt“ und Buchen-Menü (Details-Block mit den vier Stores → Keramik bemalen)
 - [ ] Mobilmenü des Navigation-Blocks prüfen und gestalten
 - [ ] Template-Part **Footer** (hell, feine Linie oben): Über-uns-Text, E-Mail, Social-Icons, Impressum/Datenschutz
 - [ ] Hinweisleiste: WPFront Notification Bar in Blush/Bordeaux umfärben oder als Gruppe in den Header

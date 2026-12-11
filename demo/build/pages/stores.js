@@ -21,7 +21,7 @@ module.exports = ({ site, stores, events, faq }) => {
         c.section({
           label: "stores-list-title",
           content: `<h2 class="visually-hidden" id="stores-list-title">Alle Stores</h2>
-    ${c.cardGrid(stores.map(c.storeCard), 2)}`
+    ${c.cardGrid(stores.map((s) => c.storeCardCatalog(s, { detailed: true })), 2, { cls: "card-grid--catalog" })}`
         }),
         c.section({
           modifier: "flush-top",
@@ -41,7 +41,6 @@ module.exports = ({ site, stores, events, faq }) => {
     const kurgaeste = events.find((e) => e.slug === "kurgaeste-special");
     const ph = (v, fallback) => (v ? v : `<span class="chip chip--placeholder">${fallback}</span>`);
     const email = store.email.startsWith("[") ? ph("", "E-Mail folgt") : `<a href="mailto:${store.email}">${c.esc(store.email)}</a>`;
-    const phone = store.phone ? `<a href="tel:${store.phone.replace(/\s/g, "")}">${c.esc(store.phone)}</a>` : ph("", "Telefonnummer folgt");
 
     // FAQ-Teaser: zuerst storespezifische Fragen, dann allgemeine
     const all = faq.flatMap((g) => g.items);
@@ -57,13 +56,11 @@ module.exports = ({ site, stores, events, faq }) => {
         : store.hasKurgaesteSpecial
         ? `<p class="detail-hero__badge chip chip--accent">Kurgäste-Special</p>`
         : "",
-      eyebrow: "Store",
       title: c.esc(store.name),
       intro: c.esc(store.shortInfo),
       facts: [
         { label: "Adresse", value: c.addressLine(store) },
-        { label: "E-Mail", value: email },
-        { label: "Telefon", value: phone }
+        { label: "E-Mail", value: email }
       ],
       actions: [
         c.button({ label: "Buchen", url: c.storeBookingUrl(store), variant: "primary", iconLeft: c.icon.calendar }),
@@ -75,11 +72,7 @@ module.exports = ({ site, stores, events, faq }) => {
       label: "info-title",
       content: `<div class="layout-aside">
       <div>
-        ${c.sectionHeader({ eyebrow: "Über den Store", title: "Gut zu wissen", id: "info-title" })}
-        <div class="prose"><p>${c.esc(store.description)}</p></div>
-        <ul class="chip-list chip-list--spaced" aria-label="Besonderheiten">
-          ${store.features.map((f) => `<li>${c.esc(f)}</li>`).join("")}
-        </ul>
+        <h2 class="visually-hidden" id="info-title">Anfahrt und Infos</h2>
         <div class="info-grid">
           ${c.infoCard({
             title: "Anfahrt & Parken",
@@ -102,7 +95,7 @@ module.exports = ({ site, stores, events, faq }) => {
           title: "Kontakt",
           iconName: "mail",
           content: `<p>${c.esc(store.address.street)}<br>${c.esc(store.address.zip)} ${c.esc(store.address.city)}</p>
-          <p>${email}<br>${phone}</p>`
+          <p>${email}</p>`
         })}
       </aside>
     </div>`
@@ -137,14 +130,13 @@ module.exports = ({ site, stores, events, faq }) => {
     const eventsSection = c.section({
       label: "store-events-title",
       content: `${c.sectionHeader({
-        eyebrow: "Events",
         title: `Das gibt’s in ${c.esc(store.city)}`,
         id: "store-events-title",
         action: `<a class="link-arrow" href="events.html">Alle Events</a>`
       })}
     ${
       storeEvents.length
-        ? c.cardGrid(storeEvents.slice(0, 6).map(c.eventCardCompact), 3, { swipe: true })
+        ? c.cardGrid(storeEvents.slice(0, 6).map((x) => c.eventCardCatalog(x)), 3, { swipe: true, cls: "card-grid--catalog" })
         : `<p class="empty-state">Für diesen Store sind noch keine Events hinterlegt. <a href="events.html">Alle Events ansehen</a></p>`
     }`
     });
@@ -152,7 +144,6 @@ module.exports = ({ site, stores, events, faq }) => {
     const faqSection = c.section({
       label: "store-faq-title",
       content: `${c.sectionHeader({
-        eyebrow: "FAQ",
         title: `Häufige Fragen zu ${c.esc(store.city)}`,
         id: "store-faq-title",
         action: c.button({ label: "Alle Fragen", url: `faq.html?store=${store.slug}#fragen`, variant: "outline" })

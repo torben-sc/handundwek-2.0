@@ -24,13 +24,15 @@ Antworten und Texte auf **Deutsch** (du-Form, warm, ohne Werbesprech).
 
 ## Inhalte und Begriffe
 
-- Navigation: Stores ▾ · Events · Specials · Gutscheine · FAQ & Ablauf · Buttons „Kontakt“ (Kontur) und „Buchen“ (Bordeaux).
+- Navigation: Stores ▾ · Events · Specials des Monats · Gutscheine · FAQ & Ablauf · Buttons „Kontakt“ (Kontur) und „Buchen“ (Bordeaux).
 - Design schlicht halten: geringe Farbunterschiede. Header = schwebender, abgerundeter Balken (hell, feiner Rand), der ohne eigenen Platz direkt auf dem Seitenanfang liegt (jede Seite beginnt mit `hero`, `page-hero` oder `detail-hero`), Footer hell mit feiner Linie, keine orangen Flächen.
 - Buchung: **ein Formular pro Angebot UND Store**: `buchen-<angebot>-<store>.html` (WordPress `/buchen/<angebot>-<store>/`) lädt genau einen Service (`…/buchen?sv=<ID>`). `/buchen/` ist die Übersicht. Buttons heißen immer **„Buchen“**: Header, Event-Kacheln, Eventseiten und Specials öffnen ein **Store-Menü** (Details-Block `booking-menu`, Bausteine `bookingMenu()`/`bookingOptions()`), Store-Buttons führen direkt zur Keramik-Seite des Stores. Stores ohne Service-ID → `kontakt.html?store=<slug>` („auf Anfrage“). Specials-Menü führt direkt zu RequestHub. Service-IDs je Store: `demo/data/stores.json` (`bookingServiceId`, Keramik bemalen) und `demo/data/events.json` (`bookingServices`).
 - Events vs. Specials: **Events** (`data/events.json`, Kategorien `angebot`/`anlass`) sind dauerhaft und haben eine eigene Seite plus Buchungsseite. **Specials** (`data/specials.json`) sind kurzfristige Aktionen: nur eine Kachel mit Buchen-Menü (je Store direkt zu RequestHub, `bookingServices`), keine eigene Seite. In WordPress = Beiträge der Kategorie „Specials“, ausgegeben per Abfrage-Loop. Startseite: Specials-Sektion (entfällt, wenn keins läuft) und Events-Sektion getrennt.
 - Gutscheine: nur der Link „Gutschein online kaufen“ → `https://handundwerk.requesthub.de/gutscheine`.
 - Kontaktformular = Contact Form 7, Vorlage `demo/wordpress/cf7-kontakt.txt`.
-- Fehlende Inhalte (Menden/Dortmund, Telefonnummern, Workshop-Preis …) nie erfinden, sondern als Platzhalter kennzeichnen.
+- **Keine Telefonnummern** (keine telefonische Erreichbarkeit), Kontakt nur per E-Mail und Formular.
+- Specials heißen auf der Seite immer **„Specials des Monats“** (Adresse bleibt `/specials/`).
+- Fehlende Inhalte (Menden/Dortmund, Workshop-Preis …) nie erfinden, sondern als Platzhalter kennzeichnen.
 
 ## Arbeitsweise
 
