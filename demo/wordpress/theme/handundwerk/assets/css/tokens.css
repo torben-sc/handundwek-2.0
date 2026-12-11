@@ -83,7 +83,7 @@
   --radius-sm: 8px;
   --radius-md: 16px;
   --radius-lg: 28px;
-  --radius-organic: 22px 30px 18px 26px; /* leicht unregelmäßig, „handgemacht“ (Katalog-Kacheln) */
+  --radius-image: 7px 10px 6px 9px;  /* alle Bilder: dezent, leicht unregelmäßig („handgemacht“) */
   --radius-pill: 999px;
   --radius-round: 50%;
 

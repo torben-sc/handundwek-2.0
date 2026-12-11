@@ -116,7 +116,8 @@
     - Handy: Im Store- und Event-Kopf stehen die Buttons vor der Faktentabelle; im Header ist „Hand und Werk“ neben dem Logo wieder zu sehen.
     - Bewusst nicht geändert: Kontakt-Karte auf der Storeseite (soll laut Vorgabe bleiben), Filter auf `events.html` (nach Art wie bisher).
 32. **Katalog-Kacheln auf der Startseite (Variante A aus dem Kachel-Test).**
-    - Stores und Events ohne Kasten und Rahmen: Bild mit leicht unregelmäßiger Rundung (`--radius-organic`), darunter Titel, Adresse bzw. Preis frei stehend.
+    - Stores und Events ohne Kasten und Rahmen: Bild mit leicht unregelmäßiger Rundung (`--radius-image`), darunter Titel, Adresse bzw. Preis frei stehend.
     - Stores behalten das Öffnungszeiten-Dropdown („Heute …“ / „Alle Zeiten“) und haben die Links „Mehr Infos“ und „Buchen →“; Events „Mehr Infos“ und „Buchen“ als Text-Link mit Store-Menü (`booking-menu--text`).
     - Ganze Kachel klickbar, auf dem Handy weiter zum Wischen.
     - Danach auf **alle Kacheln** übertragen: Stores-Übersicht (mit Kurztext und „Mit Kurgäste-Special“), Events-Übersicht (mit Kurztext, Preis · Stores statt Chips), Buchen-Übersicht, „Weitere Events“, Events auf den Store-Seiten und Specials (nicht klickbar, Art · Zeitraum · Store als Infozeile, Preis und Buchen-Menü). Die alten Bausteine `storeCard`, `storeCardCompact`, `eventCard`, `eventCardCompact` und `specialCard` sind entfernt.
+33. **Dezentere Bildrundungen.** Alle Bilder (Kacheln, Bild-Text-Bänder, Detailköpfe, Ablauf, Galerie, Karte) nutzen ein gemeinsames Token `--radius-image` (7/10/6/9 px, leicht unregelmäßig) statt 16–30 px. Buttons, Header-Balken und Menüs behalten ihre Rundung.
