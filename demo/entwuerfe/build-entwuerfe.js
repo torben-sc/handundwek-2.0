@@ -531,7 +531,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.08;margin:0}
 .menu li a{display:block;padding:10px 12px;text-decoration:none;font-size:15px}.menu li a:hover{background:#f6f3f1}
 .menu--text summary{border:0;padding:0;border-radius:0;font-size:14px;color:var(--bx)}.menu--text summary:hover,.menu--text[open] summary{background:none;color:var(--bx-dark);text-decoration:underline;text-underline-offset:4px}
 /* Hero: ein großes Bild, darunter das Ausstellungsschild */
-.hero{padding:12px 0 0}
+.hero{padding:0}
 .hero__img{width:100%;height:min(58vh,620px);object-fit:cover}
 .label{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:40px;align-items:end;padding:28px 0 0}
 .hero h1{font-size:clamp(36px,4.6vw,66px);max-width:16ch}
@@ -583,7 +583,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.08;margin:0}
 .foot h2{font-size:20px;margin-bottom:8px}.foot p{margin:0 0 6px;color:var(--muted)}
 @media (max-width:1000px){.nav{display:none}.hang,.row4,.series{grid-template-columns:repeat(2,minmax(0,1fr))}.hang>*{margin-top:0!important}.hang>:nth-child(even){margin-top:60px!important}.trio{grid-template-columns:1fr 1fr}.voucher{grid-column:1/-1;grid-row:auto}}
 @media (max-width:760px){.label{grid-template-columns:1fr;gap:18px}.feature{grid-template-columns:1fr;gap:20px}.foot .wrap{grid-template-columns:1fr}.trio{grid-template-columns:1fr}.voucher{grid-template-columns:1fr;padding:28px;gap:24px}.voucher__img{aspect-ratio:16/10}.extras{margin-top:72px;padding:40px 0}}
-@media (max-width:599px){:root{--wrap:calc(100% - 40px)}.head .wrap{height:62px;gap:12px}.logo span{display:none}.hero{padding:0}.hero__img{height:44vh;width:calc(100% + 40px);margin-left:-20px;max-width:none}
+@media (max-width:599px){:root{--wrap:calc(100% - 40px)}.head .wrap{height:62px;gap:12px}.logo span{display:none}.hero{padding:0}.hero__img{height:44vh}
 .sec{padding-top:72px}.hang,.row4{grid-template-columns:repeat(4,72%);overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-20px;padding-right:20px;gap:18px}.hang>:nth-child(n),.row4>*{scroll-snap-align:start;margin-top:0!important}
 .series{grid-template-columns:1fr 1fr;gap:20px 14px}.series img{aspect-ratio:1}.label p{font-size:15px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}`;
@@ -596,14 +596,14 @@ const cBody = `<div class="top">${esc(site.announcement.text)} <a href="${site.a
   ${menu(keramikOptions, "Maltermin buchen")}
 </div></header>
 <main>
-<section class="hero"><div class="wrap">
+<section class="hero">
   <img class="hero__img" src="assets/images/img_4815.jpeg" alt="Person hält eine rot-weiß bemalte Schale">
-  <div class="label">
+  <div class="wrap"><div class="label">
     <h1>Keramik bemalen, ganz ohne Vorkenntnisse.</h1>
     <p>Ein kreatives Wohnzimmer ohne Leistungsdruck: Such dir ein Keramikstück aus und bemal es ganz nach deinen Ideen. Komm spontan vorbei oder buche kostenlos deinen Platz.</p>
     ${menu(keramikOptions, "Maltermin buchen")}
-  </div>
-</div></section>
+  </div></div>
+</section>
 
 <section class="sec" aria-labelledby="c-stores"><div class="wrap">
   <div class="sec__head"><h2 id="c-stores">Unsere Stores</h2><a class="more" href="stores.html">Alle Stores</a></div>
