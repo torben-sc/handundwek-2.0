@@ -939,6 +939,8 @@ p.chip { display: flex; width: fit-content; margin: 0; }
 @media (max-width: 899px) {
   .layout-aside { grid-template-columns: 1fr; gap: var(--space-6); }
   .layout-aside__side { position: static; }
+  /* Storeseiten: einspaltig stehen Öffnungszeiten + Kontakt vor Anfahrt und Barrierefreiheit */
+  .layout-aside--side-first > .layout-aside__side { order: -1; }
 }
 
 /* Kennzahlen  (.stat-list) – Preise auf FAQ-Seite */

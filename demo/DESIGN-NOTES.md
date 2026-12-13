@@ -136,3 +136,5 @@
     - Abschnitte ohne Trennlinien und mit weniger Abstand; „Alle … →“ steht rechts neben der Überschrift.
     - Store-Kacheln: ohne „Mehr Infos“ (der Name verlinkt schon), Öffnungszeiten als schlichte Zeile „Heute …“ mit kleinem Pfeil statt „Alle Zeiten ▾“ zwischen Linien.
     - Specials-Kachel: Bild im Breitformat 16:9.
+    - Storeseiten: Sobald die Infos einspaltig stehen (unter 900 px), kommen Öffnungszeiten und Kontakt zuerst, danach Anfahrt & Parken und Barrierefreiheit (`.layout-aside--side-first`).
+    - WordPress: Dort steckt „Alle … →“ in einem Absatz. Die Regel für „rechts neben der Überschrift“ steht deshalb zusätzlich in `wp-blocks.css`.

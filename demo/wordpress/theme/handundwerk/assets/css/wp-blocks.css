@@ -60,6 +60,12 @@
 p:has(> a:only-child:is(.link-arrow, .card-action)), .catalog-card__links > p { margin: 0; }
 p:has(> a:only-child) > a.card-action, .catalog-card__links > p > .catalog-card__price { display: block; }
 .section-header > .wp-block-buttons { margin: 0; }
+/* Handy: „Alle … →“ rechts neben der Überschrift – wie components.css, nur mit dem Absatz um den Link */
+@media (max-width: 599px) {
+  .section-header:not(.section-header--center):not(:has(.section-header__intro)):has(> p > .link-arrow:only-child) { flex-wrap: nowrap; align-items: baseline; gap: var(--space-4); }
+  .section-header:not(:has(.section-header__intro)):has(> p > .link-arrow:only-child) .section-header__title { margin-bottom: 0; }
+  .section-header > p:has(> .link-arrow:only-child) { flex: none; }
+}
 
 /* --------------------------------------------------------------------------
    Bilder in Kacheln: Bild-Block füllt den Rahmen

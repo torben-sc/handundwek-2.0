@@ -70,7 +70,7 @@ module.exports = ({ site, stores, events, faq }) => {
 
     const info = c.section({
       label: "info-title",
-      content: `<div class="layout-aside">
+      content: `<div class="layout-aside layout-aside--side-first">
       <div>
         <h2 class="visually-hidden" id="info-title">Anfahrt und Infos</h2>
         <div class="info-grid">
