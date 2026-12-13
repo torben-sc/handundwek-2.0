@@ -21,10 +21,14 @@ module.exports = ({ site, stores, events, specials }) => {
     </div>
   </div>
   <div class="container hero__intro">
-    <p class="hero__text">Ein kreatives Wohnzimmer ohne Leistungsdruck: Such dir ein Keramikstück aus und bemal es ganz nach deinen Ideen. Komm spontan vorbei oder buche kostenlos deinen Platz.</p>
+    <!-- WordPress: Gruppe "hero__text" mit zwei Absätzen; der zweite (hero__text-more) entfällt auf dem Handy -->
+    <div class="hero__text">
+      <p>Ein kreatives Wohnzimmer ohne Leistungsdruck: Such dir ein Keramikstück aus und bemal es ganz nach deinen Ideen.</p>
+      <p class="hero__text-more">Komm spontan vorbei oder buche kostenlos deinen Platz.</p>
+    </div>
     <div class="hero__actions btn-group">
-      ${c.button({ label: "Buchen", url: "buchen.html", variant: "primary", iconLeft: c.icon.calendar })}
-      ${c.button({ label: "Stores ansehen", url: "#stores", variant: "outline" })}
+      ${c.keramikMenu(stores)}
+      ${c.button({ label: "Stores ansehen", url: "#stores", variant: "outline", className: "hero__more" })}
     </div>
   </div>
 </section>`;

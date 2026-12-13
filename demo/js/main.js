@@ -146,6 +146,20 @@
     summary.textContent = label;
   });
 
+  // In Kachelreihen: Aufklappen verschiebt die Nachbarkacheln nicht. Vor dem Öffnen behalten alle
+  // Kacheln der Reihe ihre Höhe (sonst schrumpfen sie durch align-items: start, Links rutschen hoch).
+  $$(".card-grid .js-today-hours").forEach((details) => {
+    const grid = details.closest(".card-grid");
+    const summary = $("summary", details);
+    if (!grid || !summary) return;
+    summary.addEventListener("click", () => {
+      Array.from(grid.children).forEach((card) => { if (!card.style.minHeight) card.style.minHeight = card.offsetHeight + "px"; });
+    });
+    details.addEventListener("toggle", () => {
+      if (!$("details[open]", grid)) Array.from(grid.children).forEach((card) => { card.style.minHeight = ""; });
+    });
+  });
+
   /* ---- Store-Vorauswahl über ?store=… (Kontaktformular; Optionswerte sind Namen wie "Store Soest") ---- */
   const storeParam = params.get("store");
   if (storeParam) {

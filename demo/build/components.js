@@ -29,10 +29,12 @@ const icon = {
 /* ---- Buchung: ein Formular PRO ANGEBOT UND STORE ----
    buchen-<angebot>-<store>.html (WordPress: /buchen/<angebot>-<store>/) lädt das
    RequestHub-Formular genau eines Services (…/buchen?sv=<ID>).
-   Buttons "Buchen" für Events/Specials und im Header öffnen ein Store-Menü (bookingMenu),
-   Store-Buttons führen direkt zur Keramik-Seite des Stores.
+   Buttons "Buchen" für Events/Specials öffnen ein Store-Menü (bookingMenu).
+   Keramik bemalen heißt überall "Maltermin buchen" (KERAMIK_LABEL): im Header und auf
+   allgemeinen Seiten als Store-Menü (keramikMenu), auf Store-Seiten direkt zum Formular des Stores.
    Stores ohne Service-ID → Kontaktformular mit vorgewähltem Store ("auf Anfrage"). */
 const KERAMIK = "keramik-bemalen";
+const KERAMIK_LABEL = "Maltermin buchen";
 const REQUESTHUB = "https://handundwerk.requesthub.de/buchen";
 const bookingPage = (slug, store) => `buchen-${slug}-${store}.html`;
 const contactFor = (store) => `kontakt.html?store=${store}`;
@@ -75,6 +77,8 @@ const bookingMenu = (options, { label = "Buchen", mods = [], className = "" } = 
         </ul>
       </details>`;
 };
+// "Maltermin buchen": Store-Menü für Keramik bemalen (Header, Startseite, FAQ, Galerie, Über uns)
+const keramikMenu = (stores, opts = {}) => bookingMenu(keramikOptions(stores), { label: KERAMIK_LABEL, ...opts });
 
 /* ---- Section-Wrapper ---- */
 const section = ({ id = "", modifier = "", content, label = "" }) =>
@@ -163,7 +167,7 @@ const storeCardCatalog = (store, { detailed = false } = {}) =>
   </details>
   <p class="catalog-card__links">
     <a class="card-action" href="store-${store.slug}.html" aria-label="Mehr Infos zu ${esc(store.name)}">Mehr Infos</a>
-    <a class="card-action catalog-card__book" href="${storeBookingUrl(store)}" aria-label="${esc(store.name)} buchen">Buchen</a>
+    <a class="card-action catalog-card__book" href="${storeBookingUrl(store)}" aria-label="Maltermin im ${esc(store.name)} buchen">${KERAMIK_LABEL}</a>
   </p>
 </article>`;
 
@@ -329,7 +333,7 @@ const siteHeader = (site, stores, active) => {
     </nav>
     <div class="site-header__actions">
       ${button({ label: "Kontakt", url: "kontakt.html", variant: "outline", size: "sm", attrs: active === "kontakt" ? `aria-current="page"` : "" })}
-      ${bookingMenu(keramikOptions(stores), { mods: ["sm", "right"] })}
+      ${keramikMenu(stores, { mods: ["sm", "right"] })}
       <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü öffnen"><span class="burger__bars"></span></button>
     </div>
   </div>
@@ -342,7 +346,7 @@ const siteHeader = (site, stores, active) => {
       </ul>
     </nav>
     <div class="mobile-menu__actions">
-      ${bookingMenu(keramikOptions(stores), { mods: ["lg", "block"] })}
+      ${keramikMenu(stores, { mods: ["lg", "block"] })}
       ${button({ label: "Kontakt", url: "kontakt.html", variant: "outline", size: "lg" })}
     </div>
 </div>`;
@@ -531,8 +535,10 @@ module.exports = {
   bookingOptions,
   keramikServices,
   keramikOptions,
+  KERAMIK_LABEL,
   storeBookingUrl,
   bookingMenu,
+  keramikMenu,
   detailHero, factList, infoCard, checkList, ctaBand, notice, field, cf7Field, cf7Acceptance, cf7Submit, storeFilter, filterBar, filterEmpty,
   cardGrid, faqList, statList,
   esc, icon, button, section, sectionHeader, pageHero, breadcrumb, placeholderImg, storeImage,

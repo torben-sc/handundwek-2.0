@@ -63,7 +63,7 @@ module.exports = ({ site, stores, events, faq }) => {
         { label: "E-Mail", value: email }
       ],
       actions: [
-        c.button({ label: "Buchen", url: c.storeBookingUrl(store), variant: "primary", iconLeft: c.icon.calendar }),
+        c.button({ label: c.KERAMIK_LABEL, url: c.storeBookingUrl(store), variant: "primary", iconLeft: c.icon.calendar }),
         store.mapsUrl ? c.button({ label: "Route planen", url: store.mapsUrl, variant: "outline", attrs: `target="_blank" rel="noopener"` }) : ""
       ].join("")
     });
@@ -156,7 +156,7 @@ module.exports = ({ site, stores, events, faq }) => {
       content: c.ctaBand({
         title: `Keramik bemalen in ${store.city}`,
         text: "Die Buchung ist kostenlos. Du zahlst nur die Keramik, die du bemalst.",
-        actions: c.button({ label: "Buchen", url: c.storeBookingUrl(store), variant: "primary", iconLeft: c.icon.calendar })
+        actions: c.button({ label: c.KERAMIK_LABEL, url: c.storeBookingUrl(store), variant: "primary", iconLeft: c.icon.calendar })
       })
     });
 

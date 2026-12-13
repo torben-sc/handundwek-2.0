@@ -1,12 +1,12 @@
-/* Buchung – eine Übersicht plus EIN Formular je Angebot UND Store.
-     buchen.html                          → Übersicht: alle Angebote als Kacheln, "Buchen" öffnet das Store-Menü
+/* Buchung – EIN Formular je Angebot UND Store (keine Übersichtsseite: jeder Buchen-Button
+   öffnet direkt ein Store-Menü, siehe components.js → bookingMenu / keramikMenu).
      buchen-keramik-bemalen-<store>.html  → Keramik bemalen in diesem Store
      buchen-<event>-<store>.html          → Event in diesem Store
    Jede Seite lädt das RequestHub-Formular genau eines Services (…/buchen?sv=<ID>).
    Seiten gibt es nur für Stores mit Service-ID, sonst führt das Menü zum Kontaktformular.
    Specials haben keine Buchungsseiten: ihr Menü führt direkt zu RequestHub.
 
-   WordPress: /buchen/ (Übersicht) + Unterseiten /buchen/keramik-bemalen-soest/, /buchen/jga-bad-sassendorf/ …
+   WordPress: Unterseiten /buchen/keramik-bemalen-soest/, /buchen/jga-bad-sassendorf/ …
    Formular = Custom-HTML-Block (Vorlage "Buchungsformular") mit dem iframe. */
 const c = require("../components");
 
@@ -35,38 +35,6 @@ module.exports = ({ site, stores, events, specials }) => {
     ...events.map((e) => ({ ...e, detailUrl: `event-${e.slug}.html`, detailLabel: `Mehr zu ${e.title}` }))
   ];
 
-  /* ---- Übersicht ---- */
-  const overview = {
-    file: "buchen.html",
-    html: c.layout({
-      site,
-      stores,
-      title: "Buchen",
-      active: "buchen",
-      description: "Keramik bemalen, Events und Specials des Monats bei Hand und Werk direkt online buchen.",
-      body: [
-        c.pageHero({
-          crumbs: [{ label: "Buchen" }],
-          title: "Buchen",
-          intro: "Was möchtest du buchen? Klick bei deinem Angebot auf „Buchen“ und wähl deinen Store, dann kommst du direkt zum passenden Formular."
-        }),
-        c.section({
-          label: "booking-offers",
-          content: `${c.sectionHeader({ title: "Unsere Angebote", id: "booking-offers" })}
-    ${c.cardGrid(offers.map((o) => c.eventCardCatalog(o, { href: o.detailUrl })), 3, { cls: "card-grid--catalog" })}`
-        }),
-        specials.length
-          ? c.section({
-              modifier: "alt",
-              label: "booking-specials",
-              content: `${c.sectionHeader({ title: "Specials des Monats", id: "booking-specials", action: `<a class="link-arrow" href="specials.html">Alle ansehen</a>` })}
-    ${c.specialGrid(specials, stores)}`
-            })
-          : ""
-      ].filter(Boolean).join("\n")
-    })
-  };
-
   /* ---- Eine Seite je Angebot und Store ---- */
   const offerPage = (o, store) => {
     const url = `${base}?sv=${o.bookingServices[store.slug]}`;
@@ -92,7 +60,7 @@ module.exports = ({ site, stores, events, specials }) => {
         description: `${o.title} bei Hand und Werk ${store.city} online buchen.`,
         body: [
           c.pageHero({
-            crumbs: [{ label: "Buchen", url: "buchen.html" }, { label: o.title, url: o.detailUrl }, { label: store.city }],
+            crumbs: [{ label: o.title, url: o.detailUrl }, { label: store.city }],
             title: `${c.esc(o.title)} in ${c.esc(store.city)} buchen`
           }),
           c.section({
@@ -118,5 +86,5 @@ module.exports = ({ site, stores, events, specials }) => {
     o.stores.map((slug) => storeBySlug[slug]).filter((st) => st && o.bookingServices[st.slug]).map((st) => offerPage(o, st))
   );
 
-  return [overview, ...pages];
+  return pages;
 };

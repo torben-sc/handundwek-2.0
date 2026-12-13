@@ -116,6 +116,16 @@
 .catalog-card__links a { color: var(--color-bordeaux); text-underline-offset: 4px; }
 .catalog-card__book { font-weight: var(--fw-bold); }
 .catalog-card__book::after { content: " →"; }
+/* Handy: Kacheln entschlacken */
+@media (max-width: 599px) {
+  /* Store: „Mehr Infos“ entfällt (der Name führt schon zur Store-Seite); Öffnungszeiten als ruhige Zeile „Heute …“ ohne Linien, nur ein kleiner Pfeil zum Aufklappen */
+  .catalog-card:has(.store-card__hours-toggle) .catalog-card__links > a:not(.catalog-card__book) { display: none; }
+  .catalog-card .store-card__hours-toggle summary { justify-content: flex-start; padding: 0; border-block: 0; font-weight: var(--fw-regular); }
+  .catalog-card .store-card__hours-toggle summary::after { content: "▾"; }
+  .catalog-card .store-card__hours-toggle[open] summary::after { content: "▴"; }
+  /* Specials: flacheres Bild */
+  .catalog-card--static .catalog-card__media { aspect-ratio: 16 / 9; }
+}
 /* Buchen-Menü als Text-Link */
 .booking-menu--text > summary { min-height: 0; padding: 0; background: none; color: var(--color-bordeaux); font-size: var(--fs-sm); font-weight: var(--fw-bold); text-decoration: underline; text-underline-offset: 4px; }
 .booking-menu--text > summary:hover, .booking-menu--text[open] > summary { background: none; color: var(--color-bordeaux-dark); }
@@ -204,7 +214,7 @@
   text-decoration: none; white-space: nowrap;
   transition: background-color var(--duration) var(--ease);
 }
-.main-nav__link:hover, .main-nav__item.is-open > .main-nav__link { background: var(--color-blush-deep); color: var(--color-bordeaux); }
+.main-nav__link:hover, .main-nav__item.is-open > .main-nav__link { background: var(--color-nav-hover); color: var(--color-bordeaux); }
 .main-nav__link[aria-current="page"], .main-nav__link.is-current { background: var(--color-blush-deep); color: var(--color-bordeaux); }
 .main-nav__chevron { width: 14px; height: 14px; transition: transform var(--duration) var(--ease); }
 .main-nav__item.is-open .main-nav__chevron { transform: rotate(180deg); }
@@ -302,6 +312,10 @@ body.menu-open { overflow: hidden; }
   .site-header__logo { gap: var(--space-2); }
   .site-header__logo-text { font-size: 1.05rem; }
 }
+/* Schmale Handys: Platz für "Maltermin buchen" + Menü-Button – der Logo-Stempel trägt den Namen */
+@media (max-width: 479px) {
+  .site-header__logo-text { display: none; }
+}
 
 /* --------------------------------------------------------------------------
    Section  (.section, --alt | --warm | --dark, .section-header)
@@ -313,6 +327,11 @@ body.menu-open { overflow: hidden; }
 .section--warm { background: var(--color-surface-warm); }
 .section--tight { padding-block: var(--space-8); }
 .section--flush-top { padding-top: 0; }
+/* Handy: ruhigerer Rhythmus – weniger Luft, keine Trennlinien zwischen Abschnitten */
+@media (max-width: 599px) {
+  .section { padding-block: var(--space-6); }
+  .section + .section:not(.section--flush-top) { border-top: 0; }
+}
 
 .section-header {
   display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
@@ -323,6 +342,13 @@ body.menu-open { overflow: hidden; }
 .section-header__title { margin-bottom: var(--space-3); }
 .section-header__intro { margin: 0; color: var(--color-text-muted); font-size: var(--fs-md); }
 .section-header--center { flex-direction: column; align-items: center; text-align: center; }
+/* Handy: „Alle …“ rechts neben der Überschrift statt in eigener Zeile */
+@media (max-width: 599px) {
+  .section-header { margin-bottom: var(--space-5); }
+  .section-header:not(.section-header--center):not(:has(.section-header__intro)):has(> .link-arrow) { flex-wrap: nowrap; align-items: baseline; gap: var(--space-4); }
+  .section-header:not(:has(.section-header__intro)):has(> .link-arrow) .section-header__title { margin-bottom: 0; }
+  .section-header > .link-arrow { flex: none; }
+}
 
 .eyebrow {
   display: block;
@@ -392,6 +418,7 @@ body.menu-open { overflow: hidden; }
   padding-block: var(--space-6);
 }
 .hero__text { max-width: 58ch; margin: 0; font-size: var(--fs-md); }
+.hero__text p { display: inline; margin: 0; }   /* zwei Absätze, die wie einer laufen */
 .hero__actions { flex: none; }
 @media (max-width: 899px) {
   .hero__intro { flex-direction: column; align-items: flex-start; }
@@ -404,7 +431,8 @@ body.menu-open { overflow: hidden; }
   .hero__text { font-size: var(--fs-base); }
   .hero__intro { padding-block: var(--space-5); gap: var(--space-4); }
   .hero__actions { flex-wrap: nowrap; width: 100%; gap: var(--space-2); }
-  .hero__actions .btn { flex: 1 1 0; padding-inline: var(--space-3); }
+  /* Handy: ein Satz, ein Button – die Stores folgen direkt darunter */
+  .hero__text .hero__text-more, .hero__actions .hero__more { display: none; }
 }
 
 /* --------------------------------------------------------------------------
@@ -658,6 +686,13 @@ p.chip { display: flex; width: fit-content; margin: 0; }
   .teaser { grid-template-columns: 1fr; gap: var(--space-6); }
   .teaser--reverse .teaser__media { order: 0; }
 }
+/* Handy: flachere Bilder, damit die drei Bänder nicht je einen Bildschirm füllen */
+@media (max-width: 599px) {
+  .teaser { gap: var(--space-5); }
+  .teaser__media img { aspect-ratio: 16 / 9; }
+  .teaser__title { margin-bottom: var(--space-3); }
+  .teaser__text { margin-bottom: var(--space-5); }
+}
 
 /* Galerie-Raster (Galerieseite) */
 /* Galerie-Raster (Galerieseite) – WordPress: Galerie-Block mit Klasse "gallery-grid" */
@@ -704,6 +739,11 @@ p.chip { display: flex; width: fit-content; margin: 0; }
   .steps--compact { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
   .steps--compact .steps__item { padding: var(--space-4); }
   .steps--compact .steps__title { font-size: var(--fs-base); }
+  /* Ablauf ohne Bilder: Ziffer links, Titel und Satz rechts – knappe Liste */
+  .steps--plain { gap: 0; }
+  .steps--plain .steps__item:not(:has(.steps__media)) { display: grid; grid-template-columns: 2rem minmax(0, 1fr); column-gap: var(--space-3); padding-block: var(--space-4); }
+  .steps--plain .steps__item:not(:has(.steps__media))::before { grid-row: span 2; margin: 0; font-size: var(--fs-xl); }
+  .steps--plain .steps__item:not(:has(.steps__media)) .steps__title { margin-bottom: var(--space-1); font-size: var(--fs-md); }
 }
 
 /* --------------------------------------------------------------------------
@@ -827,11 +867,6 @@ p.chip { display: flex; width: fit-content; margin: 0; }
 .detail-hero__media img, .detail-hero__media .placeholder-img { width: 100%; height: 100%; object-fit: cover; }
 .detail-hero__badge { position: absolute; top: var(--space-4); left: var(--space-4); }
 .detail-hero__note { margin: var(--space-3) 0 0; font-size: var(--fs-sm); color: var(--color-text-muted); }
-/* Handy: Buttons vor die Faktentabelle */
-@media (max-width: 599px) {
-  .detail-hero__content { display: flex; flex-direction: column; }
-  .detail-hero__facts { order: 1; margin-top: var(--space-6); margin-bottom: 0; }
-}
 .detail-hero__title { margin-bottom: var(--space-3); }
 .detail-hero__intro { margin-bottom: var(--space-5); font-size: var(--fs-md); }
 .fact-list.detail-hero__facts { margin-bottom: var(--space-6); }
@@ -895,6 +930,9 @@ p.chip { display: flex; width: fit-content; margin: 0; }
   border: solid var(--color-bordeaux); border-width: 0 2px 2px 0;
   transform: rotate(45deg);
 }
+/* Zwei gleichwertige Spalten (Event: "Was euch erwartet" + "Das ist inklusive") */
+.layout-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--space-8); }
+@media (max-width: 899px) { .layout-split { grid-template-columns: 1fr; gap: var(--space-6); } }
 /* Inhalt + Seitenspalte */
 .layout-aside { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 380px); align-items: start; gap: var(--space-8); }
 .layout-aside__side { position: sticky; top: calc(var(--header-height) + var(--space-5)); display: grid; gap: var(--space-5); }

@@ -22,7 +22,7 @@ module.exports = ({ site, stores, faq }) => {
         content: `${c.sectionHeader({
           title: "In vier Schritten zu deinem Lieblingsstück",
           id: "process-title",
-          action: c.button({ label: "Buchen", url: "buchen.html", variant: "primary", iconLeft: c.icon.calendar })
+          action: c.keramikMenu(stores)
         })}
     ${c.steps(site.process, 4, "plain")}`
       }),
@@ -131,7 +131,7 @@ module.exports = ({ site, stores, faq }) => {
           title: "Lust bekommen?",
           text: "Mehr Eindrücke findest du auf Instagram – oder du gestaltest gleich dein eigenes Stück.",
           actions: [
-            c.button({ label: "Buchen", url: "buchen.html", variant: "primary" }),
+            c.keramikMenu(stores, { mods: ["up"] }),
             instagram ? c.button({ label: "Instagram", url: instagram.url, variant: "outline", attrs: `target="_blank" rel="noopener"` }) : ""
           ].join("")
         })
@@ -225,7 +225,7 @@ module.exports = ({ site, stores, faq }) => {
           text: "Vier Stores, ein Gefühl – such dir deinen aus.",
           actions: [
             c.button({ label: "Stores ansehen", url: "stores.html", variant: "outline" }),
-            c.button({ label: "Buchen", url: "buchen.html", variant: "primary" })
+            c.keramikMenu(stores, { mods: ["up"] })
           ].join("")
         })
       })

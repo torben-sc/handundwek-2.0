@@ -116,7 +116,7 @@ Reihenfolge so gewählt, dass Bausteine früh getestet werden:
 2. [ ] **Events**: Übersicht mit Filter und acht Unterseiten
    **Specials**: Kategorie „Specials“ anlegen, je Special ein Beitrag (Vorlage „Special – Beitragsinhalt“), Seite `/specials/` mit der Vorlage „Specials-Liste“ (WORDPRESS-NOTES, Abschnitt 7)
 3. [ ] **Startseite**
-4. [ ] **Buchen**: Übersicht `/buchen/` mit Angebots-Kacheln (Buchen-Menü) und darunter die Specials-Liste; je Angebot und Store eine Unterseite `/buchen/<angebot>-<store>/` mit der Vorlage „Buchungsformular“ (zurzeit 15 Seiten, Liste: Demo-Dateien `buchen-*-*.html`; WORDPRESS-NOTES, Abschnitt 6)
+4. [ ] **Buchen**: keine Übersicht (`/buchen/` nur als Eltern-Seite im Entwurf); je Angebot und Store eine Unterseite `/buchen/<angebot>-<store>/` mit der Vorlage „Buchungsformular“ (zurzeit 15 Seiten, Liste: Demo-Dateien `buchen-*-*.html`; WORDPRESS-NOTES, Abschnitt 6)
 5. [ ] **FAQ & Ablauf** mit Store-Filter (Fragen aus Ultimate FAQ übernehmen)
 6. [ ] **Gutscheine**, **Galerie**, **Über uns**
 7. [ ] **Kontakt** mit Contact Form 7 (Vorlage `wordpress/cf7-kontakt.txt`, `WPCF7_AUTOP` auf `false`)

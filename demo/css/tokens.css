@@ -45,6 +45,7 @@
   --color-link: var(--color-orange-strong);
   --color-link-hover: var(--color-orange-hover);
   --color-border: #EAD6CA;
+  --color-nav-hover: rgba(194, 59, 12, 0.055);  /* Hover im Header-Balken: warmer Schleier (Orange-Strong 5,5 %), dunkelt den Balken auf Foto und Creme gleich stark ab */
   --color-focus: var(--color-orange-strong);
   --color-on-dark: var(--color-cream);
   --color-success-bg: #E6F0E3;

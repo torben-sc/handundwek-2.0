@@ -86,30 +86,29 @@ module.exports = ({ site, stores, events }) => {
     // Eigener Text nur, wenn er nicht nur den Teaser wiederholt (sonst entfällt der Abschnitt)
     const norm = (t) => t.replace(/[^a-zäöüß]/gi, "").toLowerCase().slice(0, 40);
     const ownText = e.description.filter((p) => norm(p) !== norm(e.teaser));
-    const includes = `<h3 class="info-card__title">Das ist inklusive</h3>
+    // "Was euch erwartet" und "Das ist inklusive" gleichwertig nebeneinander (gleiche Überschrift,
+    // keine eigene Trennlinie). Ohne eigenen Text steht "Das ist inklusive" allein im Abschnitt.
+    const includes = `${c.sectionHeader({ title: "Das ist inklusive", id: "event-includes-title" })}
         ${c.checkList(e.includes)}`;
 
     const body = ownText.length
       ? c.section({
           label: "event-about-title",
-          content: `<div class="layout-aside">
+          content: `<div class="layout-split">
       <div>
         ${c.sectionHeader({ title: "Was euch erwartet", id: "event-about-title" })}
         <div class="prose">
           ${ownText.map((p) => `<p>${c.esc(p)}</p>`).join("\n          ")}
         </div>
       </div>
-      <aside class="layout-aside__side info-card" aria-label="Leistungen">
+      <div>
         ${includes}
-      </aside>
+      </div>
     </div>`
         })
       : c.section({
           label: "event-includes-title",
-          content: `<div class="info-card info-card--solo">
-        <h2 class="info-card__title" id="event-includes-title">Das ist inklusive</h2>
-        ${c.checkList(e.includes)}
-      </div>`
+          content: includes
         });
 
     const relatedSection = related.length

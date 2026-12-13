@@ -37,10 +37,6 @@
   ],
   "footerNav": [
     {
-      "label": "Buchen",
-      "url": "buchen.html"
-    },
-    {
       "label": "Events",
       "url": "events.html"
     },

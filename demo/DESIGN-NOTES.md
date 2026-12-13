@@ -113,7 +113,7 @@
     - Info-Karten ohne Rahmen, nur Linie oben; Rahmen bleiben klickbaren Kacheln vorbehalten.
     - Kennzahlen-Kästen (FAQ-Preise, „Feiern bei Hand und Werk“) als ruhige Tabelle.
     - FAQ: Ablauf ohne Kacheln (Ziffer über dem Bild), Sprunglinks zu den Fragen-Gruppen.
-    - Handy: Im Store- und Event-Kopf stehen die Buttons vor der Faktentabelle; im Header ist „Hand und Werk“ neben dem Logo wieder zu sehen.
+    - Handy: Im Header ist „Hand und Werk“ neben dem Logo wieder zu sehen.
     - Bewusst nicht geändert: Kontakt-Karte auf der Storeseite (soll laut Vorgabe bleiben), Filter auf `events.html` (nach Art wie bisher).
 32. **Katalog-Kacheln auf der Startseite (Variante A aus dem Kachel-Test).**
     - Stores und Events ohne Kasten und Rahmen: Bild mit leicht unregelmäßiger Rundung (`--radius-image`), darunter Titel, Adresse bzw. Preis frei stehend.
@@ -121,3 +121,18 @@
     - Ganze Kachel klickbar, auf dem Handy weiter zum Wischen.
     - Danach auf **alle Kacheln** übertragen: Stores-Übersicht (mit Kurztext und „Mit Kurgäste-Special“), Events-Übersicht (mit Kurztext, Preis · Stores statt Chips), Buchen-Übersicht, „Weitere Events“, Events auf den Store-Seiten und Specials (nicht klickbar, Art · Zeitraum · Store als Infozeile, Preis und Buchen-Menü). Die alten Bausteine `storeCard`, `storeCardCompact`, `eventCard`, `eventCardCompact` und `specialCard` sind entfernt.
 33. **Dezentere Bildrundungen.** Alle Bilder (Kacheln, Bild-Text-Bänder, Detailköpfe, Ablauf, Galerie, Karte) nutzen ein gemeinsames Token `--radius-image` (7/10/6/9 px, leicht unregelmäßig) statt 16–30 px. Buttons, Header-Balken und Menüs behalten ihre Rundung.
+34. **Feinschliff Detailseiten.**
+    - Handy: Auf Store- und Eventseiten stehen „Buchen“ und „Frage stellen“ wieder **unter** der Faktentabelle (Preis, Stores …), wie auf dem Desktop.
+35. **Buchen ohne Übersichtsseite, Feinschliff Header und Eventseiten.**
+    - `buchen.html` entfällt. Jeder Buchen-Button öffnet direkt das Store-Menü; Keramik bemalen heißt überall „Maltermin buchen“ (Header, Hero, FAQ, Galerie, Über uns, Store-Kacheln, Storeseiten). Brotkrumen der Buchungsseiten: Angebot › Store.
+    - Handy unter 480 px: Schriftzug neben dem Logo ausgeblendet, damit „Maltermin buchen“ und der Menü-Button Platz haben (der Logo-Stempel trägt den Namen).
+    - Header-Hover: `--color-nav-hover` ist ein leichter warmer Schleier (Orange-Strong 5,5 %). Er dunkelt den Balken überall gleich stark ab, auf dem Foto der Startseite genauso sichtbar wie auf hellen Unterseiten. Der aktuelle Reiter bleibt kräftiger (Blush-Deep).
+    - Eventseiten: „Was euch erwartet“ und „Das ist inklusive“ gleichwertig nebeneinander (`.layout-split`, gleiche Überschrift, keine eigene Linie). Ohne eigenen Text steht „Das ist inklusive“ allein im Abschnitt.
+    - Öffnungszeiten in Kachelreihen: Aufklappen verschiebt die Nachbarkacheln nicht mehr (`main.js` hält deren Höhe).
+35. **Ruhigere Handy-Ansicht** (nur unter 600 px, Desktop unverändert).
+    - Hero: nur der erste Satz und nur „Maltermin buchen“; „Stores ansehen“ entfällt, weil die Stores direkt folgen.
+    - „So funktioniert’s“: knappe Liste mit Ziffer links, Titel und Satz rechts.
+    - Gutscheine, Stempelkarte, Galerie: Bilder im Breitformat 16:9 statt 4:3.
+    - Abschnitte ohne Trennlinien und mit weniger Abstand; „Alle … →“ steht rechts neben der Überschrift.
+    - Store-Kacheln: ohne „Mehr Infos“ (der Name verlinkt schon), Öffnungszeiten als schlichte Zeile „Heute …“ mit kleinem Pfeil statt „Alle Zeiten ▾“ zwischen Linien.
+    - Specials-Kachel: Bild im Breitformat 16:9.
