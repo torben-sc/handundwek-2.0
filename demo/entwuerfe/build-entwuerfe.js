@@ -565,16 +565,24 @@ h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.08;margin:0}
 .series img{width:100%;aspect-ratio:3/4;object-fit:cover;margin-bottom:14px}
 .series h3{font-size:18px;display:flex;gap:10px}.series h3::before{counter-increment:s;content:counter(s);color:var(--muted);font-weight:400}
 .series p{margin:6px 0 0;font-size:14px;color:var(--muted)}
-/* Gutschein & Co.: drei Schilder ohne Kasten */
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
-.trio .work__img{--r:4/3;background:#f6f1ec}.trio .work__img img.contain{object-fit:contain;padding:28px}
-.trio p{color:var(--muted);margin:8px 0 0;font-size:15px}
+/* Gutschein & Co.: eigener, abgesetzter Bereich; der Gutschein groß, Stempelkarte und Galerie klein daneben */
+.extras{margin-top:120px;padding:64px 0;background:#f8f2ee;border-block:1px solid var(--line)}
+.trio{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:auto auto;gap:24px}
+.trio .work{background:#fff;border:1px solid var(--line);padding:20px}
+.trio .work__img{--r:16/10;background:#f6f1ec;margin-bottom:14px}.trio .work__img img.contain{object-fit:contain;padding:18px}
+.trio .work h3{font-size:18px}
+.trio p{color:var(--muted);margin:6px 0 0;font-size:14px}
+.voucher{grid-row:span 2;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding:44px;background:var(--bx);color:#fff;border-radius:2px}
+.voucher__img{background:var(--blush);aspect-ratio:1;display:grid;place-items:center}.voucher__img img{width:86%;transform:rotate(-4deg);filter:drop-shadow(0 18px 24px rgba(35,26,27,.25))}
+.voucher h3{font-size:clamp(32px,3.4vw,50px);color:#fff}
+.voucher p{margin:16px 0 0;font-size:17px;color:#f2dcd8;max-width:36ch}
+.voucher .btn{margin-top:28px;padding:16px 28px;font-size:16px;background:#fff;color:var(--bx)}.voucher .btn:hover{background:var(--blush)}
 .btn{display:inline-block;margin-top:16px;padding:12px 20px;border-radius:999px;background:var(--bx);color:#fff;text-decoration:none;font-weight:600;font-size:14px}.btn:hover{background:var(--bx-dark)}
-.foot{margin-top:140px;border-top:1px solid var(--ink);padding:40px 0 100px;font-size:14px}
+.foot{margin-top:0;border-top:1px solid var(--ink);padding:40px 0 100px;font-size:14px}
 .foot .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.foot a{color:var(--muted);text-decoration:none}.foot a:hover{color:var(--ink)}
 .foot h2{font-size:20px;margin-bottom:8px}.foot p{margin:0 0 6px;color:var(--muted)}
-@media (max-width:1000px){.nav{display:none}.hang,.row4,.series{grid-template-columns:repeat(2,minmax(0,1fr))}.hang>*{margin-top:0!important}.hang>:nth-child(even){margin-top:60px!important}.trio{grid-template-columns:1fr 1fr}}
-@media (max-width:760px){.label{grid-template-columns:1fr;gap:18px}.feature{grid-template-columns:1fr;gap:20px}.foot .wrap{grid-template-columns:1fr}.trio{grid-template-columns:1fr}}
+@media (max-width:1000px){.nav{display:none}.hang,.row4,.series{grid-template-columns:repeat(2,minmax(0,1fr))}.hang>*{margin-top:0!important}.hang>:nth-child(even){margin-top:60px!important}.trio{grid-template-columns:1fr 1fr}.voucher{grid-column:1/-1;grid-row:auto}}
+@media (max-width:760px){.label{grid-template-columns:1fr;gap:18px}.feature{grid-template-columns:1fr;gap:20px}.foot .wrap{grid-template-columns:1fr}.trio{grid-template-columns:1fr}.voucher{grid-template-columns:1fr;padding:28px;gap:24px}.voucher__img{aspect-ratio:16/10}.extras{margin-top:72px;padding:40px 0}}
 @media (max-width:599px){:root{--wrap:calc(100% - 40px)}.head .wrap{height:62px;gap:12px}.logo span{display:none}.hero{padding:0}.hero__img{height:44vh;width:calc(100% + 40px);margin-left:-20px;max-width:none}
 .sec{padding-top:72px}.hang,.row4{grid-template-columns:repeat(4,72%);overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-20px;padding-right:20px;gap:18px}.hang>:nth-child(n),.row4>*{scroll-snap-align:start;margin-top:0!important}
 .series{grid-template-columns:1fr 1fr;gap:20px 14px}.series img{aspect-ratio:1}.label p{font-size:15px}}
@@ -651,9 +659,9 @@ ${
     ${site.process.map((p) => `<li><img src="${p.image}" alt="${esc(p.imageAlt)}" loading="lazy"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></li>`).join("")}
   </ol>
 </div></section>
-<section class="sec" aria-label="Gutscheine, Stempelkarte und Galerie"><div class="wrap">
+<section class="extras" aria-label="Gutscheine, Stempelkarte und Galerie"><div class="wrap">
   <div class="trio">
-    <article class="work"><div class="work__img"><img class="contain" src="assets/images/gutschein.png" alt="Gutschein von Hand und Werk" loading="lazy"></div><h3>Verschenke kreative Zeit</h3><p>Den Gutschein kaufst du online und bekommst ihn direkt per E-Mail. Einlösbar in all unseren Stores.</p><a class="btn" href="${vouch.shopUrl}">Gutschein online kaufen</a></article>
+    <article class="voucher"><div class="voucher__img"><img src="assets/images/gutschein.png" alt="Gutschein von Hand und Werk" loading="lazy"></div><div><h3>Verschenke kreative Zeit</h3><p>Den Gutschein kaufst du online und bekommst ihn direkt per E-Mail. Einlösbar in all unseren Stores.</p><a class="btn" href="${vouch.shopUrl}">Gutschein online kaufen</a></div></article>
     <article class="work"><div class="work__img"><img class="contain" src="assets/images/stempelkarte.png" alt="Stempelkarte von Hand und Werk" loading="lazy"></div><h3>10 Stempel = 1 Teil gratis</h3><p>Für jedes Teil gibt es einen Stempel. Mit zehn Stempeln suchst du dir ein Teil bis 10 € aus.</p><div class="work__links"><a href="gutscheine.html#stempelkarte">Mehr zur Stempelkarte →</a></div></article>
     <article class="work"><div class="work__img"><img src="assets/images/img_7826.jpeg" alt="Bunte Fliesenwand mit gelbem Waschbecken im Store" loading="lazy"></div><h3>Einfach kreativ werden</h3><p>Eindrücke aus unseren Stores: bemalte Tassen, Teller, Schalen.</p><div class="work__links"><a href="galerie.html">Zur Galerie →</a></div></article>
   </div>
