@@ -83,10 +83,10 @@ Technische Details zu jedem Baustein stehen in [WORDPRESS-NOTES.md](WORDPRESS-NO
 
 ## Phase 3 – Header, Footer, Navigation
 
-- [ ] Template-Part **Header** als schwebender Balken direkt auf dem Seitenanfang (`site-header` → `container` → `site-header__bar`, siehe WORDPRESS-NOTES Abschnitt 2; prüfen, dass er beim Scrollen klebt und den Seitenkopf nicht verdeckt): Logo, Navigation-Block mit Hauptmenü (Stores ▾, Events, Specials des Monats, Gutscheine, FAQ & Ablauf), Button „Kontakt“ und Buchen-Menü (Details-Block mit den vier Stores → Keramik bemalen)
+- [ ] Template-Part **Header** als schlichte weiße Leiste mit Linie unten (`site-header` → `container` → `site-header__bar`, siehe WORDPRESS-NOTES Abschnitt 2; prüfen, dass er beim Scrollen klebt): Logo, Navigation-Block mit Hauptmenü (Stores ▾, Events, Specials des Monats, Gutscheine, FAQ & Ablauf), Button „Kontakt“ und Buchen-Menü (Details-Block mit den vier Stores → Keramik bemalen)
 - [ ] Mobilmenü des Navigation-Blocks prüfen und gestalten
-- [ ] Template-Part **Footer** (hell, feine Linie oben): Über-uns-Text, E-Mail, Social-Icons, Impressum/Datenschutz
-- [ ] Hinweisleiste: WPFront Notification Bar in Blush/Bordeaux umfärben oder als Gruppe in den Header
+- [ ] Template-Part **Footer** (weiß, Linie in Tinte oben): Über-uns-Text, E-Mail, Social-Icons, Impressum/Datenschutz
+- [ ] Hinweisleiste: WPFront Notification Bar umfärben (Grund Weiß, Text `#6C6264`, Link Bordeaux) oder als Gruppe in den Header
 - [ ] Vergleich mit der Demo in 1440, 1280, 768 und 390 px
 
 ---
@@ -96,11 +96,12 @@ Technische Details zu jedem Baustein stehen in [WORDPRESS-NOTES.md](WORDPRESS-NO
 Jede Vorlage entspricht einem Baustein aus `build/components.js`. Die Klassen stehen in WORDPRESS-NOTES, Abschnitt 3.
 
 - [ ] Seitenkopf, Abschnitt mit Überschrift, Abschluss-Band
-- [ ] Startseiten-Hero (Slider + Intro)
+- [ ] Startseiten-Hero (Bild-Slider über die volle Breite + „Schild“ mit Überschrift, Text, Buttons)
+- [x] Startseite: Gutschein & Co. (`patterns/startseite-extras.php`) – im Editor prüfen
 - [ ] Store-Kachel (normal + kompakt), Event-Kachel (normal + kompakt), Kartenraster
 - [ ] Detailkopf mit Faktenliste (Store, Event)
 - [ ] Öffnungszeiten-Tabelle, Infokarten, hervorgehobener Bereich
-- [ ] Ablauf, Kennzahlen, Bild + Text, Bento „Schenken & stöbern“
+- [ ] Ablauf (Bildfolge), Kennzahlen, Bild + Text
 - [ ] FAQ-Liste, Filterleiste
 - [ ] **Synchronisierte Vorlagen** je Store-Kachel und je Event-Kachel (einmal pflegen, überall aktuell)
 

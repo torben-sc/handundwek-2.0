@@ -41,7 +41,7 @@ for (const font of fs.readdirSync(path.join(DEMO, "assets", "fonts"))) {
 
 // Bilder, die Vorlagen und Template-Parts direkt verwenden.
 // Alle übrigen Fotos gehören in WordPress in die Mediathek, nicht ins Theme.
-for (const img of ["logo.png", "img_4618.jpeg"]) {
+for (const img of ["logo.png", "img_4618.jpeg", "gutschein.png", "stempelkarte.png", "img_4815.jpeg"]) {   // letzte drei: Muster „Startseite: Gutschein & Co.“
   copy(`assets/images/${img}`, `assets/images/${img}`);
 }
 

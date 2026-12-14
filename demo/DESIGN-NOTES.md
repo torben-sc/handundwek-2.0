@@ -2,7 +2,7 @@
 
 ## Analyse der aktuellen Seite (handundwerk-soest.de)
 - **Farben:** Hintergrund Blush `#FBEBE1`, Text/Akzent Bordeaux-Braun `#582A2F`, Sekundär Braun `#744F39`, helles Creme `#F9F8F1`. Das Logo bringt Sand `#F1DBAD` (Kreis) und ein kräftiges Orange `#E84B12` (handgeschriebene Schrift).
-- **Schriften:** Überschriften *Noto Serif Display* (500, leicht negativer Zeichenabstand), Fließtext *Karla*. Beide sind im WordPress-Theme „Extendable“ lokal eingebunden. Der Prototyp nutzt dieselben Dateien lokal (kein Google-Fonts-CDN, DSGVO-freundlich).
+- **Schriften (alte Seite):** Überschriften *Noto Serif Display* (500, leicht negativer Zeichenabstand), Fließtext *Karla*. Seit Punkt 36 nutzt der Prototyp stattdessen *Hanken Grotesk*. Beide sind im WordPress-Theme „Extendable“ lokal eingebunden. Der Prototyp nutzt dieselben Dateien lokal (kein Google-Fonts-CDN, DSGVO-freundlich).
 - **Logo:** runder Sand-Stempel mit handgeschriebenem Schriftzug, verspielt und handgemacht.
 - **Bildsprache:** warme, natürliche Fotos aus den Studios: Hände beim Malen, Pinsel, Keramik in Pastelltönen, Tageslicht.
 - **Schwächen:** 13 gleichrangige Menüpunkte in zwei Zeilen, kein klarer Haupt-CTA, auf dem Laptop schmale Inhalte mit sehr großen Abständen und uneinheitlich großen Bildern, Buttons als dünne Outline-Links, Öffnungszeiten auf einer eigenen Seite statt beim Standort.
@@ -138,3 +138,14 @@
     - Specials-Kachel: Bild im Breitformat 16:9.
     - Storeseiten: Sobald die Infos einspaltig stehen (unter 900 px), kommen Öffnungszeiten und Kontakt zuerst, danach Anfahrt & Parken und Barrierefreiheit (`.layout-aside--side-first`).
     - WordPress: Dort steckt „Alle … →“ in einem Absatz. Die Regel für „rechts neben der Überschrift“ steht deshalb zusätzlich in `wp-blocks.css`.
+36. **Neuer Look „Galerie“ auf der ganzen Website** (aus Entwurf C, `entwurf-c-galerie.html`). Aufbau, Inhalte, Buchungslogik und Abläufe bleiben gleich, nur das Aussehen ändert sich.
+    - **Idee:** Die Website ist eine helle Galeriewand, die Keramik und die Fotos sind die Werke. Wenig Farbe, viel Luft, klare Linien; Bordeaux nur dort, wo gehandelt wird (Buttons, Links, Gutschein).
+    - **Farben:** Grund Weiß `#FDFDFC` (Wand), Text Tinte `#231A1B` (warmes Schwarz), gedämpft `#6C6264`, Linie `#E7E2DF`. Neu: Leinen `#F8F2EE` (abgesetzte Bänder), Ton `#E8D9C5` (Grund hinter Bildern und Platzhaltern), Rosé `#F2DCD8` (statt Blush `#FBEBE1`). Links Bordeaux statt Orange. Orange bleibt nur im Logo und als Warnrahmen.
+    - **Schrift:** eine Schrift für alles, *Hanken Grotesk* (variabel, lokal eingebunden, ersetzt Noto Serif Display und Karla). Überschriften 600 mit engem Zeichenabstand, Fließtext 16 px, Navigation und Links 14 px.
+    - **Header:** keine schwebende Pille mehr, sondern eine schlichte weiße Leiste mit Linie unten (76 px, Handy 62 px), sticky. Navigation gedämpft, aktiver Reiter unterstrichen. „Kontakt“ (Kontur in Tinte) und „Maltermin buchen“ (Bordeaux) bleiben. Handy-Menü klappt als weißes Feld unter der Leiste auf. Seiten beginnen unter dem Header, nicht mehr darunter geschoben.
+    - **Startseite:** Hero-Bild über die volle Breite ohne Text darauf, darunter das „Schild“ (Überschrift links, Text und Buttons rechts). Stores versetzt gehängt (Hoch- und Querformate), ein laufendes Special groß, Events quadratisch, „So funktioniert’s“ als Bildfolge, Gutschein & Co. als eigenes Leinen-Band mit großem Bordeaux-Gutschein und zwei kleinen Karten (Stempelkarte, Galerie).
+    - **Abschnitte:** viel Abstand nach oben (72–120 px), keine Linien zwischen Abschnitten; dafür eine Linie in Tinte unter jeder Abschnittsüberschrift, „Alle …“ klein und gedämpft daneben.
+    - **Bilder und Flächen:** eckig (`--radius-image: 0`, Flächen 2 px), Bilder auf Tongrund, langsamer Zoom (1,2 s) beim Darüberfahren. Rund bleiben nur Buttons, Chips, Burger und Social-Icons.
+    - **Unterseiten:** Seitenkopf wie ein Ausstellungsschild (große Überschrift, gedämpfter Text, feine Linie), Detailkopf mit großem Bild links, auf dem Handy über die volle Breite. Faktenlisten, Infokarten und FAQ beginnen mit einer Linie in Tinte. Abschluss-Bänder, Hervorhebungen und Bild-Text-Bänder auf Leinen mit feiner Linie statt Blush.
+    - Die Handy-Regeln aus Punkt 35 gelten weiter (ein Satz und ein Button im Hero, Store-Kacheln ohne „Mehr Infos“, Wischreihen jetzt 72 % breit). Punkt 33 (unregelmäßige Rundung) ist damit ersetzt.
+    - Die Entwürfe A, B und C bleiben als Testseiten (`entwurf-*.html`, erzeugt von `entwuerfe/build-entwuerfe.js`).

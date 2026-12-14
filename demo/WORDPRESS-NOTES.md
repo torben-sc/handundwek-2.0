@@ -34,7 +34,8 @@ handundwerk/                 (Child-Theme, Template: extendable)
 ├─ assets/
 │  ├─ css/                   base.css, components.css, pages.css (aus dem Prototyp)
 │  ├─ js/main.js             unverändert aus dem Prototyp
-│  └─ fonts/                 karla.woff2, noto-serif-display.woff2
+│  └─ fonts/                 hanken-grotesk-latin.woff2, hanken-grotesk-latin-ext.woff2
+├─ assets/images/            logo.png und die Bilder, die Vorlagen direkt nutzen (Gutschein, Stempelkarte …)
 ├─ parts/                    header.html, footer.html
 └─ patterns/                 eine PHP-Datei je Baustein (siehe Abschnitt 3)
 ```
@@ -47,11 +48,11 @@ Das Child-Theme wird als ZIP unter *Design → Themes → Hochladen* installiert
 
 | tokens.css | theme.json |
 |---|---|
-| `--color-*` (bordeaux, blush, sand, cream, orange-strong …) | `settings.color.palette` (slug = Name ohne `--color-`) |
-| `--font-heading`, `--font-body` + `@font-face` | `settings.typography.fontFamilies` mit `fontFace` (selbst gehostet, kein Google-CDN) |
+| `--color-*` (ink, wall, linen, clay, bordeaux, blush, sand …) | `settings.color.palette` (slug = Name ohne `--color-`) |
+| `--font-heading`, `--font-body` + `@font-face` | `settings.typography.fontFamilies` mit `fontFace` (selbst gehostet, kein Google-CDN). Beide Rollen = **Hanken Grotesk** (zwei Dateien: latin + latin-ext, je mit `unicodeRange`) |
 | `--fs-xs` … `--fs-3xl` (inkl. `clamp()`) | `settings.typography.fontSizes` |
 | `--space-1` … `--space-9`, `--space-section` | `settings.spacing.spacingSizes` |
-| Containerbreite 1280 px | `settings.layout.wideSize` / `contentSize` |
+| Containerbreite 1320 px | `settings.layout.wideSize` / `contentSize` |
 | Breakpoints 600 / 900 / 1100 / 1280 | bleiben im CSS (theme.json kennt keine Breakpoints) |
 
 ### Buttons
@@ -62,11 +63,13 @@ Deshalb im CSS auf den inneren Link zielen. Es gibt bewusst nur zwei Varianten (
 
 | Prototyp | Block-Stil | CSS-Ziel |
 |---|---|---|
-| `.btn--primary` (Bordeaux) | Standard | `.wp-block-button__link` |
-| `.btn--outline` | `is-style-outline` (gibt es schon) | `.is-style-outline > .wp-block-button__link` |
+| `.btn--primary` (Bordeaux, Schrift 14 px / 600) | Standard | `.wp-block-button__link` |
+| `.btn--outline` (feine Linie in Tinte, füllt sich beim Darüberfahren) | `is-style-outline` (gibt es schon) | `.is-style-outline > .wp-block-button__link` |
 | `.btn--sm` / `.btn--lg` | Zusatzklasse `btn--sm` / `btn--lg` am Block | `.btn--sm > .wp-block-button__link` |
 
 `.card-action` (Button liegt über der klickbaren Karte) funktioniert am Container unverändert.
+
+Auf der Bordeaux-Fläche des Gutscheins (`.voucher`) kehrt sich der Standard-Button um (weiß, Bordeaux-Schrift). Das macht das CSS, im Editor bleibt es der Standard-Stil.
 
 ---
 
@@ -74,11 +77,11 @@ Deshalb im CSS auf den inneren Link zielen. Es gibt bewusst nur zwei Varianten (
 
 | Prototyp | WordPress |
 |---|---|
-| `siteHeader()` | Template-Part `header`: **schwebender Balken**. Aufbau: Gruppe (Tag `header`) `site-header js-header` → Gruppe `container` → Gruppe (Flex, kein Umbruch) `site-header__bar` mit Logo, **Navigation-Block** (Untermenü „Stores“) und Buttons „Kontakt“ (Stil Kontur, `btn--sm`) und „Buchen“ (Standard, `btn--sm`). Die äußere Gruppe ist durchsichtig und klebt oben (sticky), der Balken hat Containerbreite, Blush-Grund (leicht orange, leicht durchscheinend), feinen Rand und Pill-Rundung. Der Header **nimmt keinen eigenen Platz ein**, er liegt direkt auf dem Seitenanfang (Startseite: auf dem Hero-Bild). Dafür hat er unten eine negative Außenkante von `--header-height`, und Seitenkopf (`page-hero`) und Detailkopf (`detail-hero`) haben oben diese Höhe zusätzlich als Innenabstand. Darum muss **jede Seite mit Hero, Seitenkopf oder Detailkopf beginnen**, sonst rutscht der erste Block unter den Balken. Die Hinweisleiste bleibt darüber. In WordPress klebt der Wrapper des Header-Parts statt `.site-header` (siehe `wp-blocks.css`). Nicht über Block-Einstellungen färben, das macht das CSS. Menü, Dropdown und Mobilmenü übernimmt der Navigation-Block. Der Header-Teil von `main.js` wird dann nicht gebraucht, nur der Schatten beim Scrollen (Klasse `js-header` an der Header-Gruppe). Das Stores-Dropdown mit Bildern ist im Navigation-Block nicht möglich, dort reicht ein einfaches Untermenü |
-| `siteFooter()` | Template-Part `footer`: Logo, Über-uns-Text, E-Mail, Social-Icons-Block, Links Impressum/Datenschutz. **Hell** (Blush `#FBEBE1`, ganz leicht orange), durch eine feine Linie oben abgesetzt, Text Bordeaux |
-| `announcementBar()` | weiter über das vorhandene Plugin **WPFront Notification Bar** (Farben: Grund Blush `#FBEBE1`, Text Bordeaux) oder als Gruppe oben im Header-Part |
+| `siteHeader()` | Template-Part `header`: **schlichte weiße Leiste** (Stil „Galerie“). Aufbau: Gruppe (Tag `header`) `site-header js-header` → Gruppe `container` → Gruppe (Flex, kein Umbruch) `site-header__bar` mit Logo (34 px) + Schriftzug, **Navigation-Block** (Untermenü „Stores“, Text 14 px gedämpft, aktiver Reiter in Tinte unterstrichen) und Buttons „Kontakt“ (Stil Kontur, `btn--sm`) und „Maltermin buchen“ (Buchen-Menü, Bordeaux). Die Leiste ist 76 px hoch (Handy 62 px), weiß, leicht durchscheinend, mit feiner Linie unten und klebt oben (sticky). Sie **nimmt normalen Platz ein**, Seiten beginnen darunter (kein Überlagern, keine negative Außenkante mehr). In WordPress klebt der Wrapper des Header-Parts statt `.site-header` (siehe `wp-blocks.css`). Nicht über Block-Einstellungen färben, das macht das CSS. Das Handy-Menü klappt als weißes Feld direkt unter der Leiste auf (Burger = runder Knopf mit feiner Linie) |
+| `siteFooter()` | Template-Part `footer`: Logo (56 px), Über-uns-Text, E-Mail, Social-Icons-Block, Links Impressum/Datenschutz. **Weiß** wie die Seite, oben eine Linie in Tinte, Links gedämpft |
+| `announcementBar()` | weiter über das vorhandene Plugin **WPFront Notification Bar** (Grund Weiß, Text gedämpft `#6C6264` 13 px, Link Bordeaux, feine Linie unten) oder als Gruppe oben im Header-Part |
 
-**Hauptmenü:** Stores (4 Stores + „Alle Stores“), Events, Specials des Monats (→ `/specials/`), Gutscheine, FAQ & Ablauf. Zwischen 1100 und 1279 px blendet das CSS den Schriftzug neben dem Logo aus, damit das Menü in eine Zeile passt.
+**Hauptmenü:** Stores (4 Stores + „Alle Stores“), Events, Specials des Monats (→ `/specials/`), Gutscheine, FAQ & Ablauf. Zwischen 1100 und 1279 px rücken die Menüpunkte enger zusammen, unter 1100 px übernimmt das Handy-Menü.
 
 ---
 
@@ -88,9 +91,9 @@ Spalte „Blöcke“ zeigt, woraus der Baustein im Editor besteht. Die Klassen w
 
 | Baustein (Klasse) | Blöcke | Klassen / Hinweise |
 |---|---|---|
-| Startseiten-Hero `.hero` | Gruppe `hero__stage js-hero-slider` mit mehreren **Bild**-Blöcken (`hero__slide`) und Gruppe `container hero__overlay` mit Überschrift `hero__title`; darunter Gruppe `hero__intro` mit Gruppe `hero__text` (zwei Absätze, der zweite mit Klasse `hero__text-more`) + Buttons (beim zweiten Button die Klasse `hero__more` am Button-Block) | Den Pause-Button erzeugt das Script. Bilder Querformat, mind. 1600 px. Auf dem Handy blendet das CSS `hero__text-more` und `hero__more` aus |
+| Startseiten-Hero `.hero` | Gruppe (volle Breite) `hero__stage js-hero-slider` **nur mit Bild-Blöcken** (`hero__slide`, kein Text auf dem Bild); darunter das „Schild“: Gruppe `container hero__intro` mit Überschrift H1 `hero__title`, Gruppe `hero__text` (zwei Absätze, der zweite mit Klasse `hero__text-more`) und Buttons `hero__actions` (Buchen-Menü „Maltermin buchen“, zweiter Button Kontur mit Klasse `hero__more`) | Den Pause-Button erzeugt das Script. Bilder Querformat, mind. 1600 px, Höhe 58 vh (max. 620 px), Handy 44 vh. Desktop: Überschrift links, Text und Buttons rechts daneben. Auf dem Handy blendet das CSS `hero__text-more` und `hero__more` aus |
 | Seitenkopf `.page-hero` | Gruppe (Abschnitt) + Überschrift H1 + Absatz | Brotkrumen über Yoast/Rank Math oder weglassen |
-| Abschnitt `.section` + `.section-header` | Gruppe (Tag `section`) → Gruppe `container` → Gruppe `section-header` mit Überschrift (optional Absatz `section-header__intro`) | **Auf der ganzen Website ohne Eyebrow-Absatz** über Überschriften (bewusst, weniger Template-Look). Gilt auch für Seitenkopf, Detailkopf und Bild+Text-Bänder |
+| Abschnitt `.section` + `.section-header` | Gruppe (Tag `section`) → Gruppe `container` → Gruppe `section-header` mit Überschrift (optional Absatz `section-header__intro`) und optional Absatz mit Link `link-arrow` („Alle …“) | **Auf der ganzen Website ohne Eyebrow-Absatz** über Überschriften. Abstand nur oben (72–120 px), keine Linien zwischen Abschnitten; die Linie in Tinte sitzt **unter** der Abschnittsüberschrift. „Alle …“-Links im Kopf: klein und gedämpft. `section--flush-top` = gehört zum Abschnitt davor (64 px statt 120 px) |
 | Kartenraster `.card-grid` | Gruppe mit Klasse `card-grid card-grid--3` (bzw. `--2`, `--4`, mobil wischbar: `card-grid--swipe`) | Karten sind direkte Kinder |
 | Store-Kachel `.store-card` | Gruppe (Tag `article`) `store-card`: Bild `store-card__media`, Absatz `store-card__badge chip chip--accent` (optional), Gruppe `store-card__body` mit Überschrift `store-card__title` (**Titel verlinkt** → ganze Karte klickbar), Absätze, Öffnungszeiten-Tabelle, Gruppe `store-card__actions` mit Button `card-action` | Kompakt: zusätzlich `store-card--compact`, Öffnungszeiten in einem **Details**-Block `store-card__hours-toggle js-today-hours` |
 | Event-Kachel `.event-card` | wie Store-Kachel: Bild `event-card__media`, Absatz `event-card__badge chip chip--accent`, Gruppe `event-card__body`, Liste `chip-list` (Stores), Gruppe `event-card__footer` mit Absatz `event-card__price` + Button | Auf `events/`: Filterklassen ergänzen, z. B. `js-filter-item filter-soest filter-bad-sassendorf filter-angebot` |
@@ -100,10 +103,10 @@ Spalte „Blöcke“ zeigt, woraus der Baustein im Editor besteht. Die Klassen w
 | Detailkopf `.detail-hero` | Gruppe `detail-hero` → Spalten/Gruppe `detail-hero__grid`: Gruppe `detail-hero__media` (Bild + Absatz `detail-hero__badge chip`) und Gruppe mit H1, Absatz, Faktenliste, Buttons | |
 | Infokarten `.info-grid` / `.info-card` | Gruppe `info-grid` mit Gruppen `info-card` (Überschrift `info-card__title`, Absätze) | **Ohne Rahmen**, nur feine Linie oben (Rahmen nur bei klickbaren Kacheln). Die kleinen Icons vor dem Titel entfallen im Editor oder kommen als Bild-Block |
 | Bento `.bento` (wird nicht mehr verwendet) | Gruppe `bento` mit Gruppen `bento__tile bento__tile--large bento__tile--split` usw.; darin Bild `bento__image` + Gruppe `bento__content` (Absatz `bento__eyebrow`, verlinkte Überschrift `bento__title`, Absatz `bento__more link-arrow`) | |
-| Startseite: Gutscheine, Stempelkarte, Galerie `.teaser` | je eine Gruppe (Tag `section`, `section section--flush-top`) → `container` → Gruppe `teaser` (bei Stempelkarte `teaser teaser--reverse`) mit Bild-Block `teaser__media` (Gutschein/Stempelkarte zusätzlich `teaser__media--contain`) und Gruppe mit Überschrift `teaser__title`, Absatz `teaser__text`, Buttons | Gutschein-Button Standard, die anderen Stil Kontur |
+| Startseite: Gutschein & Co. `.extras` | Vorlage **„Startseite: Gutschein & Co.“** (`patterns/startseite-extras.php`): Gruppe (Tag `section`) `extras` (Leinen-Band mit Linien) → Gruppe `container extras__grid` → Gruppe (Tag `article`, Anker `gutscheine`) `voucher` mit Bild `voucher__media`, Überschrift `voucher__title`, Absatz `voucher__text`, Button (Standard, `btn--lg`, wird auf Bordeaux weiß); dann zwei Gruppen (Tag `article`, Anker `stempelkarte` / `galerie`) `extras__card` mit Bild `extras__card-media` (Stempelkarte zusätzlich `extras__card-media--contain`), Überschrift H3 `extras__card-title`, Absatz `extras__card-text`, Absatz mit Link `link-arrow` | Ersetzt die drei Bild-Text-Bänder. Gutschein groß (zwei Zeilen hoch), Stempelkarte und Galerie klein daneben; Tablet: Gutschein über die volle Breite, Handy: untereinander. Steht direkt vor dem Footer |
 | Eventseite (Aufbau) | Detailkopf mit Faktentabelle, Buttons und bei Anfrage-Events dem Satz `detail-hero__note` „Termine auf Anfrage: …“; darunter Abschnitt „Was euch erwartet“ **nur wenn es einen eigenen Text gibt** (nicht den Teaser wiederholen), daneben „Das ist inklusive“; sonst nur „Das ist inklusive“. Keine zweite Buchen-Box in der Seitenleiste | Buttons stehen immer unter der Faktentabelle |
-| Katalog-Kachel `.catalog-card` (**alle Kacheln**: Stores, Events, Buchen-Übersicht, Specials) | Vorlagen **„Store-Kachel“** (`patterns/store-card.php`), **„Event-Kachel“** (`patterns/event-card.php`) und für Specials „Specials-Liste“ + „Special – Beitragsinhalt“. Aufbau: Gruppe `catalog-card` → Bild `catalog-card__media`, Überschrift `catalog-card__title` mit Link, Absatz `catalog-card__meta` (Adresse bzw. Preis · Stores), optional Absatz `catalog-card__text`, bei Stores Details-Block `store-card__hours-toggle js-today-hours` mit Öffnungszeiten-Tabelle, unten `catalog-card__links` mit „Mehr Infos“ (`card-action`) und „Buchen“ (`card-action catalog-card__book`) bzw. Buchen-Menü `booking-menu--text booking-menu--up`. Specials: `catalog-card catalog-card--static` (keine Seite, nicht klickbar), Preis `catalog-card__price` | Kein Rahmen, keine Buttons; Rundung `--radius-image`. Raster: `card-grid card-grid--catalog` (+ `card-grid--swipe` für Wischen auf dem Handy). Auf `/events/` an jeder Kachel die Filter-Klassen |
-| Ablauf `.steps` | Gruppe `steps` (bzw. `steps steps--compact`, Startseite `steps steps--plain` = ohne Kacheln, nur Linie oben und große Ziffer) mit Gruppen `steps__item` (optional Bild `steps__media`, Überschrift, Absatz) | Nummern macht das CSS |
+| Katalog-Kachel `.catalog-card` (**alle Kacheln**: Stores, Events, Buchen-Übersicht, Specials) | Vorlagen **„Store-Kachel“** (`patterns/store-card.php`), **„Event-Kachel“** (`patterns/event-card.php`) und für Specials „Specials-Liste“ + „Special – Beitragsinhalt“. Aufbau: Gruppe `catalog-card` → Bild `catalog-card__media`, Überschrift `catalog-card__title` mit Link, Absatz `catalog-card__meta` (Adresse bzw. Preis · Stores), optional Absatz `catalog-card__text`, bei Stores Details-Block `store-card__hours-toggle js-today-hours` mit Öffnungszeiten-Tabelle, unten `catalog-card__links` mit „Mehr Infos“ (`card-action`) und „Buchen“ (`card-action catalog-card__book`) bzw. Buchen-Menü `booking-menu--text booking-menu--up`. Specials: `catalog-card catalog-card--static` (keine Seite, nicht klickbar), Preis `catalog-card__price` | Kein Rahmen, keine Buttons, **eckige Bilder** auf Tongrund, langsamer Zoom beim Darüberfahren, Links Bordeaux 600. Raster: `card-grid card-grid--catalog` (+ `card-grid--swipe` für Wischen auf dem Handy, Kacheln 72 % breit). Startseite: Stores zusätzlich `card-grid--hang` (Hoch- und Querformate im Wechsel, versetzt gehängt), Events `card-grid--square` (quadratische Bilder). Läuft nur **ein** Special, wird seine Kachel groß (Bild links, Angaben rechts), das macht das CSS. Auf `/events/` an jeder Kachel die Filter-Klassen |
+| Ablauf `.steps` | Gruppe `steps` (bzw. `steps steps--compact`) mit Gruppen `steps__item` (optional Bild `steps__media`, Überschrift `steps__title`, Absatz `steps__text`) | Keine Kästen: ohne Bild feine Linie oben, mit Bild (Startseite, FAQ) eine Bildfolge im Hochformat 3:4, auf dem Handy zwei Spalten mit quadratischen Bildern. Die Nummer vor dem Titel macht das CSS (gedämpft) |
 | Kennzahlen als Tabelle `.fact-list.fact-list--prices` | Tabellen-Block mit Klassen `fact-list fact-list--prices` (links Wert, rechts Erklärung) | Ersetzt die Kennzahlen-Kästen (`stat-list`) auf FAQ und Events |
 | Bild + Text `.teaser` | Gruppe `teaser` (`teaser--reverse` = Bild rechts) mit Bild `teaser__media` (`teaser__media--contain` für freigestellte Motive) und Gruppe mit Text | Alternativ Media-&-Text-Block, dann CSS anpassen |
 | Hervorgehobener Bereich `.highlight` | Gruppe `highlight` mit Bild `highlight__image` und Gruppe mit Text, Faktenliste, Buttons | Kurgäste-Special auf der Bad-Sassendorf-Seite |

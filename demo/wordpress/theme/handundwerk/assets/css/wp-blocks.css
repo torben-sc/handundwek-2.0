@@ -25,13 +25,16 @@
 .wp-block-button:is(.btn--sm, .btn--lg) { min-height: 0; padding: 0; }
 .wp-block-button.is-style-outline > .wp-block-button__link {
   padding: 10px var(--space-5);
-  background: transparent; border: 1px solid rgba(88, 42, 47, 0.35); color: var(--color-bordeaux);
+  background: transparent; border: 1px solid var(--color-ink); color: var(--color-ink);
 }
-.wp-block-button.is-style-outline > .wp-block-button__link:hover { background: var(--color-blush); border-color: var(--color-bordeaux); color: var(--color-bordeaux); }
+.wp-block-button.is-style-outline > .wp-block-button__link:hover { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-white); }
 /* Hover-Textfarbe fest: sonst gewinnt a:hover aus base.css (Link-Hover-Farbe) */
 .wp-block-button:not(.is-style-outline) > .wp-block-button__link:hover { background: var(--color-bordeaux-dark); color: var(--color-white); }
-.wp-block-button.btn--sm > .wp-block-button__link { min-height: 36px; padding: 6px var(--space-4); font-size: var(--fs-sm); }
-.wp-block-button.btn--lg > .wp-block-button__link { min-height: 48px; padding: var(--space-3) var(--space-6); }
+.wp-block-button.btn--sm > .wp-block-button__link { min-height: 40px; padding: 8px 18px; font-size: var(--fs-sm); }
+.wp-block-button.btn--lg > .wp-block-button__link { min-height: 52px; padding: 14px 28px; font-size: var(--fs-base); }
+/* Gutschein-Fläche (Startseite, Muster „Startseite: Gutschein & Co.“): Standard-Button weiß auf Bordeaux */
+.voucher .wp-block-button:not(.is-style-outline) > .wp-block-button__link { background: var(--color-white); color: var(--color-bordeaux); }
+.voucher .wp-block-button:not(.is-style-outline) > .wp-block-button__link:hover { background: var(--color-blush); color: var(--color-bordeaux); }
 /* Button über klickbarer Karte */
 .wp-block-buttons:has(.card-action) { position: relative; z-index: 2; }
 /* Buttons-Block = .btn-group (Abstand wie Demo statt WordPress-Standard 0.5em) */
@@ -71,7 +74,9 @@ p:has(> a:only-child) > a.card-action, .catalog-card__links > p > .catalog-card_
    Bilder in Kacheln: Bild-Block füllt den Rahmen
    -------------------------------------------------------------------------- */
 /* Abstände: kommen aus den Demo-Klassen (alle setzen margin selbst) */
-.wp-block-image:is(.store-card__media, .event-card__media, .hero__slide, .bento__image) img { width: 100%; height: 100%; object-fit: cover; }
+.wp-block-image:is(.catalog-card__media, .store-card__media, .event-card__media, .hero__slide, .bento__image, .extras__card-media) img { width: 100%; height: 100%; object-fit: cover; }
+.wp-block-image.extras__card-media--contain img { object-fit: contain; }
+.wp-block-image:is(.steps__media, .voucher__media) { margin-top: 0; }
 .detail-hero__media > .wp-block-image { height: 100%; margin: 0; }
 .detail-hero__media > .wp-block-image img { width: 100%; height: 100%; object-fit: cover; }
 
@@ -85,7 +90,7 @@ p:has(> a:only-child) > a.card-action, .catalog-card__links > p > .catalog-card_
 .wp-block-table.hours td { padding: 1px 0; }
 .wp-block-table.hours td:first-child { padding-right: var(--space-3); }
 .wp-block-table.hours--table td { padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); }
-.wp-block-table.fact-list table { border-top: 1px solid var(--color-border); }
+.wp-block-table.fact-list table { border-top: 1px solid var(--color-rule); }
 .wp-block-table.fact-list td { padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); }
 .wp-block-table.fact-list td:first-child { padding-right: var(--space-4); }
 @media (max-width: 599px) {   /* wie Demo: Zeilen untereinander */
@@ -102,7 +107,7 @@ p:has(> a:only-child) > a.card-action, .catalog-card__links > p > .catalog-card_
    Gruppen mit eigenem Raster: WordPress-Abstand zwischen Kindern abschalten,
    das Raster bringt eigene Abstände mit
    -------------------------------------------------------------------------- */
-:is(.card-grid, .info-grid, .stat-list, .steps, .bento, .faq-list, .gallery-grid) > * { margin-block-start: 0; }
+:is(.card-grid, .info-grid, .stat-list, .steps, .bento, .faq-list, .gallery-grid, .extras__grid, .hero__intro) > * { margin-block-start: 0; }
 
 /* --------------------------------------------------------------------------
    Seiteninhalt: volle Breite wie <main> in der Demo.
@@ -117,55 +122,46 @@ p:has(> a:only-child) > a.card-action, .catalog-card__links > p > .catalog-card_
    WordPress legt den Part in einen Wrapper (header.wp-block-template-part).
    display: contents nimmt ihn aus dem Layout: Hinweisleiste und .site-header
    liegen dann wie in der Demo direkt in .wp-site-blocks, und das Demo-CSS
-   (sticky, negative Außenkante) wirkt unverändert.
+   (sticky, weiße Leiste mit Linie) wirkt unverändert.
    -------------------------------------------------------------------------- */
 .wp-site-blocks > .wp-block-template-part:has(> .site-header) { display: contents; }
 .admin-bar .site-header { top: var(--wp-admin--admin-bar--height, 0px); }
 .announcement-bar__inner > p { margin: 0; }
 .announcement-bar__inner > p > .announcement-bar__link { display: block; }   /* Demo: Link ist selbst Flex-Kind */
 
-/* WordPress setzt in Flex-Gruppen margin: 0 (.is-layout-flex > *) – Demo-Wert zurück */
-.site-header__bar > .site-header__actions { margin-left: auto; }
+/* WordPress setzt in Flex-Gruppen margin: 0 (.is-layout-flex > *) – Demo-Werte zurück:
+   Navigation rückt nach rechts, ohne Navigation (Tablet/Handy) übernehmen das die Buttons */
+.site-header__bar > .main-nav { margin-left: auto; }
+@media (max-width: 1099px) { .site-header__bar > .site-header__actions { margin-left: auto; } }
 
 /* Logo (Website-Logo-Block) und Schriftzug (Titel-Block) */
 .site-header__logo .wp-block-site-logo { flex: none; }
 .site-header__logo .wp-block-site-logo a { display: block; }
-.site-header .wp-block-site-logo img { width: 44px; height: 44px; }
-/* Demo: Logo ist ein Link – beim Hover färbt sich der Schriftzug wie alle Links */
-.site-header__logo:hover .site-header__logo-text a { color: var(--color-link-hover); }
+.site-header .wp-block-site-logo img { width: 34px; height: 34px; }
 .site-header__logo-text { margin: 0; line-height: 1.6; }
-.site-header__logo-text a { color: var(--color-bordeaux); text-decoration: none; }
+.site-header__logo-text a { color: var(--color-ink); text-decoration: none; }
 
-/* Hauptmenü (Navigation-Block) = .main-nav__link */
-.site-header .main-nav { font-size: var(--fs-base); }
-.site-header .main-nav .wp-block-navigation__container { gap: var(--space-1); }
-.site-header .main-nav .wp-block-navigation-item { font-size: var(--fs-base); }
+/* Hauptmenü (Navigation-Block) = .main-nav__link: gedämpfter Text 14 px, aktiver Reiter in Tinte mit Unterstrich */
+.site-header .main-nav { font-size: var(--fs-sm); }
+.site-header .main-nav .wp-block-navigation__container { gap: var(--space-5); }
+.site-header .main-nav .wp-block-navigation-item { font-size: var(--fs-sm); }
 .site-header .main-nav .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content {
   display: inline-flex; align-items: center; gap: var(--space-1);
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-pill);
-  color: var(--color-bordeaux);
-  font-weight: var(--fw-medium); line-height: 1.6;
+  padding: var(--space-2) 0;
+  color: var(--color-text-muted);
+  font-weight: var(--fw-regular); line-height: 1.6;
   text-decoration: none; white-space: nowrap;
-  transition: background-color var(--duration) var(--ease);
+  transition: color var(--duration) var(--ease);
 }
-.site-header .main-nav .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content:hover { background: var(--color-nav-hover); color: var(--color-bordeaux); }
+.site-header .main-nav .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content:hover { color: var(--color-ink); }
 /* Aktueller Reiter (auch auf Unterseiten, z. B. Event-Detail → "Events", siehe functions.php huw_nav_ancestor) */
-.site-header .main-nav .wp-block-navigation__container > :is(.current-menu-item, .current-menu-ancestor):not(.has-child) > .wp-block-navigation-item__content { background: var(--color-blush-deep); color: var(--color-bordeaux); }
+.site-header .main-nav .wp-block-navigation__container > :is(.current-menu-item, .current-menu-ancestor) > .wp-block-navigation-item__content { color: var(--color-ink); text-decoration: underline; text-underline-offset: 6px; }
 
-/* Menüpunkt mit Untermenü (Stores): Link + Pfeil-Button bilden zusammen eine Pille */
-.site-header .main-nav .wp-block-navigation__container > .has-child {
-  border-radius: var(--radius-pill);
-  transition: background-color var(--duration) var(--ease);
-}
-.site-header .main-nav .wp-block-navigation__container > .has-child > .wp-block-navigation-item__content { padding-right: 0; }
-.site-header .main-nav .wp-block-navigation__container > .has-child > .wp-block-navigation-item__content:hover { background: none; }
-.site-header .main-nav .wp-block-navigation__container > .has-child:is(:hover, :focus-within) { background: var(--color-nav-hover); }
-/* Stores aktuell: ganze Pille (Link + Pfeil) wie .main-nav__link.is-current */
-.site-header .main-nav .wp-block-navigation__container > .has-child:is(.current-menu-item, .current-menu-ancestor) { background: var(--color-blush-deep); }
+/* Menüpunkt mit Untermenü (Stores): Link + Pfeil */
+.site-header .main-nav .wp-block-navigation__container > .has-child:is(:hover, :focus-within) > .wp-block-navigation-item__content { color: var(--color-ink); }
 .site-header .main-nav .has-child > .wp-block-navigation__submenu-icon {
-  width: 14px; height: 14px; margin: 0 var(--space-3) 0 var(--space-1); padding: 0;
-  color: var(--color-bordeaux);
+  width: 14px; height: 14px; margin: 0 0 0 var(--space-1); padding: 0;
+  color: var(--color-text-muted);
 }
 .site-header .main-nav .has-child > .wp-block-navigation__submenu-icon svg {
   width: 14px; height: 14px; margin: 0; stroke: currentColor; stroke-width: 1.4;
@@ -176,37 +172,37 @@ p:has(> a:only-child) > a.card-action, .catalog-card__links > p > .catalog-card_
 /* Untermenü als Dropdown wie in der Demo (.dropdown): weiße Karte, zwei Spalten,
    Vorschaubild, Name fett, Adresse (Beschreibung des Menüpunkts) darunter */
 .site-header .main-nav.wp-block-navigation .wp-block-navigation__container .has-child > .wp-block-navigation__submenu-container {
-  top: calc(100% + 10px); left: -16px;
+  top: calc(100% + 18px); left: -20px;
   display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2);
   width: 560px; min-width: 0; height: auto; overflow: visible;
   padding: var(--space-4);
-  border: 0; border-radius: var(--radius-md);
-  background: var(--color-white); color: var(--color-bordeaux);
-  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--color-border); border-radius: var(--radius-sm);
+  background: var(--color-white); color: var(--color-ink);
+  box-shadow: var(--shadow-md);
   transform: translateY(-6px);
   transition: opacity var(--duration) var(--ease), transform var(--duration) var(--ease), visibility var(--duration);
 }
 .site-header .main-nav.wp-block-navigation .wp-block-navigation__container .has-child:is(:hover, :focus-within) > .wp-block-navigation__submenu-container { transform: none; }
 .site-header .main-nav.wp-block-navigation .wp-block-navigation__container .has-child > .wp-block-navigation__submenu-container::before {
-  content: ""; position: absolute; inset: -12px 0 auto; height: 12px;   /* Hover-Brücke */
+  content: ""; position: absolute; inset: -20px 0 auto; height: 20px;   /* Hover-Brücke */
 }
 .site-header .main-nav.wp-block-navigation .wp-block-navigation__container .nav-store > .wp-block-navigation-item__content {
   display: grid; grid-template-columns: 56px 1fr; column-gap: var(--space-3); align-items: center;
   width: 100%; padding: var(--space-2);
-  border-radius: var(--radius-sm);
-  color: var(--color-bordeaux); text-decoration: none;
+  border-radius: 0;
+  color: var(--color-ink); text-decoration: none;
 }
-.site-header .main-nav.wp-block-navigation .wp-block-navigation__container .nav-store > .wp-block-navigation-item__content:hover { background: var(--color-blush); }
+.site-header .main-nav.wp-block-navigation .wp-block-navigation__container .nav-store > .wp-block-navigation-item__content:hover { background: var(--color-linen); color: var(--color-ink); }
 .site-header .main-nav.wp-block-navigation .wp-block-navigation__container .nav-store > .wp-block-navigation-item__content::before {
   content: ""; grid-row: span 2;
   width: 56px; height: 56px;
-  border-radius: var(--radius-sm);
-  background: var(--color-sand) center / cover no-repeat;
+  border-radius: 0;
+  background: var(--color-clay) center / cover no-repeat;
 }
 /* Vorschaubilder: gleicher Präfix wie die .nav-store-Regel darüber, sonst setzt deren background-Kurzform das Bild zurück */
 .site-header .main-nav.wp-block-navigation .wp-block-navigation__container .nav-store--soest > .wp-block-navigation-item__content::before { background-image: url("/wp-content/uploads/hw-demo/studio-soest.jpg"); }
 .site-header .main-nav.wp-block-navigation .wp-block-navigation__container .nav-store--bad-sassendorf > .wp-block-navigation-item__content::before { background-image: url("/wp-content/uploads/hw-demo/studio-bad-sassendorf.jpg"); }
-.site-header .main-nav.wp-block-navigation .wp-block-navigation__container .nav-store .wp-block-navigation-item__label { align-self: end; font-weight: var(--fw-bold); line-height: 1.6; }
+.site-header .main-nav.wp-block-navigation .wp-block-navigation__container .nav-store .wp-block-navigation-item__label { align-self: end; font-weight: var(--fw-semibold); line-height: 1.6; }
 .site-header .main-nav.wp-block-navigation .wp-block-navigation__container .nav-store .wp-block-navigation-item__description {
   display: block; align-self: start;
   font-size: var(--fs-xs); line-height: 1.6; color: var(--color-text-muted);
@@ -220,7 +216,7 @@ p:has(> a:only-child) > a.card-action, .catalog-card__links > p > .catalog-card_
 .site-header .main-nav.wp-block-navigation .wp-block-navigation__container .nav-all > .wp-block-navigation-item__content {
   display: inline-flex; align-items: center; gap: var(--space-2);
   width: auto; padding: 0;
-  color: var(--color-link); font-weight: var(--fw-medium); text-decoration: none;
+  color: var(--color-link); font-weight: var(--fw-semibold); text-decoration: none;
 }
 .site-header .main-nav.wp-block-navigation .wp-block-navigation__container .nav-all > .wp-block-navigation-item__content::after { content: "→"; transition: transform var(--duration) var(--ease); }
 .site-header .main-nav.wp-block-navigation .wp-block-navigation__container .nav-all > .wp-block-navigation-item__content:hover { color: var(--color-link-hover); }
@@ -234,27 +230,28 @@ p:has(> a:only-child) > a.card-action, .catalog-card__links > p > .catalog-card_
   .site-header .wp-block-navigation.main-nav { display: none; }
   .site-header__actions .wp-block-buttons:has(> .is-style-outline:only-child) { display: none; }
 }
-.mobile-menu .wp-block-navigation.mobile-menu__nav { display: block; margin: 0 0 var(--space-6); font-size: inherit; }
+.mobile-menu .wp-block-navigation.mobile-menu__nav { display: block; margin: 0 0 var(--space-5); font-size: inherit; }
 .mobile-menu .wp-block-navigation.mobile-menu__nav .wp-block-navigation__container { display: block; gap: 0; }
 .mobile-menu .wp-block-navigation.mobile-menu__nav .wp-block-navigation__container > .wp-block-navigation-item { display: block; border-bottom: 1px solid var(--color-border); }
 .mobile-menu .wp-block-navigation.mobile-menu__nav .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content {
   display: flex; justify-content: space-between; align-items: center; width: 100%;
-  padding: var(--space-4) 0;
-  font-family: var(--font-heading); font-size: var(--fs-xl);
-  color: var(--color-bordeaux); text-decoration: none; text-align: left;
+  padding: 14px 0;
+  font-size: 1.125rem; font-weight: var(--fw-medium);
+  color: var(--color-ink); text-decoration: none; text-align: left;
 }
-.mobile-menu .wp-block-navigation.mobile-menu__nav .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content:hover { color: var(--color-link-hover); }
+.mobile-menu .wp-block-navigation.mobile-menu__nav .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content:hover { color: var(--color-bordeaux); }
 .mobile-menu .wp-block-navigation.mobile-menu__nav .wp-block-navigation__submenu-icon { display: none; }
 .mobile-menu .wp-block-navigation.mobile-menu__nav .wp-block-navigation__submenu-container {
   position: static; display: block; visibility: visible; opacity: 1;
   width: auto; height: auto; min-width: 0; overflow: visible;
-  margin: 0; padding: 0 0 var(--space-4); border: 0; background: none; box-shadow: none; transform: none;
+  margin: -4px 0 0; padding: 0 0 var(--space-3); border: 0; background: none; box-shadow: none; transform: none;
   color: inherit;
 }
+.mobile-menu .wp-block-navigation.mobile-menu__nav .wp-block-navigation__submenu-container:has(> .nav-store) { display: grid; grid-template-columns: 1fr 1fr; }
 .mobile-menu .wp-block-navigation.mobile-menu__nav .wp-block-navigation__submenu-container > .wp-block-navigation-item { display: block; }
 .mobile-menu .wp-block-navigation.mobile-menu__nav .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
-  display: block; padding: var(--space-2) 0;
-  color: var(--color-bordeaux); font-weight: var(--fw-medium); text-decoration: none;
+  display: block; padding: 6px 0;
+  color: var(--color-text-muted); font-size: 0.9375rem; text-decoration: none;
 }
 .mobile-menu .wp-block-navigation.mobile-menu__nav .nav-store .wp-block-navigation-item__label::before { content: "Store "; }   /* Demo: „Store Soest“ */
 .mobile-menu .wp-block-navigation.mobile-menu__nav .wp-block-navigation-item__description,
@@ -264,32 +261,27 @@ p:has(> a:only-child) > a.card-action, .catalog-card__links > p > .catalog-card_
 .mobile-menu__actions .wp-block-button__link { display: flex; }
 
 @media (min-width: 1100px) and (max-width: 1279px) {
-  .site-header .main-nav .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content { padding-inline: var(--space-2); }
-  .site-header .main-nav .wp-block-navigation__container > .has-child > .wp-block-navigation-item__content { padding-right: 0; }
-  .site-header .main-nav .has-child > .wp-block-navigation__submenu-icon { margin-right: var(--space-2); }
-}
-@media (max-width: 599px) {
-  .site-header .wp-block-site-logo img { width: 36px; height: 36px; }
+  .site-header .main-nav .wp-block-navigation__container { gap: var(--space-4); }
 }
 
 /* Footer: Logo (Website-Logo-Block) */
 .site-footer__contact > p { margin: 0; }
 .site-footer__contact > p > a { display: block; }   /* Demo: Mail-Link ist selbst Flex-Kind */
 .site-footer__brand > .wp-block-site-logo { grid-row: span 3; margin: 0; }
-.site-footer__brand > .wp-block-site-logo img { width: 72px; height: 72px; }
-@media (max-width: 599px) { .site-footer__brand > .wp-block-site-logo img { width: 56px; height: 56px; } }
-/* Social-Icons-Block = .social__link: 44-px-Kreis mit feiner Linie, Icon 20 px in Bordeaux */
+.site-footer__brand > .wp-block-site-logo img { width: 56px; height: 56px; }
+@media (max-width: 599px) { .site-footer__brand > .wp-block-site-logo img { width: 44px; height: 44px; } }
+/* Social-Icons-Block = .social__link: 44-px-Kreis mit feiner Linie, Icon 20 px in Tinte, beim Darüberfahren gefüllt */
 .site-footer .wp-block-social-links.social { gap: var(--space-2); font-size: inherit; line-height: inherit; }
-.site-footer .wp-block-social-links.social .wp-social-link { margin: 0; border-radius: 0; background: none; color: var(--color-bordeaux); font-size: inherit; line-height: inherit; }
+.site-footer .wp-block-social-links.social .wp-social-link { margin: 0; border-radius: 0; background: none; color: var(--color-ink); font-size: inherit; line-height: inherit; }
 .site-footer .wp-block-social-links.social .wp-social-link:hover { transform: none; }
 .site-footer .wp-block-social-links.social .wp-block-social-link-anchor {
   display: inline-grid; place-items: center;
   width: 44px; height: 44px; padding: 0;
   border: 1px solid var(--color-border); border-radius: var(--radius-round);
-  color: var(--color-bordeaux);
-  transition: background-color var(--duration) var(--ease);
+  color: var(--color-ink);
+  transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease);
 }
-.site-footer .wp-block-social-links.social .wp-block-social-link-anchor:hover { background: var(--color-blush-deep); color: var(--color-bordeaux); }
+.site-footer .wp-block-social-links.social .wp-block-social-link-anchor:hover { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-white); }
 .site-footer .wp-block-social-links.social .wp-block-social-link-anchor svg { width: 20px; height: 20px; }
 
 /* --------------------------------------------------------------------------

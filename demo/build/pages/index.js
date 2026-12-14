@@ -1,26 +1,24 @@
-/* Startseite – index.html
-   Sektionen: Hero → Stores (alle vier, Katalog-Kacheln) → Specials (nur wenn welche laufen) → Events (Katalog-Kacheln) → So funktioniert’s → Gutscheine · Stempelkarte · Galerie (je ein Bild-Text-Band)
+/* Startseite – index.html  (Stil „Galerie“, DESIGN-NOTES 36)
+   Sektionen: Hero (Bild vollbreit + Schild) → Stores (versetzt gehängt) → Specials (nur wenn welche laufen) → Events (quadratisch) → So funktioniert’s (Bildfolge) → Extras-Band (Gutschein groß · Stempelkarte · Galerie)
    Keine Eyebrows über den Überschriften (bewusst, siehe DESIGN-NOTES 28). */
 const c = require("../components");
 
 module.exports = ({ site, stores, events, specials }) => {
   const featuredEvents = events.filter((e) => e.featured);
 
-  // Hero: vollbreiter Bild-Slider (Galerie-Querformate) mit nur der Überschrift,
-  // darunter Text + Buttons. Bilder für den Slider: Querformat, mind. 1600 px breit empfohlen.
+  // Hero: vollbreiter Bild-Slider (Galerie-Querformate) ohne Text darauf,
+  // darunter das „Schild“: Überschrift · Text · Buttons. Bilder für den Slider: Querformat, mind. 1600 px breit empfohlen.
   const heroSlides = site.gallery.filter((g) => g.landscape).slice(0, 3); // höchstens drei ruhige Bilder
   const hero = `<section class="hero" aria-labelledby="hero-title">
-  <!-- WordPress: Gruppe "hero__stage js-hero-slider" mit Bild-Blöcken (Klasse hero__slide) + Überschrift.
+  <!-- WordPress: Gruppe "hero__stage js-hero-slider" (volle Breite) mit Bild-Blöcken (Klasse hero__slide).
        Den Pause-Button erzeugt das Script. -->
   <div class="hero__stage js-hero-slider">
     ${heroSlides
       .map((g, i) => `<figure class="hero__slide"><img src="${g.src}" alt="${c.esc(g.alt)}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}></figure>`)
       .join("\n    ")}
-    <div class="container hero__overlay">
-      <h1 class="hero__title" id="hero-title">Keramik bemalen, <em>ganz ohne</em> Vorkenntnisse.</h1>
-    </div>
   </div>
   <div class="container hero__intro">
+    <h1 class="hero__title" id="hero-title">Keramik bemalen, ganz ohne Vorkenntnisse.</h1>
     <!-- WordPress: Gruppe "hero__text" mit zwei Absätzen; der zweite (hero__text-more) entfällt auf dem Handy -->
     <div class="hero__text">
       <p>Ein kreatives Wohnzimmer ohne Leistungsdruck: Such dir ein Keramikstück aus und bemal es ganz nach deinen Ideen.</p>
@@ -41,7 +39,7 @@ module.exports = ({ site, stores, events, specials }) => {
       id: "stores-title",
       action: `<a class="link-arrow" href="stores.html">Alle Stores</a>`
     })}
-    ${c.cardGrid(stores.map(c.storeCardCatalog), 4, { swipe: true, cls: "card-grid--catalog" })}`
+    ${c.cardGrid(stores.map(c.storeCardCatalog), 4, { swipe: true, cls: "card-grid--catalog card-grid--hang" })}`
   });
 
   // Specials: kurzfristige Aktionen, Sektion entfällt, wenn gerade keine laufen
@@ -60,47 +58,49 @@ module.exports = ({ site, stores, events, specials }) => {
 
   const eventsSection = c.section({
     id: "events",
-    modifier: "alt",
     label: "events-title",
     content: `${c.sectionHeader({
       title: "Events",
       id: "events-title",
       action: `<a class="link-arrow" href="events.html">Alle Events</a>`
     })}
-    ${c.cardGrid(featuredEvents.map(c.eventCardCatalog), 3, { swipe: true, cls: "card-grid--catalog" })}`
+    ${c.cardGrid(featuredEvents.map(c.eventCardCatalog), 3, { swipe: true, cls: "card-grid--catalog card-grid--square" })}`
   });
 
-  // Ablauf als eigene Sektion, mit Link zur FAQ
+  // Ablauf als Bildfolge (vier Fotos mit Nummer), Link zur FAQ
   const howSection = c.section({
     id: "ablauf",
     label: "how-title",
     content: `${c.sectionHeader({
       title: "So funktioniert’s",
       id: "how-title",
-      action: c.button({ label: "Zu FAQ & Ablauf", url: "faq.html", variant: "outline" })
+      action: `<a class="link-arrow" href="faq.html">FAQ & Ablauf</a>`
     })}
-    ${c.steps(site.process.map(({ title, text }) => ({ title, text })), 4, "plain")}`
+    ${c.steps(site.process, 4)}`
   });
 
-  // Gutscheine, Stempelkarte, Galerie: je ein ruhiges Band (Bild + Text + Button), Bildseite wechselt
-  const teaser = ({ id, image, alt, contain = false, reverse = false, title, text, button }) => c.section({
-    id,
-    modifier: "flush-top",
-    label: `${id}-title`,
-    content: `<div class="teaser${reverse ? " teaser--reverse" : ""}">
-      <figure class="teaser__media${contain ? " teaser__media--contain" : ""}"><img src="${image}" alt="${c.esc(alt)}" loading="lazy"></figure>
+  // Gutschein, Stempelkarte, Galerie: ein eigenes, abgesetztes Band. Der Gutschein ist groß und Bordeaux,
+  // Stempelkarte und Galerie sind zwei kleine Karten daneben. Die Anker #gutscheine, #stempelkarte, #galerie bleiben.
+  const extraCard = ({ id, image, alt, contain = false, title, text, link }) => `<article class="extras__card" id="${id}" aria-labelledby="${id}-title">
+      <figure class="extras__card-media${contain ? " extras__card-media--contain" : ""}"><img src="${image}" alt="${c.esc(alt)}" loading="lazy"></figure>
+      <h3 class="extras__card-title" id="${id}-title">${c.esc(title)}</h3>
+      <p class="extras__card-text">${c.esc(text)}</p>
+      ${link}
+    </article>`;
+  const voucherSection = `<section class="extras" aria-label="Gutscheine, Stempelkarte und Galerie">
+  <div class="container extras__grid">
+    <article class="voucher" id="gutscheine" aria-labelledby="gutscheine-title">
+      <figure class="voucher__media"><img src="assets/images/gutschein.png" alt="Hand und Werk Geschenkgutschein in zwei Händen" loading="lazy"></figure>
       <div>
-        <h2 class="teaser__title" id="${id}-title">${c.esc(title)}</h2>
-        <p class="teaser__text">${c.esc(text)}</p>
-        <div class="btn-group">${button}</div>
+        <h2 class="voucher__title" id="gutscheine-title">Verschenke kreative Zeit</h2>
+        <p class="voucher__text">Den Gutschein kaufst du online und bekommst ihn direkt per E-Mail. Einlösbar in all unseren Stores.</p>
+        <div class="btn-group">${c.button({ label: "Gutschein online kaufen", url: site.vouchers.shopUrl, variant: "primary", size: "lg", attrs: `target="_blank" rel="noopener"` })}</div>
       </div>
-    </div>`
-  });
-  const voucherSection = [
-    teaser({ id: "gutscheine", image: "assets/images/gutschein.png", alt: "Hand und Werk Geschenkgutschein in zwei Händen", contain: true, title: "Verschenke kreative Zeit", text: "Den Gutschein kaufst du online und bekommst ihn direkt per E-Mail. Einlösbar in all unseren Stores.", button: c.button({ label: "Gutschein online kaufen", url: site.vouchers.shopUrl, variant: "primary", attrs: `target="_blank" rel="noopener"` }) }),
-    teaser({ id: "stempelkarte", image: "assets/images/stempelkarte.png", alt: "Hand und Werk Stempelkarte mit zehn Feldern", contain: true, reverse: true, title: "10 Stempel = 1 Teil gratis", text: "Für jedes Teil gibt es einen Stempel auf deiner Stempelkarte. Mit zehn Stempeln suchst du dir ein Teil bis 10 € kostenlos aus.", button: c.button({ label: "Mehr zur Stempelkarte", url: "gutscheine.html#stempelkarte", variant: "outline" }) }),
-    teaser({ id: "galerie", image: "assets/images/img_4815.jpeg", alt: "Person hält eine rot-weiß bemalte Schale", title: "Einfach kreativ werden", text: `${site.gallery.length} Eindrücke aus unseren Stores: bemalte Tassen, Teller, Schalen und kreative Momente.`, button: c.button({ label: "Zur Galerie", url: "galerie.html", variant: "outline" }) })
-  ].join("\n");
+    </article>
+    ${extraCard({ id: "stempelkarte", image: "assets/images/stempelkarte.png", alt: "Hand und Werk Stempelkarte mit zehn Feldern", contain: true, title: "10 Stempel = 1 Teil gratis", text: "Für jedes Teil gibt es einen Stempel. Mit zehn Stempeln suchst du dir ein Teil bis 10 € kostenlos aus.", link: `<a class="link-arrow" href="gutscheine.html#stempelkarte">Mehr zur Stempelkarte</a>` })}
+    ${extraCard({ id: "galerie", image: "assets/images/img_4815.jpeg", alt: "Person hält eine rot-weiß bemalte Schale", title: "Einfach kreativ werden", text: `${site.gallery.length} Eindrücke aus unseren Stores: bemalte Tassen, Teller, Schalen und kreative Momente.`, link: `<a class="link-arrow" href="galerie.html">Zur Galerie</a>` })}
+  </div>
+</section>`;
 
   return {
     file: "index.html",

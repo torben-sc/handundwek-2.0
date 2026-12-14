@@ -1,63 +1,71 @@
 /* Automatisch kopiert aus demo/ durch build/sync-theme.js – hier nicht bearbeiten. */
 /* ==========================================================================
-   Design-Tokens – Hand und Werk
+   Design-Tokens – Hand und Werk  (Stil „Galerie“: weiße Wand, Tinte, Bordeaux als Akzent)
    Zentrale Quelle für Farben, Typo, Abstände, Radien, Schatten.
    Mapping → theme.json siehe WORDPRESS-NOTES.md
    ========================================================================== */
 
+/* Hanken Grotesk (variabel 100–900, SIL Open Font License), lokal eingebunden – zwei Teilmengen */
 :root {
   /* ---- Farben (Palette) ---- */
-  --color-bordeaux: #582A2F;        /* Haupttext, Primärfarbe der alten Seite */
+  --color-bordeaux: #582A2F;        /* Markenfarbe: Buttons, Links, Gutschein-Fläche */
   --color-bordeaux-dark: #3E1C20;
   --color-brown: #744F39;           /* Sekundär */
-  --color-blush: #FBEBE1;           /* Hintergrund alte Seite */
-  --color-blush-deep: #F5DCCD;
+  --color-blush: #F2DCD8;           /* Rosé: Bildgrund Gutschein, Text auf Bordeaux */
+  --color-blush-deep: #EBCBC5;
   --color-sand: #F1DBAD;            /* Logo-Kreis */
   --color-sand-light: #F8EDD5;
-  --color-cream: #FFFAF5;           /* neuer, hellerer Grund */
+  --color-clay: #E8D9C5;            /* Ton: Grund hinter Bildern, solange sie laden / Platzhalter */
+  --color-cream: #FFFAF5;
+  --color-wall: #FDFDFC;            /* Seitengrund: weiße Galeriewand */
+  --color-linen: #F8F2EE;           /* abgesetzte Bänder (Gutschein & Co.), Hover-Flächen */
+  --color-ink: #231A1B;             /* Text und Überschriften (warmes Schwarz) */
   --color-white: #FFFFFF;
   --color-orange: #E84B12;          /* Logo-Schrift, nur dekorativ */
   --color-orange-strong: #C23B0C;   /* AA-konform auf Weiß/Creme (≈5.3:1) */
   --color-orange-hover: #A3300A;
 
   /* ---- Semantische Farben ---- */
-  --color-bg: var(--color-cream);
+  --color-bg: var(--color-wall);
   --color-surface: var(--color-white);
-  --color-surface-alt: var(--color-blush);
-  --color-surface-warm: var(--color-sand-light);
-  --color-text: var(--color-bordeaux);
-  --color-text-muted: #7A5559;      /* ≈5.6:1 auf Creme */
-  --color-heading: var(--color-bordeaux);
-  --color-link: var(--color-orange-strong);
-  --color-link-hover: var(--color-orange-hover);
-  --color-border: #EAD6CA;
-  --color-nav-hover: rgba(194, 59, 12, 0.055);  /* Hover im Header-Balken: warmer Schleier (Orange-Strong 5,5 %), dunkelt den Balken auf Foto und Creme gleich stark ab */
-  --color-focus: var(--color-orange-strong);
-  --color-on-dark: var(--color-cream);
+  --color-surface-alt: var(--color-linen);
+  --color-surface-warm: var(--color-linen);
+  --color-text: var(--color-ink);
+  --color-text-muted: #6C6264;      /* ≈5.9:1 auf Weiß */
+  --color-heading: var(--color-ink);
+  --color-link: var(--color-bordeaux);
+  --color-link-hover: var(--color-bordeaux-dark);
+  --color-border: #E7E2DF;          /* feine Linie */
+  --color-rule: var(--color-ink);   /* kräftige Linie unter Abschnittsüberschriften */
+  --color-nav-hover: var(--color-linen);
+  --color-focus: var(--color-bordeaux);
+  --color-on-dark: var(--color-white);
   --color-success-bg: #E6F0E3;
   --color-success-text: #2F5429;
 
   /* ---- Schriften ---- */
-  --font-heading: "Noto Serif Display", Georgia, "Times New Roman", serif;
-  --font-body: "Karla", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Eine Schrift für alles: Hanken Grotesk – Hierarchie über Größe und Gewicht */
+  --font-heading: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  /* ---- Schriftgrößen (fluide, 390px → 1280px) ---- */
+  /* ---- Schriftgrößen (fluide, 390px → 1440px) ---- */
   --fs-xs: 0.8125rem;                                   /* 13px */
-  --fs-sm: 0.9375rem;                                   /* 15px */
-  --fs-base: 1.0625rem;                                 /* 17px */
-  --fs-md: 1.1875rem;                                   /* 19px */
-  --fs-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);      /* 20 → 24 */
-  --fs-xl: clamp(1.5rem, 1.25rem + 1vw, 2rem);          /* 24 → 32 */
-  --fs-2xl: clamp(1.875rem, 1.4rem + 1.9vw, 2.75rem);   /* 30 → 44 */
-  --fs-3xl: clamp(2.25rem, 1.5rem + 3vw, 4rem);         /* 36 → 64 */
+  --fs-sm: 0.875rem;                                    /* 14px */
+  --fs-base: 1rem;                                      /* 16px */
+  --fs-md: 1.0625rem;                                   /* 17px */
+  --fs-lg: 1.25rem;                                     /* 20px – Kacheltitel */
+  --fs-xl: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);    /* 22 → 28 */
+  --fs-2xl: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);   /* 26 → 36 – Abschnittsüberschriften */
+  --fs-3xl: clamp(2.25rem, 1.2rem + 3.6vw, 4.125rem);   /* 36 → 66 – Seitentitel */
 
-  --lh-tight: 1.12;
-  --lh-snug: 1.3;
+  --lh-tight: 1.08;
+  --lh-snug: 1.25;
   --lh-body: 1.6;
   --fw-regular: 400;
   --fw-medium: 500;
+  --fw-semibold: 600;
   --fw-bold: 700;
-  --ls-heading: -0.02em;
+  --ls-heading: -0.025em;
   --ls-eyebrow: 0.14em;
 
   /* ---- Abstände (4px-Raster) ---- */
@@ -70,32 +78,34 @@
   --space-7: 3rem;      /* 48 */
   --space-8: 4rem;      /* 64 */
   --space-9: 6rem;      /* 96 */
-  --space-section: clamp(3rem, 1.75rem + 3.5vw, 5rem);
-  --gutter: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+  --space-section: clamp(4.5rem, 2.6rem + 5.2vw, 7.5rem);   /* 72 → 120: viel Wand zwischen den Abschnitten */
+  --gutter: clamp(1.25rem, 1rem + 1vw, 1.5rem);    /* 20 → 24 */
 
   /* ---- Layout ---- */
-  --container-max: 1280px;
+  --container-max: 1320px;
   --container-narrow: 820px;
-  --header-height: 88px;            /* Balken + Abstand oben/unten */
-  --header-bar-height: 64px;
+  --header-height: 77px;            /* Header-Leiste inkl. Linie unten */
+  --header-bar-height: 76px;
   --announcement-height: 40px;
 
   /* ---- Radien ---- */
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 28px;
-  --radius-image: 7px 10px 6px 9px;  /* alle Bilder: dezent, leicht unregelmäßig („handgemacht“) */
+  /* Galerie: eckige Bilder und Flächen, rund sind nur Buttons und Chips */
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-image: 0;
   --radius-pill: 999px;
   --radius-round: 50%;
 
   /* ---- Schatten ---- */
-  --shadow-sm: 0 1px 2px rgba(88, 42, 47, 0.06), 0 2px 8px rgba(88, 42, 47, 0.05);
-  --shadow-md: 0 2px 4px rgba(88, 42, 47, 0.06), 0 12px 28px rgba(88, 42, 47, 0.10);
-  --shadow-lg: 0 24px 60px rgba(88, 42, 47, 0.16);
+  --shadow-sm: 0 1px 2px rgba(35, 26, 27, 0.06), 0 2px 8px rgba(35, 26, 27, 0.05);
+  --shadow-md: 0 16px 40px rgba(35, 26, 27, 0.12);
+  --shadow-lg: 0 24px 60px rgba(35, 26, 27, 0.14);
 
   /* ---- Bewegung ---- */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --duration: 220ms;
+  --ease-slow: cubic-bezier(0.2, 0.8, 0.2, 1);   /* langsamer Bild-Zoom (1,2 s) */
 
   /* ---- Breakpoints (Dokumentation; in Media Queries als Literal genutzt) ----
      --bp-sm: 600px   Handy quer / kleine Tablets

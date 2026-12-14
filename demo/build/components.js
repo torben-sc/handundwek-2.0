@@ -396,7 +396,7 @@ const layout = ({ site, stores, title, description = "", active = "", body, body
   <title>${esc(title)} – Hand und Werk</title>
   <meta name="description" content="${esc(description || site.tagline)}">
   <link rel="icon" href="assets/images/logo.png">
-  <link rel="preload" href="assets/fonts/karla.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/tokens.css?v=${BUILD}">
   <link rel="stylesheet" href="css/base.css?v=${BUILD}">
   <link rel="stylesheet" href="css/components.css?v=${BUILD}">
